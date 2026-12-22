@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <!-- Basic Page Metadata & Responsive Viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANHOR EVOLUTION — "Future Legends" 2027 | Yil yakuniga bag‘ishlangan gala kecha</title>
+
+    <!-- Open Graph Metadata (Beautiful Link Preview in Telegram / WhatsApp) -->
+    <meta property="og:title" content='ANHOR EVOLUTION — "Future Legends" 2027'>
+    <meta property="og:description" content="Yil yakuniga bag‘ishlangan gala kecha • 8-yanvar, 2027 • 18:00 • Yakkasaroy Saroyi. Ishtirokingizni tasdiqlang va shaxsiy VIP taklifnomangizni oling!">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#24070C">
+
+    <!-- Google Fonts: Inter (UI), Cinzel (Luxury Titles), Playfair Display (Editorial Accents) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Custom royal velvet & metallic gold design tokens for Tailwind
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            100: '#FFF7DC',
+                            200: '#F3E5AB',
+                            300: '#E6C875',
+                            400: '#D4AF37',
+                            500: '#B88E22',
+                            600: '#8F6B14',
+                        },
+                        velvet: {
+                            700: '#5A1622',
+                            800: '#3E0D15',
+                            900: '#24070C',
+                            950: '#140306',
+                        },
+                        cream: '#FAF3E3',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- QR Code & PNG Export Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        /* Smooth scrolling & overflow protection across mobile/desktop */
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 0%, #4A101B 0%, #24070C 38%, #130306 72%, #0B0103 100%);
+            background-attachment: fixed;
+            color: #FAF3E3;
+            overflow-x: hidden;
+        }
+
+        /* Sleek dark-gold scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #140306;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(243, 229, 171, 0.55);
+        }
+
+        /* Ensure native select dropdown options stay legible on dark theme */
+        select option {
+            background-color: #1A0508;
+            color: #FAF3E3;
+        }
+
+        /* Frosted Royal Velvet Glass Card */
+        .glass-card {
+            background: linear-gradient(160deg, rgba(62, 13, 21, 0.74) 0%, rgba(26, 5, 9, 0.85) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            box-shadow:
+                0 18px 45px rgba(0, 0, 0, 0.48),
+                inset 0 1px 0 rgba(255, 247, 220, 0.08);
+        }
+
+        /* Metallic Gold Gradient Typography */
+        .text-gold-gradient {
+            background: linear-gradient(180deg, #FFF7DC 0%, #F3E5AB 32%, #D4AF37 68%, #B88E22 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Primary Gold Call-To-Action Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #FFF0BE 0%, #D4AF37 50%, #B88E22 100%);
+            color: #1A0508;
+            box-shadow:
+                0 10px 28px rgba(212, 175, 55, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+        }
+        .btn-gold:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow:
+                0 14px 36px rgba(243, 229, 171, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.88);
+            filter: brightness(1.06);
+        }
+        .btn-gold:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        /* Subtle Ambient Radiance for Official Static Gold Logo */
+        .logo-container {
+            filter: drop-shadow(0 12px 32px rgba(212, 175, 55, 0.18));
+        }
+
+        /* VIP Ticket Divider Line */
+        .ticket-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.65) 50%, transparent 100%);
+        }
+
+        /* Clean QR Code Display inside Ticket */
+        #ticketQRCode img,
+        #ticketQRCode canvas {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Scroll Reveal Entrance Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Casino Slot-Machine Lotto Drum Styles */
+        .casino-stage-card {
+            --reel-h: 64px;
+            --reel-w: 54px;
+            transition: background 0.35s ease;
+        }
+        @media (min-width: 640px) {
+            .casino-stage-card {
+                --reel-h: 82px;
+                --reel-w: 76px;
+            }
+        }
+
+        /* Fullscreen Live Stage Mode (Everyone in the hall can watch!) */
+        .casino-stage-card.lotto-stage-fullscreen {
+            position: fixed;
+            inset: 0;
+            z-index: 70;
+            border-radius: 0 !important;
+            border: none !important;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem 1rem 2rem;
+            background:
+                radial-gradient(circle at 50% 18%, rgba(88, 18, 28, 0.96) 0%, rgba(20, 4, 7, 0.99) 62%, #0a0103 100%) !important;
+            --reel-h: 84px;
+            --reel-w: 64px;
+        }
+        @media (min-width: 640px) {
+            .casino-stage-card.lotto-stage-fullscreen {
+                --reel-h: 126px;
+                --reel-w: 106px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .casino-stage-card.lotto-stage-fullscreen {
+                --reel-h: 152px;
+                --reel-w: 132px;
+            }
+        }
+        .lotto-stage-fullscreen .stage-inner {
+            width: 100%;
+            max-width: 820px;
+        }
+        .lotto-stage-fullscreen .stage-hide-in-fs {
+            display: none;
+        }
+
+        /* Metallic Gold Casino Housing */
+        .casino-housing {
+            background: linear-gradient(180deg, #3c2208 0%, #7d5916 12%, #1d060a 26%, #130306 74%, #6a4a12 88%, #2e1805 100%);
+            border: 2px solid rgba(243, 229, 171, 0.65);
+            box-shadow:
+                0 22px 55px rgba(0, 0, 0, 0.8),
+                0 0 36px rgba(212, 175, 55, 0.2),
+                inset 0 2px 6px rgba(255, 247, 220, 0.35),
+                inset 0 -3px 10px rgba(0, 0, 0, 0.85);
+            position: relative;
+        }
+        .lotto-spinning .casino-housing {
+            box-shadow:
+                0 22px 55px rgba(0, 0, 0, 0.85),
+                0 0 55px rgba(243, 229, 171, 0.45),
+                inset 0 2px 10px rgba(255, 247, 220, 0.5);
+        }
+
+        /* Marquee Casino Lights */
+        .marquee-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 0.75rem;
+        }
+        .marquee-bulb {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 35% 35%, #fffbe6 0%, #d4af37 55%, #6e4f0e 100%);
+            box-shadow: 0 0 6px rgba(243, 229, 171, 0.55);
+            opacity: 0.45;
+            animation: marqueeIdle 2.2s ease-in-out infinite;
+        }
+        @media (min-width: 640px) {
+            .marquee-bulb {
+                width: 10px;
+                height: 10px;
+            }
+        }
+        @keyframes marqueeIdle {
+            0%, 100% { opacity: 0.35; transform: scale(0.9); box-shadow: 0 0 4px rgba(212, 175, 55, 0.3); }
+            50% { opacity: 1; transform: scale(1.12); box-shadow: 0 0 12px rgba(255, 247, 220, 0.95); }
+        }
+        @keyframes marqueeChase {
+            0%, 100% { opacity: 0.2; transform: scale(0.85); box-shadow: none; }
+            35% { opacity: 1; transform: scale(1.28); box-shadow: 0 0 16px #fff7dc, 0 0 24px #d4af37; }
+        }
+        .lotto-spinning .marquee-bulb {
+            animation: marqueeChase 0.48s linear infinite;
+        }
+        .lotto-win-flash .marquee-bulb {
+            animation: marqueeChase 0.32s ease-in-out infinite alternate;
+        }
+
+        /* Individual Vertical Spinning Reel Viewport */
+        .slot-reel {
+            width: var(--reel-w);
+            height: calc(var(--reel-h) * 2.2);
+            border-radius: 1rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #0b0204 0%, #26070c 22%, #3a0d14 50%, #26070c 78%, #0b0204 100%);
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            box-shadow:
+                inset 0 14px 20px rgba(0, 0, 0, 0.88),
+                inset 0 -14px 20px rgba(0, 0, 0, 0.88),
+                inset 0 0 14px rgba(212, 175, 55, 0.14),
+                0 6px 16px rgba(0, 0, 0, 0.6);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        /* Top & bottom curved dark cylinder vignettes */
+        .slot-reel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(10, 2, 4, 0.92) 0%,
+                rgba(10, 2, 4, 0.42) 21%,
+                rgba(255, 247, 220, 0.06) 36%,
+                rgba(255, 247, 220, 0.02) 50%,
+                rgba(255, 247, 220, 0.05) 64%,
+                rgba(10, 2, 4, 0.42) 79%,
+                rgba(10, 2, 4, 0.92) 100%
+            );
+            pointer-events: none;
+            z-index: 3;
+        }
+        /* Glossy vertical glass reflection */
+        .slot-reel::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10%;
+            width: 24%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 5%, rgba(255, 255, 255, 0.07) 40%, rgba(255, 255, 255, 0.02) 60%, transparent 95%);
+            pointer-events: none;
+            z-index: 4;
+        }
+        .slot-reel.reel-rolling {
+            border-color: rgba(255, 247, 220, 0.9);
+            box-shadow:
+                inset 0 14px 20px rgba(0, 0, 0, 0.85),
+                inset 0 -14px 20px rgba(0, 0, 0, 0.85),
+                0 0 22px rgba(243, 229, 171, 0.55);
+        }
+        .slot-reel.reel-locked {
+            border-color: #fff7dc;
+            animation: reelLockFlash 0.55s ease-out;
+        }
+        @keyframes reelLockFlash {
+            0% {
+                box-shadow: 0 0 42px rgba(255, 247, 220, 0.95), inset 0 0 28px rgba(243, 229, 171, 0.7);
+                transform: scale(1.04);
+            }
+            100% {
+                box-shadow:
+                    inset 0 14px 20px rgba(0, 0, 0, 0.88),
+                    inset 0 -14px 20px rgba(0, 0, 0, 0.88),
+                    0 0 18px rgba(212, 175, 55, 0.45);
+                transform: scale(1);
+            }
+        }
+
+        /* Vertical Digit Strip */
+        .slot-strip {
+            display: flex;
+            flex-direction: column;
+            will-change: transform;
+            transform: translateY(calc((0.6 - 10) * var(--reel-h)));
+            transition: filter 0.25s ease;
+        }
+        .slot-reel.reel-blur .slot-strip {
+            filter: blur(1.2px);
+        }
+        .slot-cell {
+            height: var(--reel-h);
+            line-height: var(--reel-h);
+            font-size: calc(var(--reel-h) * 0.72);
+            text-align: center;
+            flex-shrink: 0;
+            user-select: none;
+            background: linear-gradient(180deg, #fff9e6 0%, #f3e5ab 35%, #d4af37 68%, #9a7418 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+        }
+
+        /* Golden Horizontal Payline Overlay Frame */
+        .slot-payline-window {
+            position: absolute;
+            left: -4px;
+            right: -4px;
+            top: 50%;
+            transform: translateY(-50%);
+            height: var(--reel-h);
+            border-top: 2px solid rgba(255, 247, 220, 0.85);
+            border-bottom: 2px solid rgba(255, 247, 220, 0.85);
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.08), rgba(255, 247, 220, 0.06), rgba(212, 175, 55, 0.08));
+            box-shadow: 0 0 18px rgba(243, 229, 171, 0.28);
+            pointer-events: none;
+            z-index: 5;
+        }
+        .lotto-win-flash .slot-payline-window {
+            border-color: #fff7dc;
+            box-shadow: 0 0 32px rgba(255, 247, 220, 0.85), inset 0 0 22px rgba(243, 229, 171, 0.3);
+        }
+
+        /* Winner Card Entrance */
+        @keyframes winnerReveal {
+            0% { opacity: 0; transform: scale(0.86) translateY(14px); }
+            70% { opacity: 1; transform: scale(1.03) translateY(-2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .winner-pop {
+            animation: winnerReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen relative selection:bg-gold-400/30 selection:text-gold-100">
+    <!-- Toast Notification (No alert/confirm) -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] opacity-0 pointer-events-none transition-all duration-300 max-w-[92vw]">
+        <div class="glass-card rounded-full px-5 py-3 flex items-center gap-2.5 border-gold-400/50 shadow-[0_12px_35px_rgba(0,0,0,0.6)]">
+            <span id="toastIcon" class="text-gold-300 text-sm font-bold">✦</span>
+            <span id="toastMsg" class="text-xs sm:text-sm text-cream font-medium"></span>
+        </div>
+    </div>
+
+    <!-- Ambient Gold Particles & Confetti Canvas -->
+    <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 w-full max-w-2xl mx-auto px-4 sm:px-6 pb-16">
+        <!-- ==================== HERO SECTION ==================== -->
+        <section class="min-h-[92vh] flex flex-col items-center justify-center text-center pt-10 pb-8" id="hero">
+            <!-- Top Event Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-400/10 border border-gold-400/35 text-gold-200 text-[10px] sm:text-xs uppercase tracking-[0.22em] font-medium mb-6">
+                <span class="text-gold-400">✦</span>
+                <span>Yil yakuniga bag‘ishlangan gala kecha</span>
+                <span class="text-gold-400">✦</span>
+            </div>
+
+            <!-- PURE GOLD STATIC OFFICIAL ANHOR EVOLUTION SVG LOGO -->
+            <div class="logo-container rounded-3xl p-2 sm:p-4 w-full max-w-[340px] sm:max-w-[400px] mb-5">
+                <svg viewBox="0 0 460 292" preserveAspectRatio="xMidYMid meet" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ANHOR EVOLUTION Logotipi">
+                    <defs>
+                        <linearGradient id="goldMain" gradientUnits="userSpaceOnUse" x1="-49" y1="-49" x2="49" y2="49">
+                            <stop offset="0%" stop-color="#FFF7DC"/>
+                            <stop offset="28%" stop-color="#D4AF37"/>
+                            <stop offset="55%" stop-color="#F3E5AB"/>
+                            <stop offset="80%" stop-color="#B88E22"/>
+                            <stop offset="100%" stop-color="#FFEBA8"/>
+                        </linearGradient>
+                        <linearGradient id="goldRow1Hero" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="666" y2="100">
+                            <stop offset="0%" stop-color="#FFF7DC"/>
+                            <stop offset="28%" stop-color="#D4AF37"/>
+                            <stop offset="55%" stop-color="#F3E5AB"/>
+                            <stop offset="80%" stop-color="#B88E22"/>
+                            <stop offset="100%" stop-color="#FFEBA8"/>
+                        </linearGradient>
+                        <linearGradient id="goldRow2Hero" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1058" y2="100">
+                            <stop offset="0%" stop-color="#FFF7DC"/>
+                            <stop offset="28%" stop-color="#D4AF37"/>
+                            <stop offset="55%" stop-color="#F3E5AB"/>
+                            <stop offset="80%" stop-color="#B88E22"/>
+                            <stop offset="100%" stop-color="#FFEBA8"/>
+                        </linearGradient>
+                        <filter id="softGlow" x="-20%" y="-30%" width="140%" height="160%">
+                            <feGaussianBlur stdDeviation="2.6" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+
+                        <!-- Official ANHOR EVOLUTION Orbital Emblem Cutout Mask (Balanced 1:1 Squircle Symmetry) -->
+                        <mask id="aeHeroMask" maskUnits="userSpaceOnUse" x="-70" y="-70" width="140" height="140">
+                            <rect x="-70" y="-70" width="140" height="140" fill="black"/>
+                            <!-- Two plump overlapping rounded-squircle petals (p=2.8, a=27.5, b=57.5) rotated ±45° -->
+                            <path transform="rotate(-45)" fill="white" d="M 27.5 0 C 27.5 43.13 20.63 57.5 0 57.5 C -20.63 57.5 -27.5 43.13 -27.5 0 C -27.5 -43.13 -20.63 -57.5 0 -57.5 C 20.63 -57.5 27.5 -43.13 27.5 0 Z"/>
+                            <path transform="rotate(45)" fill="white" d="M 27.5 0 C 27.5 43.13 20.63 57.5 0 57.5 C -20.63 57.5 -27.5 43.13 -27.5 0 C -27.5 -43.13 -20.63 -57.5 0 -57.5 C 20.63 -57.5 27.5 -43.13 27.5 0 Z"/>
+                            <!-- Central dark moat separating outer orbitals from center ring -->
+                            <circle cx="0" cy="0" r="20.5" fill="black"/>
+                            <!-- 2 full outer weave cutout channels (separating TL and BR corner fins) -->
+                            <g fill="none" stroke="black" stroke-width="4.6" stroke-linecap="butt">
+                                <path d="M -38.6 -1.4 Q -26.5 -26.5 -1.4 -38.6"/>
+                                <path d="M 38.6 1.4 Q 26.5 26.5 1.4 38.6"/>
+                            </g>
+                            <!-- 2 inner floating weave cutout slots (inside TR and BL lobes) -->
+                            <g fill="none" stroke="black" stroke-width="4.6" stroke-linecap="butt">
+                                <path d="M 34.6 -9.2 Q 25.6 -25.6 9.2 -34.6"/>
+                                <path d="M -34.6 9.2 Q -25.6 25.6 -9.2 34.6"/>
+                            </g>
+                        </mask>
+                    </defs>
+
+                    <!-- Official ANHOR EVOLUTION Woven Orbital Emblem (1:1 Square Proportions, Static) -->
+                    <g transform="translate(230, 82) scale(1.42)" filter="url(#softGlow)">
+                        <rect x="-56" y="-56" width="112" height="112" fill="url(#goldMain)" mask="url(#aeHeroMask)"/>
+                        <!-- Central ring (donut) -->
+                        <circle cx="0" cy="0" r="9.6" fill="none" stroke="url(#goldMain)" stroke-width="7.6"/>
+                    </g>
+
+                    <!-- Official Precision-Filled Geometric "ANHOR" Wordmark -->
+                    <g transform="translate(116.78, 182) scale(0.34)" fill="url(#goldRow1Hero)" fill-rule="evenodd" filter="url(#softGlow)">
+                        <!-- A (signature crossbar-free smooth arch) -->
+                        <path d="M 0 100 L 32 18 Q 39 0 55 0 Q 71 0 78 18 L 110 100 H 85 L 59 33 Q 55 22.8 51 33 L 25 100 Z"/>
+                        <!-- N -->
+                        <path transform="translate(130, 0)" d="M 0 100 V 0 H 27 L 88 65 V 0 H 112 V 100 H 85 L 24 35 V 100 Z"/>
+                        <!-- H -->
+                        <path transform="translate(270, 0)" d="M 0 0 H 24 V 39 H 88 V 0 H 112 V 100 H 88 V 61 H 24 V 100 H 0 Z"/>
+                        <!-- O -->
+                        <path transform="translate(406, 0)" d="M 36 0 H 88 A 36 36 0 0 1 124 36 V 64 A 36 36 0 0 1 88 100 H 36 A 36 36 0 0 1 0 64 V 36 A 36 36 0 0 1 36 0 Z M 38 22 A 14 14 0 0 0 24 36 V 64 A 14 14 0 0 0 38 78 H 86 A 14 14 0 0 0 100 64 V 36 A 14 14 0 0 0 86 22 Z"/>
+                        <!-- R -->
+                        <path transform="translate(554, 0)" d="M 0 100 V 0 H 81 A 31 31 0 0 1 112 31 A 31 31 0 0 1 92.5 59.8 L 112 100 H 86 L 67.5 62 H 24 V 100 Z M 24 21 V 41 H 78 A 10 10 0 0 0 88 31 A 10 10 0 0 0 78 21 Z"/>
+                    </g>
+
+                    <!-- Official Precision-Filled Geometric "EVOLUTION" Wordmark -->
+                    <g transform="translate(50.14, 231) scale(0.34)" fill="url(#goldRow2Hero)" fill-rule="evenodd" filter="url(#softGlow)">
+                        <!-- E (signature rounded left spine with detached middle bar) -->
+                        <path d="M 108 0 V 22 H 38 A 14 14 0 0 0 24 36 V 64 A 14 14 0 0 0 38 78 H 108 V 100 H 36 A 36 36 0 0 1 0 64 V 36 A 36 36 0 0 1 36 0 Z M 40 39 H 108 V 61 H 40 Z"/>
+                        <!-- V -->
+                        <path transform="translate(120, 0)" d="M 0 0 H 25 L 51 67 Q 55 77.2 59 67 L 85 0 H 110 L 78 82 Q 71 100 55 100 Q 39 100 32 82 Z"/>
+                        <!-- O -->
+                        <path transform="translate(246, 0)" d="M 36 0 H 88 A 36 36 0 0 1 124 36 V 64 A 36 36 0 0 1 88 100 H 36 A 36 36 0 0 1 0 64 V 36 A 36 36 0 0 1 36 0 Z M 38 22 A 14 14 0 0 0 24 36 V 64 A 14 14 0 0 0 38 78 H 86 A 14 14 0 0 0 100 64 V 36 A 14 14 0 0 0 86 22 Z"/>
+                        <!-- L -->
+                        <path transform="translate(392, 0)" d="M 0 0 H 24 V 68 A 10 10 0 0 0 34 78 H 92 V 100 H 32 A 32 32 0 0 1 0 68 Z"/>
+                        <!-- U -->
+                        <path transform="translate(500, 0)" d="M 0 0 H 24 V 64 A 14 14 0 0 0 38 78 H 74 A 14 14 0 0 0 88 64 V 0 H 112 V 64 A 36 36 0 0 1 76 100 H 36 A 36 36 0 0 1 0 64 Z"/>
+                        <!-- T -->
+                        <path transform="translate(626, 0)" d="M 0 0 H 112 V 22 H 68 V 100 H 44 V 22 H 0 Z"/>
+                        <!-- I -->
+                        <path transform="translate(752, 0)" d="M 0 0 H 24 V 100 H 0 Z"/>
+                        <!-- O -->
+                        <path transform="translate(798, 0)" d="M 36 0 H 88 A 36 36 0 0 1 124 36 V 64 A 36 36 0 0 1 88 100 H 36 A 36 36 0 0 1 0 64 V 36 A 36 36 0 0 1 36 0 Z M 38 22 A 14 14 0 0 0 24 36 V 64 A 14 14 0 0 0 38 78 H 86 A 14 14 0 0 0 100 64 V 36 A 14 14 0 0 0 86 22 Z"/>
+                        <!-- N -->
+                        <path transform="translate(946, 0)" d="M 0 100 V 0 H 27 L 88 65 V 0 H 112 V 100 H 85 L 24 35 V 100 Z"/>
+                    </g>
+                </svg>
+            </div>
+            <!-- Event Main Title (ONLY "FUTURE LEGENDS" 2027) -->
+            <p class="font-playfair italic text-gold-200/90 text-base sm:text-lg mb-2">Sizni hashamatli oqshomga taklif etamiz</p>
+            <h1 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-wider text-gold-gradient leading-tight mb-5">
+                "FUTURE LEGENDS" 2027
+            </h1>
+
+            <!-- Date, Time & Venue Pill -->
+            <div class="glass-card rounded-2xl px-6 py-4 mb-8 flex flex-col items-center gap-2 text-sm sm:text-base">
+                <div class="flex flex-wrap items-center justify-center gap-2 text-gold-200 font-medium">
+                    <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <span>8-YANVAR, 2027 • 18:00 • TANTANALI QABUL</span>
+                </div>
+                <div class="flex items-center gap-2 text-cream/90 font-medium text-xs sm:text-sm">
+                    <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>Yakkasaroy Saroyi, Toshkent</span>
+                </div>
+            </div>
+
+            <!-- Live Animated Countdown Timer -->
+            <div class="w-full max-w-md mb-9">
+                <p class="text-[11px] uppercase tracking-[0.28em] text-gold-300/80 mb-3">Tantana boshlanishiga qolgan vaqt</p>
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5" id="countdownGrid">
+                    <div class="glass-card rounded-2xl py-3.5 px-2 text-center">
+                        <div id="cd-days" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient">00</div>
+                        <div class="text-[10px] sm:text-xs uppercase tracking-widest text-gold-200/75 mt-1">Kun</div>
+                    </div>
+                    <div class="glass-card rounded-2xl py-3.5 px-2 text-center">
+                        <div id="cd-hours" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient">00</div>
+                        <div class="text-[10px] sm:text-xs uppercase tracking-widest text-gold-200/75 mt-1">Soat</div>
+                    </div>
+                    <div class="glass-card rounded-2xl py-3.5 px-2 text-center">
+                        <div id="cd-minutes" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient">00</div>
+                        <div class="text-[10px] sm:text-xs uppercase tracking-widest text-gold-200/75 mt-1">Daqiqa</div>
+                    </div>
+                    <div class="glass-card rounded-2xl py-3.5 px-2 text-center">
+                        <div id="cd-seconds" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient">00</div>
+                        <div class="text-[10px] sm:text-xs uppercase tracking-widest text-gold-200/75 mt-1">Soniya</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Primary CTA Button -->
+            <a href="#vip-ticket" class="btn-gold rounded-full px-8 py-4 font-semibold text-sm sm:text-base tracking-wide inline-flex items-center gap-2.5">
+                <span>Shaxsiy VIP Taklifnoma olish</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+            </a>
+        </section>
+
+        <!-- Ornamental Section Divider -->
+        <div class="flex items-center justify-center gap-4 my-6 opacity-60">
+            <div class="h-px w-20 bg-gradient-to-r from-transparent to-gold-400"></div>
+            <span class="text-gold-400 text-xs">✦</span>
+            <div class="h-px w-20 bg-gradient-to-l from-transparent to-gold-400"></div>
+        </div>
+
+        <!-- ==================== PROGRAM / TIMELINE SECTION ==================== -->
+        <section class="py-10 reveal" id="program">
+            <div class="text-center mb-8">
+                <span class="text-[11px] uppercase tracking-[0.28em] text-gold-300/80">Oqshom Tartibi</span>
+                <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient mt-1.5">TADBIR DASTURI</h2>
+                <p class="text-xs sm:text-sm text-cream/70 mt-1">18:00 — 22:00</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-8 relative">
+                <!-- Vertical Gold Line -->
+                <div class="absolute left-9 sm:left-11 top-10 bottom-10 w-px bg-gradient-to-b from-gold-400/20 via-gold-400/70 to-gold-400/20"></div>
+
+                <div class="space-y-6">
+                    <!-- 18:00 -->
+                    <div class="relative flex items-start gap-5 pl-1">
+                        <div class="relative z-10 w-5 h-5 rounded-full bg-velvet-900 border-2 border-gold-400 flex items-center justify-center shrink-0 mt-1 shadow-[0_0_12px_rgba(212,175,55,0.6)]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-gold-200"></span>
+                        </div>
+                        <div class="flex-1">
+                            <span class="font-cinzel text-gold-300 font-bold text-sm sm:text-base tracking-wider">18:00</span>
+                            <h3 class="text-cream font-semibold text-base sm:text-lg mt-0.5">Mehmonlarni kutib olish, Welcome-zona va fotosessiya</h3>
+                            <p class="text-xs sm:text-sm text-cream/65 mt-0.5">Qizil yo‘lakcha, tantanali kutib olish va esdalik suratlari</p>
+                        </div>
+                    </div>
+
+                    <!-- 18:45 -->
+                    <div class="relative flex items-start gap-5 pl-1">
+                        <div class="relative z-10 w-5 h-5 rounded-full bg-velvet-900 border-2 border-gold-400 flex items-center justify-center shrink-0 mt-1 shadow-[0_0_12px_rgba(212,175,55,0.6)]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-gold-200"></span>
+                        </div>
+                        <div class="flex-1">
+                            <span class="font-cinzel text-gold-300 font-bold text-sm sm:text-base tracking-wider">18:45</span>
+                            <h3 class="text-cream font-semibold text-base sm:text-lg mt-0.5">Rasmiy ochilish va yil sarhisobi</h3>
+                            <p class="text-xs sm:text-sm text-cream/65 mt-0.5">Rahbariyat tabrigi va yil yakunlari bo‘yicha asosiy yutuqlar taqdimoti</p>
+                        </div>
+                    </div>
+
+                    <!-- 19:30 -->
+                    <div class="relative flex items-start gap-5 pl-1">
+                        <div class="relative z-10 w-5 h-5 rounded-full bg-velvet-900 border-2 border-gold-400 flex items-center justify-center shrink-0 mt-1 shadow-[0_0_12px_rgba(212,175,55,0.6)]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-gold-200"></span>
+                        </div>
+                        <div class="flex-1">
+                            <span class="font-cinzel text-gold-300 font-bold text-sm sm:text-base tracking-wider">19:30</span>
+                            <h3 class="text-cream font-semibold text-base sm:text-lg mt-0.5">"Future Legends" va "Ustoz-shogird" taqdirlash marosimi</h3>
+                            <p class="text-xs sm:text-sm text-cream/65 mt-0.5">Yilning eng munosib xodimlari va ustozlarni tantanali e’tirof etish</p>
+                        </div>
+                    </div>
+
+                    <!-- 20:30 -->
+                    <div class="relative flex items-start gap-5 pl-1">
+                        <div class="relative z-10 w-5 h-5 rounded-full bg-velvet-900 border-2 border-gold-400 flex items-center justify-center shrink-0 mt-1 shadow-[0_0_12px_rgba(212,175,55,0.6)]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-gold-200"></span>
+                        </div>
+                        <div class="flex-1">
+                            <span class="font-cinzel text-gold-300 font-bold text-sm sm:text-base tracking-wider">20:30</span>
+                            <h3 class="text-cream font-semibold text-base sm:text-lg mt-0.5">Bayramona kechki dastur va musiqiy shou</h3>
+                            <p class="text-xs sm:text-sm text-cream/65 mt-0.5">Tantanali ziyofat, jonli musiqa va yorqin sahna chiqishlari</p>
+                        </div>
+                    </div>
+
+                    <!-- 21:45 -->
+                    <div class="relative flex items-start gap-5 pl-1">
+                        <div class="relative z-10 w-5 h-5 rounded-full bg-velvet-900 border-2 border-gold-400 flex items-center justify-center shrink-0 mt-1 shadow-[0_0_12px_rgba(212,175,55,0.6)]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-gold-200"></span>
+                        </div>
+                        <div class="flex-1">
+                            <span class="font-cinzel text-gold-300 font-bold text-sm sm:text-base tracking-wider">21:45</span>
+                            <h3 class="text-cream font-semibold text-base sm:text-lg mt-0.5">Yakuniy tilaklar va esdalik suratlari</h3>
+                            <p class="text-xs sm:text-sm text-cream/65 mt-0.5">Ko‘tarinki kayfiyat va iliq tilaklar bilan oqshomni yakunlash</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== DRESS CODE SECTION ==================== -->
+        <section class="py-10 reveal" id="dresscode">
+            <div class="glass-card rounded-3xl p-7 sm:p-10 text-center relative overflow-hidden">
+                <div class="w-12 h-12 rounded-2xl bg-gold-400/15 border border-gold-400/40 flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-6 h-6 text-gold-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                    </svg>
+                </div>
+                <span class="text-[11px] uppercase tracking-[0.28em] text-gold-300/80">Oqshom Uslubi</span>
+                <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient mt-2">DRESS-KOD: MODERN CHIC</h2>
+                <div class="flex items-center justify-center gap-3 mt-4 opacity-70">
+                    <div class="h-px w-12 bg-gradient-to-r from-transparent to-gold-400"></div>
+                    <span class="text-gold-400 text-[10px]">✦</span>
+                    <div class="h-px w-12 bg-gradient-to-l from-transparent to-gold-400"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VENUE SECTION WITH PHOTO CAROUSEL ==================== -->
+        <section class="py-10 reveal" id="venue">
+            <div class="text-center mb-6">
+                <span class="text-[11px] uppercase tracking-[0.28em] text-gold-300/80">O‘tkazilish Joyi</span>
+                <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient mt-1.5">YAKKASAROY SAROYI</h2>
+            </div>
+
+            <div class="glass-card rounded-3xl overflow-hidden">
+                <!-- Interactive Photo Carousel -->
+                <div class="relative w-full aspect-[16/10] bg-velvet-950 overflow-hidden group" id="venueCarousel">
+                    <div id="carouselTrack" class="flex h-full transition-transform duration-500 ease-out">
+                        <!-- Slide 1 -->
+                        <div class="w-full h-full shrink-0 relative">
+                            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/1200x750/2A080D/F3E5AB?text=Yakkasaroy+Saroyi+%E2%80%A2+Asosiy+Zal';"
+                                 alt="Yakkasaroy Saroyi — Asosiy tantana zali"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-velvet-950/90 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-4 left-5 text-xs sm:text-sm font-medium text-gold-200 tracking-wide">Asosiy tantana zali</span>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="w-full h-full shrink-0 relative">
+                            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/1200x750/2A080D/F3E5AB?text=Yakkasaroy+Saroyi+%E2%80%A2+Bayramona+Bezash';"
+                                 alt="Yakkasaroy Saroyi — Bayramona bezash"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-velvet-950/90 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-4 left-5 text-xs sm:text-sm font-medium text-gold-200 tracking-wide">Hashamatli interyer va yoritish</span>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="w-full h-full shrink-0 relative">
+                            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/1200x750/2A080D/F3E5AB?text=Yakkasaroy+Saroyi+%E2%80%A2+Oqshom+Muhiti';"
+                                 alt="Yakkasaroy Saroyi — Oqshom muhiti"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-velvet-950/90 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-4 left-5 text-xs sm:text-sm font-medium text-gold-200 tracking-wide">Oqshom muhiti va sahna</span>
+                        </div>
+                    </div>
+
+                    <!-- Prev / Next Buttons -->
+                    <button type="button" id="carouselPrev" aria-label="Oldingi rasm"
+                            class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-velvet-900/75 hover:bg-velvet-800 border border-gold-400/40 text-gold-200 flex items-center justify-center transition-all backdrop-blur-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <button type="button" id="carouselNext" aria-label="Keyingi rasm"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-velvet-900/75 hover:bg-velvet-800 border border-gold-400/40 text-gold-200 flex items-center justify-center transition-all backdrop-blur-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+
+                    <!-- Dots Indicator -->
+                    <div class="absolute bottom-4 right-5 flex items-center gap-2" id="carouselDots">
+                        <button type="button" class="w-2.5 h-2.5 rounded-full bg-gold-300 transition-all" data-slide="0" aria-label="1-slayd"></button>
+                        <button type="button" class="w-2 h-2 rounded-full bg-gold-200/40 transition-all" data-slide="1" aria-label="2-slayd"></button>
+                        <button type="button" class="w-2 h-2 rounded-full bg-gold-200/40 transition-all" data-slide="2" aria-label="3-slayd"></button>
+                    </div>
+                </div>
+
+                <!-- Venue Info & Map Links -->
+                <div class="p-7 sm:p-9 text-center">
+                    <h3 class="font-playfair text-2xl sm:text-3xl font-semibold text-cream mb-1.5">Yakkasaroy Saroyi</h3>
+                    <p class="text-sm sm:text-base text-gold-200/80 mb-6">Toshkent shahri, Yakkasaroy tumani</p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Yakkasaroy+Saroyi+Tashkent" target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-velvet-800/90 hover:bg-velvet-700 border border-gold-400/40 text-gold-100 text-sm font-medium transition-all flex items-center justify-center gap-2.5">
+                            <svg class="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            <span>Google Maps’da ochish</span>
+                        </a>
+                        <a href="https://yandex.uz/maps/?text=Yakkasaroy%20Saroyi%20Toshkent" target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-velvet-800/90 hover:bg-velvet-700 border border-gold-400/40 text-gold-100 text-sm font-medium transition-all flex items-center justify-center gap-2.5">
+                            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                            <span>Yandex Maps’da ochish</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PERSONAL VIP TICKET GENERATOR ==================== -->
+        <section class="py-10 reveal" id="vip-ticket">
+            <div class="text-center mb-7">
+                <span class="text-[11px] uppercase tracking-[0.28em] text-gold-300/80">Ishtirokni Tasdiqlash (Anketa)</span>
+                <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient mt-1.5">SHAXSIY JAVOB VA VIP TAKLIFNOMA</h2>
+                <p class="text-xs sm:text-sm text-cream/70 mt-2 max-w-md mx-auto">Iltimos, tadbirda ishtirok etishingizni tasdiqlang. «Albatta boraman» ni tanlasangiz, shaxsiy QR-kodli VIP taklifnomangiz darhol yaratiladi.</p>
+            </div>
+
+            <!-- RSVP Form -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 mb-8">
+                <form id="rsvpForm" class="space-y-5">
+                    <div>
+                        <label for="guestName" class="block text-xs uppercase tracking-wider text-gold-200/90 mb-2">Ism va familiya *</label>
+                        <input type="text" id="guestName" required placeholder="Masalan: Azizbek Karimov"
+                               class="w-full px-4 py-3.5 rounded-2xl bg-velvet-950/75 border border-gold-400/30 focus:border-gold-400 focus:outline-none text-cream placeholder-cream/35 text-sm sm:text-base transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="guestPosition" class="block text-xs uppercase tracking-wider text-gold-200/90 mb-2">Lavozim *</label>
+                        <input type="text" id="guestPosition" required placeholder="Masalan: Bosh mutaxassis"
+                               class="w-full px-4 py-3.5 rounded-2xl bg-velvet-950/75 border border-gold-400/30 focus:border-gold-400 focus:outline-none text-cream placeholder-cream/35 text-sm sm:text-base transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="guestDepartment" class="block text-xs uppercase tracking-wider text-gold-200/90 mb-2">Bo‘lim *</label>
+                        <select id="guestDepartment" required
+                                class="w-full px-4 py-3.5 rounded-2xl bg-velvet-950/75 border border-gold-400/30 focus:border-gold-400 focus:outline-none text-cream text-sm sm:text-base transition-colors">
+                            <option value="" disabled selected>Bo‘limni tanlang...</option>
+                            <option value="HR">HR</option>
+                            <option value="Buhgalteriya">Buhgalteriya</option>
+                            <option value="Sotuv bo‘limi">Sotuv bo‘limi</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Servis Call Senter">Servis Call Senter</option>
+                            <option value="Snabjeniya">Snabjeniya</option>
+                            <option value="Starshiy Operator">Starshiy Operator</option>
+                            <option value="Starshiy Kassir">Starshiy Kassir</option>
+                            <option value="Arenda bo‘yicha menedjerlar">Arenda bo‘yicha menedjerlar</option>
+                            <option value="Boshqaruv / AUP">Boshqaruv / AUP</option>
+                        </select>
+                    </div>
+
+                    <!-- Attendance Status Choice -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-gold-200/90 mb-2.5">Ishtirok etishingiz *</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="attendanceOptions">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="attendanceStatus" value="Boradi" checked class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl bg-velvet-950/70 border border-gold-400/25 peer-checked:border-gold-400 peer-checked:bg-gold-400/15 text-center transition-all h-full flex flex-col items-center justify-center gap-1">
+                                    <span class="text-base text-emerald-400">✓</span>
+                                    <span class="text-xs sm:text-sm font-semibold text-cream">Albatta boraman</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="attendanceStatus" value="Bora olmaydi" class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl bg-velvet-950/70 border border-gold-400/25 peer-checked:border-gold-400 peer-checked:bg-gold-400/15 text-center transition-all h-full flex flex-col items-center justify-center gap-1">
+                                    <span class="text-base text-rose-400">✕</span>
+                                    <span class="text-xs sm:text-sm font-semibold text-cream">Bora olmayman</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="attendanceStatus" value="Boshqa ishlarim bor" class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl bg-velvet-950/70 border border-gold-400/25 peer-checked:border-gold-400 peer-checked:bg-gold-400/15 text-center transition-all h-full flex flex-col items-center justify-center gap-1">
+                                    <span class="text-base text-amber-300">◷</span>
+                                    <span class="text-xs sm:text-sm font-semibold text-cream">Boshqa ishlarim bor</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Optional Reason Field (shown when not attending) -->
+                    <div id="reasonFieldWrapper" class="hidden">
+                        <label for="guestReason" class="block text-xs uppercase tracking-wider text-gold-200/90 mb-2">Sabab yoki izoh (ixtiyoriy)</label>
+                        <textarea id="guestReason" rows="2" placeholder="Izohingizni yozishingiz mumkin..."
+                                  class="w-full px-4 py-3 rounded-2xl bg-velvet-950/75 border border-gold-400/30 focus:border-gold-400 focus:outline-none text-cream placeholder-cream/35 text-sm transition-colors resize-none"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="rsvpSubmitBtn" class="w-full btn-gold rounded-2xl px-6 py-4 font-bold text-sm sm:text-base tracking-wide flex items-center justify-center gap-2 disabled:opacity-65 disabled:cursor-not-allowed">
+                        <span id="generateBtnText">Tasdiqlash va VIP Taklifnoma olish</span>
+                        <span>✦</span>
+                    </button>
+
+                    <!-- Re-open saved ticket link if already generated on this device -->
+                    <div id="savedTicketHint" class="hidden text-center pt-1">
+                        <button type="button" id="restoreMyTicketBtn" class="text-xs text-gold-300/85 hover:text-gold-200 underline underline-offset-4 transition-colors">
+                            Avval yaratilgan shaxsiy VIP chiptani ko‘rish
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Decline / Maybe Confirmation Message -->
+            <div id="declineConfirmation" class="hidden glass-card rounded-3xl p-7 text-center border-gold-400/40 mb-6">
+                <div class="w-12 h-12 rounded-full bg-gold-400/15 border border-gold-400/40 flex items-center justify-center mx-auto mb-3 text-gold-300 text-xl">✓</div>
+                <h3 class="font-cinzel text-lg sm:text-xl font-bold text-gold-gradient mb-2">Javobingiz qabul qilindi</h3>
+                <p id="declineMessageText" class="text-sm text-cream/80 max-w-md mx-auto"></p>
+            </div>
+
+            <!-- Generated VIP Ticket Output -->
+            <div id="ticketResultWrapper" class="hidden space-y-5">
+                <div class="flex justify-center">
+                    <div id="vipTicketCard" class="w-full max-w-sm rounded-3xl p-6 sm:p-7 relative overflow-hidden border-2 border-gold-400/55 shadow-[0_25px_65px_rgba(0,0,0,0.75)]"
+                         style="background: radial-gradient(circle at 50% 0%, #3E0D15 0%, #180407 58%, #100204 100%);">
+                        <!-- Subtle Gold Corner Accents -->
+                        <div class="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-gold-400/60 rounded-tl-lg pointer-events-none"></div>
+                        <div class="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-gold-400/60 rounded-tr-lg pointer-events-none"></div>
+                        <div class="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-gold-400/60 rounded-bl-lg pointer-events-none"></div>
+                        <div class="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-gold-400/60 rounded-br-lg pointer-events-none"></div>
+
+                        <!-- Top Compact Pure Gold Official ANHOR EVOLUTION Logo -->
+                        <div class="flex flex-col items-center text-center mb-4">
+                            <svg viewBox="0 0 360 174" preserveAspectRatio="xMidYMid meet" class="w-56 h-auto block mb-1.5" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ANHOR EVOLUTION Logotipi">
+                                <defs>
+                                    <linearGradient id="tGold" gradientUnits="userSpaceOnUse" x1="-49" y1="-49" x2="49" y2="49">
+                                        <stop offset="0%" stop-color="#FFF7DC"/>
+                                        <stop offset="50%" stop-color="#D4AF37"/>
+                                        <stop offset="100%" stop-color="#F3E5AB"/>
+                                    </linearGradient>
+                                    <linearGradient id="tGoldRow1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="666" y2="100">
+                                        <stop offset="0%" stop-color="#FFF7DC"/>
+                                        <stop offset="50%" stop-color="#D4AF37"/>
+                                        <stop offset="100%" stop-color="#F3E5AB"/>
+                                    </linearGradient>
+                                    <linearGradient id="tGoldRow2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1058" y2="100">
+                                        <stop offset="0%" stop-color="#FFF7DC"/>
+                                        <stop offset="50%" stop-color="#D4AF37"/>
+                                        <stop offset="100%" stop-color="#F3E5AB"/>
+                                    </linearGradient>
+                                    <!-- Official Balanced 1:1 Squircle Mask -->
+                                    <mask id="aeTicketMask" maskUnits="userSpaceOnUse" x="-70" y="-70" width="140" height="140">
+                                        <rect x="-70" y="-70" width="140" height="140" fill="black"/>
+                                        <path transform="rotate(-45)" fill="white" d="M 27.5 0 C 27.5 43.13 20.63 57.5 0 57.5 C -20.63 57.5 -27.5 43.13 -27.5 0 C -27.5 -43.13 -20.63 -57.5 0 -57.5 C 20.63 -57.5 27.5 -43.13 27.5 0 Z"/>
+                                        <path transform="rotate(45)" fill="white" d="M 27.5 0 C 27.5 43.13 20.63 57.5 0 57.5 C -20.63 57.5 -27.5 43.13 -27.5 0 C -27.5 -43.13 -20.63 -57.5 0 -57.5 C 20.63 -57.5 27.5 -43.13 27.5 0 Z"/>
+                                        <circle cx="0" cy="0" r="20.5" fill="black"/>
+                                        <g fill="none" stroke="black" stroke-width="4.6" stroke-linecap="butt">
+                                            <path d="M -38.6 -1.4 Q -26.5 -26.5 -1.4 -38.6"/>
+                                            <path d="M 38.6 1.4 Q 26.5 26.5 1.4 38.6"/>
+                                        </g>
+                                        <g fill="none" stroke="black" stroke-width="4.6" stroke-linecap="butt">
+                                            <path d="M 34.6 -9.2 Q 25.6 -25.6 9.2 -34.6"/>
+                                            <path d="M -34.6 9.2 Q -25.6 25.6 -9.2 34.6"/>
+                                        </g>
+                                    </mask>
+                                </defs>
+                                <!-- Official ANHOR EVOLUTION Orbital Emblem (1:1 Square Proportions, Static) -->
+                                <g transform="translate(180, 48) scale(0.92)">
+                                    <rect x="-56" y="-56" width="112" height="112" fill="url(#tGold)" mask="url(#aeTicketMask)"/>
+                                    <circle cx="0" cy="0" r="9.6" fill="none" stroke="url(#tGold)" stroke-width="7.6"/>
+                                </g>
+                                <!-- Official Precision-Filled "ANHOR" Wordmark -->
+                                <g transform="translate(106.74, 112) scale(0.22)" fill="url(#tGoldRow1)" fill-rule="evenodd">
+                                    <path d="M 0 100 L 32 18 Q 39 0 55 0 Q 71 0 78 18 L 110 100 H 85 L 59 33 Q 55 22.8 51 33 L 25 100 Z"/>
+                                    <path transform="translate(130, 0)" d="M 0 100 V 0 H 27 L 88 65 V 0 H 112 V 100 H 85 L 24 35 V 100 Z"/>
+                                    <path transform="translate(270, 0)" d="M 0 0 H 24 V 39 H 88 V 0 H 112 V 100 H 88 V 61 H 24 V 100 H 0 Z"/>
+                                    <path transform="translate(406, 0)" d="M 36 0 H 88 A 36 36 0 0 1 124 36 V 64 A 36 36 0 0 1 88 100 H 36 A 36 36 0 0 1 0 64 V 36 A 36 36 0 0 1 36 0 Z M 38 22 A 14 14 0 0 0 24 36 V 64 A 14 14 0 0 0 38 78 H 86 A 14 14 0 0 0 100 64 V 36 A 14 14 0 0 0 86 22 Z"/>
+                                    <path transform="translate(554, 0)" d="M 0 100 V 0 H 81 A 31 31 0 0 1 112 31 A 31 31 0 0 1 92.5 59.8 L 112 100 H 86 L 67.5 62 H 24 V 100 Z M 24 21 V 41 H 78 A 10 10 0 0 0 88 31 A 10 10 0 0 0 78 21 Z"/>
+                                </g>
+                                <!-- Official Precision-Filled "EVOLUTION" Wordmark -->
+                                <g transform="translate(63.62, 143) scale(0.22)" fill="url(#tGoldRow2)" fill-rule="evenodd">
+                                    <path d="M 108 0 V 22 H 38 A 14 14 0 0 0 24 36 V 64 A 14 14 0 0 0 38 78 H 108 V 100 H 36 A 36 36 0 0 1 0 64 V 36 A 36 36 0 0 1 36 0 Z M 40 39 H 108 V 61 H 40 Z"/>
+                                    <path transform="translate(120, 0)" d="M 0 0 H 25 L 51 67 Q 55 77.2 59 67 L 85 0 H 110 L 78 82 Q 71 100 55 100 Q 39 100 32 82 Z"/>
+                                    <path transform="translate(246, 0)" d="M 36 0 H 88 A 36 36 0 0 1 124 36 V 64 A 36 36 0 0 1 88 100 H 36 A 36 36 0 0 1 0 64 V 36 A 36 36 0 0 1 36 0 Z M 38 22 A 14 14 0 0 0 24 36 V 64 A 14 14 0 0 0 38 78 H 86 A 14 14 0 0 0 100 64 V 36 A 14 14 0 0 0 86 22 Z"/>
+                                    <path transform="translate(392, 0)" d="M 0 0 H 24 V 68 A 10 10 0 0 0 34 78 H 92 V 100 H 32 A 32 32 0 0 1 0 68 Z"/>
+                                    <path transform="translate(500, 0)" d="M 0 0 H 24 V 64 A 14 14 0 0 0 38 78 H 74 A 14 14 0 0 0 88 64 V 0 H 112 V 64 A 36 36 0 0 1 76 100 H 36 A 36 36 0 0 1 0 64 Z"/>
+                                    <path transform="translate(626, 0)" d="M 0 0 H 112 V 22 H 68 V 100 H 44 V 22 H 0 Z"/>
+                                    <path transform="translate(752, 0)" d="M 0 0 H 24 V 100 H 0 Z"/>
+                                    <path transform="translate(798, 0)" d="M 36 0 H 88 A 36 36 0 0 1 124 36 V 64 A 36 36 0 0 1 88 100 H 36 A 36 36 0 0 1 0 64 V 36 A 36 36 0 0 1 36 0 Z M 38 22 A 14 14 0 0 0 24 36 V 64 A 14 14 0 0 0 38 78 H 86 A 14 14 0 0 0 100 64 V 36 A 14 14 0 0 0 86 22 Z"/>
+                                    <path transform="translate(946, 0)" d="M 0 100 V 0 H 27 L 88 65 V 0 H 112 V 100 H 85 L 24 35 V 100 Z"/>
+                                </g>
+                            </svg>
+                            <span class="text-[9.5px] uppercase tracking-[0.22em] text-gold-300 font-semibold">YIL YAKUNIGA BAG‘ISHLANGAN GALA-KECHA</span>
+                            <span class="font-cinzel text-xs sm:text-sm font-bold text-gold-gradient tracking-[0.18em] mt-1">FUTURE LEGENDS 2027</span>
+                        </div>
+
+                        <div class="ticket-divider my-4"></div>
+
+                        <!-- Guest Info -->
+                        <div class="text-center space-y-1.5 mb-5">
+                            <p class="text-[10px] uppercase tracking-[0.22em] text-gold-200/70">Hurmatli Mehmon</p>
+                            <h3 id="ticketName" class="font-playfair text-2xl font-bold text-cream leading-snug">Ism Familiya</h3>
+                            <p id="ticketPosition" class="text-sm text-gold-200 font-medium">Lavozim</p>
+                            <div class="inline-block px-3.5 py-1 rounded-full bg-gold-400/15 border border-gold-400/40 text-xs text-gold-300 font-medium mt-1" id="ticketDept">
+                                Bo‘lim
+                            </div>
+                        </div>
+
+                        <!-- Event Details Grid -->
+                        <div class="grid grid-cols-2 gap-3 bg-velvet-950/60 rounded-2xl p-3.5 border border-gold-400/20 text-center mb-5">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-wider text-gold-300/70">Sana va Vaqt</p>
+                                <p class="text-xs sm:text-sm font-semibold text-cream mt-0.5">08.01.2027 • 18:00</p>
+                                <p class="text-[10px] text-gold-200/75 mt-0.5">Tantanali qabul</p>
+                            </div>
+                            <div class="border-l border-gold-400/20 flex flex-col justify-center">
+                                <p class="text-[10px] uppercase tracking-wider text-gold-300/70">Manzil</p>
+                                <p class="text-xs sm:text-sm font-semibold text-cream mt-0.5">Yakkasaroy Saroyi</p>
+                            </div>
+                        </div>
+
+                        <!-- QR Code & VIP ID -->
+                        <div class="flex flex-col items-center">
+                            <div class="p-2.5 bg-white rounded-2xl shadow-lg mb-3">
+                                <div id="ticketQRCode" class="w-[120px] h-[120px] flex items-center justify-center"></div>
+                            </div>
+                            <p class="text-[10px] uppercase tracking-[0.25em] text-gold-200/70">VIP ID Raqami</p>
+                            <p id="ticketIdDisplay" class="font-cinzel text-base font-bold text-gold-300 tracking-widest mt-0.5">AE-2027-0000</p>
+                            <p class="text-[10px] text-gold-200/65 mt-1.5">✦ Ushbu raqam kecha yakunidagi Loto o‘yinida ishtirok etadi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download PNG Button -->
+                <div class="flex flex-col items-center gap-2.5">
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button type="button" id="downloadPngBtn" class="btn-gold rounded-2xl px-7 py-3.5 font-bold text-sm sm:text-base flex items-center gap-2.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            <span>PNG yuklab olish</span>
+                        </button>
+                        <a href="#lotto-game" class="px-6 py-3.5 rounded-2xl bg-velvet-800/90 hover:bg-velvet-700 border border-gold-400/40 text-gold-100 text-sm sm:text-base font-medium transition-all flex items-center gap-2">
+                            <span>🎲 Loto o‘yiniga o‘tish</span>
+                        </a>
+                    </div>
+                    <p class="text-[11px] text-cream/55 text-center max-w-sm">
+                        Telegram ichida yuklab olish ishlamasa, sahifani Safari / Chrome’da oching yoki skrinshot oling.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ornamental Section Divider -->
+        <div class="flex items-center justify-center gap-4 my-6 opacity-60">
+            <div class="h-px w-20 bg-gradient-to-r from-transparent to-gold-400"></div>
+            <span class="text-gold-400 text-xs">✦</span>
+            <div class="h-px w-20 bg-gradient-to-l from-transparent to-gold-400"></div>
+        </div>
+
+        <!-- ==================== LOTTO / RAFFLE GAME SECTION ==================== -->
+        <section class="py-10 reveal" id="lotto-game">
+            <div class="text-center mb-7">
+                <span class="text-[11px] uppercase tracking-[0.28em] text-gold-300/80">Oqshom Sovrinli O‘yini</span>
+                <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient mt-1.5">FUTURE LEGENDS LOTO</h2>
+                <p class="text-xs sm:text-sm text-cream/70 mt-2 max-w-md mx-auto">
+                    QR-kod ostidagi VIP ID raqamlari kazino barabanida jonli aylanib tushadi — katta ekranda hamma kuzatishi mumkin!
+                </p>
+            </div>
+
+            <!-- Anchor used to restore card when exiting fullscreen stage mode -->
+            <div id="lottoStageAnchor">
+                <div id="lottoStageCard" class="casino-stage-card glass-card rounded-3xl p-5 sm:p-8 text-center relative overflow-hidden">
+                    <div class="stage-inner mx-auto">
+                        <!-- Top Controls Bar -->
+                        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <div class="px-3 py-1.5 rounded-full bg-velvet-950/75 border border-gold-400/35 text-xs text-gold-200">
+                                    O‘yindagi chiptalar: <span id="lottoPoolCount" class="font-bold text-gold-300">0</span> ta
+                                </div>
+                                <div id="lottoMyTicketBadge" class="hidden px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-xs text-emerald-200">
+                                    Sizniki: <span id="lottoMyTicketId" class="font-cinzel font-bold text-emerald-300">AE-2027-0000</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 ml-auto">
+                                <button type="button" id="lottoSyncBtn" class="hidden px-3 py-1.5 rounded-full bg-velvet-950/80 hover:bg-velvet-800 border border-gold-400/35 text-gold-200 text-xs font-medium transition-colors flex items-center gap-1.5" title="Google Sheets bazasidan yangilash">
+                                    <span id="lottoSyncIcon">↻</span>
+                                    <span class="hidden sm:inline">Yangilash</span>
+                                </button>
+                                <button type="button" id="lottoSoundBtn" class="px-3 py-1.5 rounded-full bg-velvet-950/80 hover:bg-velvet-800 border border-gold-400/35 text-gold-200 text-xs font-medium transition-colors flex items-center gap-1.5">
+                                    <span id="lottoSoundIcon">🔊</span>
+                                    <span id="lottoSoundLabel" class="hidden sm:inline">Ovoz</span>
+                                </button>
+                                <button type="button" id="lottoFullscreenBtn" class="px-3.5 py-1.5 rounded-full bg-gold-400/15 hover:bg-gold-400/25 border border-gold-400/45 text-gold-200 text-xs font-semibold transition-colors flex items-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+                                    <span id="lottoFullscreenLabel">Katta ekran</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Live Status Banner -->
+                        <div class="mb-4">
+                            <p id="lottoStatusBanner" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-velvet-950/70 border border-gold-400/30 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-200 font-semibold">
+                                <span>✦</span>
+                                <span>Tayyor • Barabanni aylantiring</span>
+                                <span>✦</span>
+                            </p>
+                        </div>
+
+                        <!-- CASINO VERTICAL SLOT MACHINE DRUM -->
+                        <div id="lottoDrumWrapper" class="mb-6">
+                            <div id="casinoHousing" class="casino-housing rounded-3xl p-3 sm:p-4 max-w-full inline-block w-full">
+                                <!-- Top Marquee Bulbs -->
+                                <div class="marquee-row mb-3" id="marqueeTop"></div>
+
+                                <!-- Brass Prefix Nameplate -->
+                                <div class="inline-flex items-center justify-center gap-2 px-5 py-1 rounded-full bg-gradient-to-r from-velvet-950 via-velvet-800 to-velvet-950 border border-gold-400/55 shadow-inner mb-3">
+                                    <span class="text-gold-400 text-[10px]">◆</span>
+                                    <span class="font-cinzel text-sm sm:text-lg font-bold text-gold-gradient tracking-[0.22em]">AE — 2027</span>
+                                    <span class="text-gold-400 text-[10px]">◆</span>
+                                </div>
+
+                                <!-- Reels Viewport with Golden Payline & Side Arrows -->
+                                <div class="relative flex items-center justify-center gap-1.5 sm:gap-3 px-2 sm:px-4 py-1">
+                                    <!-- Left Arrow Marker -->
+                                    <span class="text-gold-300 text-sm sm:text-xl font-bold drop-shadow-[0_0_8px_rgba(243,229,171,0.85)] select-none">▶</span>
+
+                                    <!-- Reels Group Container -->
+                                    <div class="relative flex items-center justify-center gap-1.5 sm:gap-2.5 md:gap-3.5">
+                                        <div class="slot-payline-window rounded-lg"></div>
+                                        <div id="lottoReel0" class="slot-reel"><div id="lottoStrip0" class="slot-strip font-cinzel font-bold"></div></div>
+                                        <div id="lottoReel1" class="slot-reel"><div id="lottoStrip1" class="slot-strip font-cinzel font-bold"></div></div>
+                                        <div id="lottoReel2" class="slot-reel"><div id="lottoStrip2" class="slot-strip font-cinzel font-bold"></div></div>
+                                        <div id="lottoReel3" class="slot-reel"><div id="lottoStrip3" class="slot-strip font-cinzel font-bold"></div></div>
+                                    </div>
+
+                                    <!-- Right Arrow Marker -->
+                                    <span class="text-gold-300 text-sm sm:text-xl font-bold drop-shadow-[0_0_8px_rgba(243,229,171,0.85)] select-none">◀</span>
+                                </div>
+
+                                <!-- Live Rolling Candidate Preview Ticker -->
+                                <div class="mt-3 h-5 flex items-center justify-center">
+                                    <span id="lottoCandidateTicker" class="text-[11px] sm:text-xs text-gold-200/75 tracking-wider font-medium">
+                                        Omadli VIP chipta raqami kutilmoqda
+                                    </span>
+                                </div>
+
+                                <!-- Bottom Marquee Bulbs -->
+                                <div class="marquee-row mt-2.5" id="marqueeBottom"></div>
+                            </div>
+                        </div>
+
+                        <!-- Winner Spotlight Card -->
+                        <div id="lottoWinnerCard" class="hidden rounded-2xl bg-gradient-to-b from-gold-400/25 via-velvet-900/90 to-velvet-950/95 border-2 border-gold-400/75 p-5 sm:p-6 mb-6 max-w-md mx-auto shadow-[0_0_45px_rgba(212,175,55,0.32)]">
+                            <div class="text-xs uppercase tracking-[0.26em] text-gold-300 font-bold mb-1">★ TABRIKLAYMIZ! G‘OLIB ★</div>
+                            <h3 id="lottoWinnerName" class="font-playfair text-2xl sm:text-3xl font-bold text-cream mt-1">Ism Familiya</h3>
+                            <p id="lottoWinnerMeta" class="text-xs sm:text-sm text-gold-200/90 mt-1">Lavozim • Bo‘lim</p>
+                            <div id="lottoWinnerIdBadge" class="inline-block mt-3 px-5 py-1.5 rounded-full bg-velvet-950/90 border border-gold-400/60 font-cinzel text-sm font-bold text-gold-gradient tracking-[0.2em]">
+                                AE-2027-0000
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                            <button type="button" id="spinLottoBtn" class="w-full sm:w-auto btn-gold rounded-2xl px-9 py-4 font-bold text-sm sm:text-base tracking-wide flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed">
+                                <span id="spinLottoBtnText">Barabanni aylantirish</span>
+                                <span class="text-lg">✦</span>
+                            </button>
+                            <button type="button" id="resetLottoBtn" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-velvet-950/75 hover:bg-velvet-800 border border-gold-400/35 text-gold-200/90 text-xs sm:text-sm font-medium transition-colors disabled:opacity-50">
+                                Qayta boshlash
+                            </button>
+                        </div>
+
+                        <!-- Active VIP Tickets Strip (hidden in fullscreen so stage stays uncluttered) -->
+                        <div class="stage-hide-in-fs mt-7 pt-5 border-t border-gold-400/15 text-left">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="text-[11px] uppercase tracking-[0.2em] text-gold-300/80">O‘yinda qatnashayotgan raqamlar</span>
+                                <span id="lottoRemainingLabel" class="text-[11px] text-cream/55">0 ta qoldi</span>
+                            </div>
+                            <div id="lottoTicketsStrip" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pr-1"></div>
+                        </div>
+
+                        <!-- Drawn Winners History -->
+                        <div id="lottoHistoryWrapper" class="stage-hide-in-fs hidden mt-6 pt-5 border-t border-gold-400/15 text-left">
+                            <h4 class="text-[11px] uppercase tracking-[0.2em] text-gold-300/80 mb-3">Aniqlangan g‘oliblar tarixi</h4>
+                            <div id="lottoHistoryList" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FOOTER ==================== -->
+        <footer class="pt-10 pb-6 text-center border-t border-gold-400/15 mt-8">
+            <p class="font-cinzel text-sm tracking-[0.22em] text-gold-300/90 mb-1.5">ANHOR EVOLUTION</p>
+            <p class="text-xs text-cream/50 mb-5">ANHOR EVOLUTION • Yil yakuniga bag‘ishlangan gala kecha • 2027</p>
+
+            <!-- Subtle PIN-Protected HR Analytics Button -->
+            <button type="button" id="openHrModalBtn" class="text-[11px] uppercase tracking-[0.2em] text-gold-300/55 hover:text-gold-300 border border-gold-400/20 hover:border-gold-400/50 rounded-full px-4 py-1.5 transition-all inline-flex items-center gap-1.5">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                <span>HR Analitika</span>
+            </button>
+        </footer>
+    </main>
+
+    <!-- ==================== PIN-CODE ACCESS MODAL ==================== -->
+    <div id="pinModal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-card rounded-3xl w-full max-w-sm border-gold-400/50 p-6 sm:p-7 text-center relative">
+            <button type="button" id="closePinModalBtn" aria-label="Yopish"
+                    class="absolute top-4 right-4 w-8 h-8 rounded-full bg-velvet-800 hover:bg-velvet-700 border border-gold-400/30 text-gold-200 flex items-center justify-center text-sm transition-colors">
+                ✕
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-gold-400/15 border border-gold-400/40 flex items-center justify-center mx-auto mb-3 text-gold-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <h3 class="font-cinzel text-lg font-bold text-gold-gradient">TASHKILOTCHI KIRISHI</h3>
+            <p id="pinModalSubtitle" class="text-xs text-cream/65 mt-1 mb-5">HR Analitika va baza boshqaruvi uchun PIN-kodni kiriting</p>
+            <form id="pinForm" class="space-y-3.5">
+                <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN-kod"
+                       class="w-full px-4 py-3 rounded-2xl bg-velvet-950/80 border border-gold-400/35 focus:border-gold-400 focus:outline-none text-cream text-center tracking-[0.35em] font-cinzel text-lg placeholder-cream/30">
+                <p id="pinErrorMsg" class="hidden text-xs text-rose-300"></p>
+                <button type="submit" id="pinSubmitBtn" class="w-full btn-gold rounded-2xl px-6 py-3 font-bold text-sm tracking-wide">
+                    Tasdiqlash
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== HR ANALYTICS DASHBOARD MODAL ==================== -->
+    <div id="hrModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-card rounded-3xl w-full max-w-2xl max-h-[88vh] flex flex-col border-gold-400/50 overflow-hidden">
+            <!-- Modal Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-6 py-4 border-b border-gold-400/20">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="font-cinzel text-lg sm:text-xl font-bold text-gold-gradient">HR ANALITIKA PANELI</h3>
+                        <span id="hrModeBadge" class="text-[10px] px-2.5 py-0.5 rounded-full border border-amber-300/35 bg-amber-400/10 text-amber-200 font-medium">Demo rejim</span>
+                    </div>
+                    <p class="text-xs text-cream/60 mt-0.5">Tashriflar va tasdiqlangan VIP mehmonlar statistikasi</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="hrSyncBtn" class="hidden px-3 py-2 rounded-xl bg-velvet-800 hover:bg-velvet-700 border border-gold-400/35 text-gold-200 text-xs font-medium transition-colors">
+                        ↻ Yangilash
+                    </button>
+                    <button type="button" id="exportCsvBtn" class="px-3.5 py-2 rounded-xl bg-gold-400/15 hover:bg-gold-400/25 border border-gold-400/40 text-gold-200 text-xs font-medium transition-colors">
+                        CSV yuklab olish
+                    </button>
+                    <button type="button" id="closeHrModalBtn" class="w-9 h-9 rounded-full bg-velvet-800 hover:bg-velvet-700 border border-gold-400/30 text-gold-200 flex items-center justify-center transition-colors">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 overflow-y-auto space-y-6">
+                <!-- Demo Mode Notice (shown only when Google Sheets URL is not pasted yet) -->
+                <div id="hrDemoNotice" class="hidden rounded-2xl bg-amber-500/10 border border-amber-300/30 px-4 py-3 text-xs text-amber-100/90 leading-relaxed">
+                    Hozir <strong>Demo (lokal xotira)</strong> rejimi ishlayapti: boshqa telefonlardagi javoblar bu yerga kelishi uchun kodning boshidagi <code class="text-gold-300">GOOGLE_SHEETS_URL</code> qatoriga Google Apps Script havolasini qo‘ying (yo‘riqnomada tayyor kod bor).
+                </div>
+
+                <!-- Key Metrics -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="rounded-2xl bg-velvet-950/70 border border-gold-400/25 p-3.5 text-center">
+                        <p class="text-[10px] uppercase tracking-wider text-gold-300/75">Tashriflar</p>
+                        <p id="hrTotalVisits" class="font-cinzel text-2xl font-bold text-gold-gradient mt-1">0</p>
+                    </div>
+                    <div class="rounded-2xl bg-velvet-950/70 border border-emerald-400/30 p-3.5 text-center">
+                        <p class="text-[10px] uppercase tracking-wider text-emerald-300/85">Boradi</p>
+                        <p id="hrAttendingCount" class="font-cinzel text-2xl font-bold text-emerald-300 mt-1">0</p>
+                    </div>
+                    <div class="rounded-2xl bg-velvet-950/70 border border-rose-400/30 p-3.5 text-center">
+                        <p class="text-[10px] uppercase tracking-wider text-rose-300/85">Bora olmaydi</p>
+                        <p id="hrDeclinedCount" class="font-cinzel text-2xl font-bold text-rose-300 mt-1">0</p>
+                    </div>
+                    <div class="rounded-2xl bg-velvet-950/70 border border-amber-300/30 p-3.5 text-center">
+                        <p class="text-[10px] uppercase tracking-wider text-amber-200/85">Boshqa ishi bor</p>
+                        <p id="hrMaybeCount" class="font-cinzel text-2xl font-bold text-amber-200 mt-1">0</p>
+                    </div>
+                </div>
+
+                <!-- Department Breakdown -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-gold-300/85 mb-3">Bo‘limlar kesimida</h4>
+                    <div id="hrDeptBreakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </div>
+
+                <!-- Registered Guests Search & List -->
+                <div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <h4 class="text-xs uppercase tracking-[0.2em] text-gold-300/85">Ro‘yxatdan o‘tgan mehmonlar</h4>
+                        <input type="text" id="guestSearchInput" placeholder="Ism, bo‘lim yoki ID bo‘yicha qidirish..."
+                               class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-velvet-950/80 border border-gold-400/30 focus:border-gold-400 focus:outline-none text-xs text-cream placeholder-cream/40">
+                    </div>
+                    <div id="hrGuestList" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <script>
+        // ============================================================
+        // 0. SOZLAMALAR (Google Apps Script успешно подключён!)
+        // ============================================================
+        const CONFIG = {
+            // 1) Ваша живая ссылка Google Apps Script Web App (общая база Google Таблиц):
+            GOOGLE_SHEETS_URL: "https://script.google.com/macros/s/AKfycbxFxbQReSVmhzmaqSkEibItqqnz057I8xUh6VPT2dNRF0jXujS33y2h173p8PUDVxSy/exec",
+
+            // 2) PIN-код организатора для HR Analitika и сброса Лото.
+            //    Должен совпадать с ADMIN_PIN в Google Apps Script.
+            HR_PIN_CODE: "2027",
+
+            // 3) Если true — даже запуск барабана Лото будет запрашивать PIN-код.
+            LOCK_LOTTO_SPIN_WITH_PIN: false,
+
+            // 4) Показывать 3 тестовых гостей, ТОЛЬКО пока GOOGLE_SHEETS_URL пустой.
+            SHOW_DEMO_GUESTS_WITHOUT_BACKEND: true
+        };
+
+        const IS_REMOTE_CONNECTED = Boolean(CONFIG.GOOGLE_SHEETS_URL && CONFIG.GOOGLE_SHEETS_URL.trim().startsWith("https://"));
+
+        // ==========================================
+        // 1. TOAST HELPER (No alert/confirm)
+        // ==========================================
+        let toastTimer = null;
+        function showToast(message, icon = "✦") {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMsg").textContent = message;
+            document.getElementById("toastIcon").textContent = icon;
+            toast.classList.remove("opacity-0", "pointer-events-none");
+            toast.classList.add("opacity-100");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("opacity-100");
+                toast.classList.add("opacity-0", "pointer-events-none");
+            }, 3800);
+        }
+
+        // Escape HTML utility to prevent XSS in dynamic lists
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function normalizeName(str) {
+            return String(str || "").trim().toLowerCase().replace(/\s+/g, " ");
+        }
+
+        // ==========================================
+        // 2. FLOATING GOLD PARTICLES CANVAS
+        // ==========================================
+        const canvas = document.getElementById("particleCanvas");
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+        let confettiParticles = [];
+
+        function initParticles() {
+            const count = Math.min(65, Math.max(28, Math.floor((canvas.width * canvas.height) / 24000)));
+            particles = Array.from({ length: count }, () => {
+                const isBokeh = Math.random() < 0.25;
+                return {
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.28,
+                    vy: -(Math.random() * 0.35 + 0.12),
+                    r: isBokeh ? Math.random() * 14 + 6 : Math.random() * 2.2 + 0.8,
+                    alpha: isBokeh ? Math.random() * 0.14 + 0.04 : Math.random() * 0.55 + 0.2,
+                    phase: Math.random() * Math.PI * 2,
+                    isBokeh
+                };
+            });
+        }
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        function launchConfettiBurst() {
+            const colors = ["#FFF7DC", "#F3E5AB", "#D4AF37", "#E6C875", "#FFFFFF", "#B58E24"];
+            const cx = canvas.width / 2;
+            const cy = canvas.height * 0.45;
+            for (let i = 0; i < 85; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 7 + 2.5;
+                confettiParticles.push({
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 3.5,
+                    w: Math.random() * 7 + 4,
+                    h: Math.random() * 4 + 2.5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.25,
+                    life: 1
+                });
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const p of particles) {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.phase += 0.015;
+
+                if (p.y < -20) {
+                    p.y = canvas.height + 20;
+                    p.x = Math.random() * canvas.width;
+                }
+                if (p.x < -20) p.x = canvas.width + 20;
+                if (p.x > canvas.width + 20) p.x = -20;
+
+                const twinkleAlpha = p.alpha * (0.75 + 0.25 * Math.sin(p.phase));
+                ctx.beginPath();
+                if (p.isBokeh) {
+                    const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+                    grad.addColorStop(0, `rgba(243, 229, 171, ${twinkleAlpha})`);
+                    grad.addColorStop(1, "rgba(212, 175, 55, 0)");
+                    ctx.fillStyle = grad;
+                } else {
+                    ctx.fillStyle = `rgba(243, 229, 171, ${twinkleAlpha})`;
+                }
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Render celebratory confetti bursts
+            for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                const c = confettiParticles[i];
+                c.x += c.vx;
+                c.y += c.vy;
+                c.vy += 0.14;
+                c.vx *= 0.99;
+                c.rot += c.vRot;
+                c.life -= 0.012;
+                if (c.life <= 0) {
+                    confettiParticles.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.translate(c.x, c.y);
+                ctx.rotate(c.rot);
+                ctx.globalAlpha = Math.max(0, c.life);
+                ctx.fillStyle = c.color;
+                ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+        animateParticles();
+
+        // ==========================================
+        // 3. SCROLL REVEAL ANIMATIONS
+        // ==========================================
+        const revealEls = document.querySelectorAll(".reveal");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                }
+            });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => observer.observe(el));
+
+        // ==========================================
+        // 4. LIVE COUNTDOWN TIMER (2027-01-08 18:00 +05:00)
+        // ==========================================
+        const targetDate = new Date("2027-01-08T18:00:00+05:00").getTime();
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = Math.max(0, targetDate - now);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+            document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+            document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, "0");
+            document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, "0");
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ==========================================
+        // 5. INTERACTIVE VENUE PHOTO CAROUSEL
+        // ==========================================
+        const carouselTrack = document.getElementById("carouselTrack");
+        const carouselDots = document.querySelectorAll("#carouselDots button");
+        const totalSlides = carouselDots.length;
+        let currentSlide = 0;
+
+        function goToSlide(index) {
+            currentSlide = (index + totalSlides) % totalSlides;
+            carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+            carouselDots.forEach((dot, i) => {
+                if (i === currentSlide) {
+                    dot.className = "w-2.5 h-2.5 rounded-full bg-gold-300 transition-all";
+                } else {
+                    dot.className = "w-2 h-2 rounded-full bg-gold-200/40 transition-all";
+                }
+            });
+        }
+
+        document.getElementById("carouselPrev").addEventListener("click", () => goToSlide(currentSlide - 1));
+        document.getElementById("carouselNext").addEventListener("click", () => goToSlide(currentSlide + 1));
+        carouselDots.forEach(dot => {
+            dot.addEventListener("click", () => goToSlide(Number(dot.dataset.slide)));
+        });
+
+        // Touch swipe support for carousel
+        let touchStartX = 0;
+        const venueCarousel = document.getElementById("venueCarousel");
+        venueCarousel.addEventListener("touchstart", (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        venueCarousel.addEventListener("touchend", (e) => {
+            const diffX = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diffX) > 40) {
+                goToSlide(diffX < 0 ? currentSlide + 1 : currentSlide - 1);
+            }
+        }, { passive: true });
+
+        // ==========================================
+        // 6. STORAGE, GOOGLE SHEETS SYNC & ADMIN PIN
+        // ==========================================
+        const STORAGE_VISITS_KEY = "anhor_fl2027_visits";
+        const STORAGE_GUESTS_KEY = "anhor_fl2027_guests";
+        const STORAGE_MY_TICKET_KEY = "anhor_fl2027_my_ticket";
+        const SESSION_VISITED_KEY = "anhor_fl2027_visited_once";
+        const SESSION_PIN_KEY = "anhor_fl2027_admin_pin";
+
+        const DEPARTMENTS = [
+            "HR",
+            "Buhgalteriya",
+            "Sotuv bo‘limi",
+            "Marketing",
+            "Servis Call Senter",
+            "Snabjeniya",
+            "Starshiy Operator",
+            "Starshiy Kassir",
+            "Arenda bo‘yicha menedjerlar",
+            "Boshqaruv / AUP"
+        ];
+
+        let totalVisits = 0;
+        let registeredGuests = [];
+        let currentTicketGuest = null;
+        let adminPinVerified = null; // Holds verified PIN for current browser tab session
+
+        function loadLocalMyTicket() {
+            try {
+                const raw = localStorage.getItem(STORAGE_MY_TICKET_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function saveLocalMyTicket(record) {
+            try {
+                if (record) localStorage.setItem(STORAGE_MY_TICKET_KEY, JSON.stringify(record));
+            } catch (err) {}
+        }
+
+        function loadLocalVisits() {
+            try {
+                let count = parseInt(localStorage.getItem(STORAGE_VISITS_KEY) || "0", 10);
+                if (!sessionStorage.getItem(SESSION_VISITED_KEY)) {
+                    count += 1;
+                    localStorage.setItem(STORAGE_VISITS_KEY, String(count));
+                    sessionStorage.setItem(SESSION_VISITED_KEY, "1");
+                }
+                return Math.max(1, count);
+            } catch (err) {
+                return 1;
+            }
+        }
+
+        function loadLocalDemoGuests() {
+            try {
+                const raw = localStorage.getItem(STORAGE_GUESTS_KEY);
+                if (raw) return JSON.parse(raw);
+                if (!CONFIG.SHOW_DEMO_GUESTS_WITHOUT_BACKEND) return [];
+                const sampleGuests = [
+                    { ticketId: "AE-2027-1042", name: "Madina Rustamova", position: "HR Menedjer", department: "HR", status: "Boradi", reason: "", createdAtMs: Date.now() - 86400000 },
+                    { ticketId: "AE-2027-1089", name: "Sardorbek Alimov", position: "Sotuv bo‘limi rahbari", department: "Sotuv bo‘limi", status: "Boradi", reason: "", createdAtMs: Date.now() - 43200000 },
+                    { ticketId: "AE-2027-1124", name: "Dilnoza Karimova", position: "Bosh hisobchi", department: "Buhgalteriya", status: "Boshqa ishlarim bor", reason: "Xizmat safari sababli keyinroq aniqlik kiritaman", createdAtMs: Date.now() - 21600000 }
+                ];
+                localStorage.setItem(STORAGE_GUESTS_KEY, JSON.stringify(sampleGuests));
+                return sampleGuests;
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function saveLocalDemoGuests(guests) {
+            try {
+                localStorage.setItem(STORAGE_GUESTS_KEY, JSON.stringify(guests));
+            } catch (err) {
+                console.warn("LocalStorage saqlashda xatolik:", err);
+            }
+        }
+
+        // Send POST as text/plain to bypass Google Apps Script CORS OPTIONS preflight cleanly
+        async function postToSheets(payload) {
+            const resp = await fetch(CONFIG.GOOGLE_SHEETS_URL.trim(), {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload),
+                redirect: "follow"
+            });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            return await resp.json();
+        }
+
+        // Track shared visit count on Google Sheets (once per session)
+        async function trackRemoteVisit() {
+            if (!IS_REMOTE_CONNECTED) return;
+            try {
+                if (!sessionStorage.getItem(SESSION_VISITED_KEY)) {
+                    const data = await postToSheets({ action: "visit" });
+                    if (data && data.ok && typeof data.visits === "number") {
+                        totalVisits = data.visits;
+                    }
+                    sessionStorage.setItem(SESSION_VISITED_KEY, "1");
+                }
+            } catch (err) {
+                console.warn("Tashrif hisoblagichi bilan ulanish xatosi:", err);
+            }
+        }
+
+        // Fetch full live guest list + visits using verified organizer PIN
+        async function syncFromSheets(pin, silent = false) {
+            if (!IS_REMOTE_CONNECTED) return { ok: true };
+            const url = `${CONFIG.GOOGLE_SHEETS_URL.trim()}?action=list&pin=${encodeURIComponent(pin)}`;
+            try {
+                const resp = await fetch(url, { method: "GET", redirect: "follow" });
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const data = await resp.json();
+                if (!data || !data.ok) {
+                    return { ok: false, error: (data && data.error) || "Noto‘g‘ri PIN-kod" };
+                }
+                registeredGuests = Array.isArray(data.guests) ? data.guests : [];
+                if (typeof data.visits === "number") totalVisits = data.visits;
+                refreshLottoUI();
+                if (!hrModal.classList.contains("hidden")) renderHrAnalytics();
+                if (!silent) showToast(`Bazadan ${registeredGuests.length} ta javob yangilandi!`, "✓");
+                return { ok: true };
+            } catch (err) {
+                console.error("Sheets sinxronlash xatoligi:", err);
+                if (!silent) showToast("Baza bilan bog‘lanishda xatolik. Internetni tekshiring.", "!");
+                return { ok: false, error: "Tarmoq xatosi. Qayta urinib ko‘ring." };
+            }
+        }
+
+        // Restore saved admin PIN if already entered in this tab
+        try {
+            const savedPin = sessionStorage.getItem(SESSION_PIN_KEY);
+            if (savedPin) adminPinVerified = savedPin;
+        } catch (err) {}
+
+        // Initialize state
+        currentTicketGuest = loadLocalMyTicket();
+        if (IS_REMOTE_CONNECTED) {
+            registeredGuests = [];
+            totalVisits = 0;
+            trackRemoteVisit();
+            // Auto-show sync button inside Lotto
+            document.getElementById("lottoSyncBtn").classList.remove("hidden");
+            document.getElementById("hrSyncBtn").classList.remove("hidden");
+            if (adminPinVerified) {
+                syncFromSheets(adminPinVerified, true);
+            }
+        } else {
+            totalVisits = loadLocalVisits();
+            registeredGuests = loadLocalDemoGuests();
+        }
+
+        // PIN Modal Logic (Zero browser prompt/alert!)
+        const pinModal = document.getElementById("pinModal");
+        const pinForm = document.getElementById("pinForm");
+        const pinInput = document.getElementById("pinInput");
+        const pinErrorMsg = document.getElementById("pinErrorMsg");
+        const pinSubmitBtn = document.getElementById("pinSubmitBtn");
+        const pinModalSubtitle = document.getElementById("pinModalSubtitle");
+        let pinSuccessCallback = null;
+
+        function requireAdminPin(subtitleText, onSuccess) {
+            if (adminPinVerified) {
+                onSuccess(adminPinVerified);
+                return;
+            }
+            pinModalSubtitle.textContent = subtitleText || "HR Analitika va baza boshqaruvi uchun PIN-kodni kiriting";
+            pinErrorMsg.classList.add("hidden");
+            pinInput.value = "";
+            pinSuccessCallback = onSuccess;
+            pinModal.classList.remove("hidden");
+            pinModal.classList.add("flex");
+            setTimeout(() => pinInput.focus(), 80);
+        }
+
+        function closePinModal() {
+            pinModal.classList.add("hidden");
+            pinModal.classList.remove("flex");
+            pinSuccessCallback = null;
+        }
+
+        document.getElementById("closePinModalBtn").addEventListener("click", closePinModal);
+        pinModal.addEventListener("click", (e) => {
+            if (e.target === pinModal) closePinModal();
+        });
+
+        pinForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const entered = pinInput.value.trim();
+            if (!entered) {
+                pinErrorMsg.textContent = "Iltimos, PIN-kodni kiriting.";
+                pinErrorMsg.classList.remove("hidden");
+                return;
+            }
+
+            pinSubmitBtn.disabled = true;
+            pinSubmitBtn.textContent = "Tekshirilmoqda...";
+            pinErrorMsg.classList.add("hidden");
+
+            try {
+                if (IS_REMOTE_CONNECTED) {
+                    const res = await syncFromSheets(entered, true);
+                    if (!res.ok) {
+                        pinErrorMsg.textContent = res.error || "Noto‘g‘ri PIN-kod!";
+                        pinErrorMsg.classList.remove("hidden");
+                        return;
+                    }
+                } else {
+                    if (entered !== String(CONFIG.HR_PIN_CODE)) {
+                        pinErrorMsg.textContent = "Noto‘g‘ri PIN-kod!";
+                        pinErrorMsg.classList.remove("hidden");
+                        return;
+                    }
+                }
+
+                adminPinVerified = entered;
+                try { sessionStorage.setItem(SESSION_PIN_KEY, entered); } catch (err) {}
+                const cb = pinSuccessCallback;
+                closePinModal();
+                if (typeof cb === "function") cb(entered);
+            } finally {
+                pinSubmitBtn.disabled = false;
+                pinSubmitBtn.textContent = "Tasdiqlash";
+            }
+        });
+
+        // ==========================================
+        // 7. PERSONAL VIP TICKET GENERATOR & QR CODE
+        // ==========================================
+        const rsvpForm = document.getElementById("rsvpForm");
+        const rsvpSubmitBtn = document.getElementById("rsvpSubmitBtn");
+        const ticketResultWrapper = document.getElementById("ticketResultWrapper");
+        const declineConfirmation = document.getElementById("declineConfirmation");
+        const reasonFieldWrapper = document.getElementById("reasonFieldWrapper");
+        const generateBtnText = document.getElementById("generateBtnText");
+        const ticketQRCodeEl = document.getElementById("ticketQRCode");
+        const savedTicketHint = document.getElementById("savedTicketHint");
+
+        function showSavedTicketHintIfAvailable() {
+            if (currentTicketGuest && (currentTicketGuest.status || "Boradi") === "Boradi" && /^AE-2027-\d{4}$/.test(currentTicketGuest.ticketId || "")) {
+                savedTicketHint.classList.remove("hidden");
+            }
+        }
+        showSavedTicketHintIfAvailable();
+
+        function renderVipTicketCard(guest) {
+            document.getElementById("ticketName").textContent = guest.name;
+            document.getElementById("ticketPosition").textContent = guest.position;
+            document.getElementById("ticketDept").textContent = guest.department;
+            document.getElementById("ticketIdDisplay").textContent = guest.ticketId;
+
+            ticketQRCodeEl.innerHTML = "";
+            try {
+                if (typeof QRCode !== "undefined") {
+                    const qrPayload = `ANHOR EVOLUTION | FUTURE LEGENDS 2027\nID: ${guest.ticketId}\nIsm: ${guest.name}\nBo'lim: ${guest.department}`;
+                    new QRCode(ticketQRCodeEl, {
+                        text: qrPayload,
+                        width: 120,
+                        height: 120,
+                        colorDark: "#1A0508",
+                        colorLight: "#FFFFFF",
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                }
+            } catch (err) {
+                console.error("QR kod yaratishda xatolik:", err);
+            }
+
+            declineConfirmation.classList.add("hidden");
+            ticketResultWrapper.classList.remove("hidden");
+            showSavedTicketHintIfAvailable();
+            if (typeof refreshLottoUI === "function") refreshLottoUI();
+            setTimeout(() => {
+                ticketResultWrapper.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 100);
+        }
+
+        document.getElementById("restoreMyTicketBtn").addEventListener("click", () => {
+            if (currentTicketGuest && (currentTicketGuest.status || "Boradi") === "Boradi") {
+                renderVipTicketCard(currentTicketGuest);
+            }
+        });
+
+        // Toggle reason field & submit button text based on attendance selection
+        document.querySelectorAll('input[name="attendanceStatus"]').forEach(radio => {
+            radio.addEventListener("change", (e) => {
+                const isAttending = e.target.value === "Boradi";
+                if (isAttending) {
+                    reasonFieldWrapper.classList.add("hidden");
+                    generateBtnText.textContent = "Tasdiqlash va VIP Taklifnoma olish";
+                } else {
+                    reasonFieldWrapper.classList.remove("hidden");
+                    generateBtnText.textContent = "Javobni HR bo‘limiga yuborish";
+                }
+            });
+        });
+
+        function generateUniqueLocalVipId() {
+            const used = new Set(registeredGuests.map(g => g.ticketId));
+            let id = "";
+            for (let attempt = 0; attempt < 100; attempt++) {
+                const num = Math.floor(1000 + Math.random() * 9000);
+                id = `AE-2027-${num}`;
+                if (!used.has(id)) return id;
+            }
+            return `AE-2027-${String(Date.now()).slice(-4)}`;
+        }
+
+        rsvpForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById("guestName").value.trim();
+            const position = document.getElementById("guestPosition").value.trim();
+            const department = document.getElementById("guestDepartment").value;
+            const status = document.querySelector('input[name="attendanceStatus"]:checked')?.value || "Boradi";
+            const reason = document.getElementById("guestReason").value.trim();
+
+            if (!name || !position || !department) {
+                showToast("Iltimos, barcha majburiy maydonlarni to‘ldiring.", "!");
+                return;
+            }
+
+            const isAttending = status === "Boradi";
+            const originalLabel = generateBtnText.textContent;
+            rsvpSubmitBtn.disabled = true;
+            generateBtnText.textContent = IS_REMOTE_CONNECTED ? "Yuborilmoqda..." : "Saqlanmoqda...";
+
+            try {
+                let guestRecord = null;
+                let isDuplicate = false;
+
+                if (IS_REMOTE_CONNECTED) {
+                    // Save directly to shared Google Sheets backend (unique ID + duplicate check + Telegram alert)
+                    const result = await postToSheets({
+                        action: "register",
+                        name,
+                        position,
+                        department,
+                        status,
+                        reason: isAttending ? "" : reason
+                    });
+
+                    if (!result || !result.ok || !result.record) {
+                        throw new Error((result && result.error) || "Server xatosi");
+                    }
+                    guestRecord = result.record;
+                    isDuplicate = Boolean(result.duplicate);
+
+                    // Update organizer's in-memory list if already synced
+                    const existingIdx = registeredGuests.findIndex(
+                        g => g.ticketId === guestRecord.ticketId || normalizeName(g.name) === normalizeName(guestRecord.name)
+                    );
+                    if (existingIdx >= 0) registeredGuests[existingIdx] = guestRecord;
+                    else registeredGuests.unshift(guestRecord);
+                } else {
+                    // Local Demo Mode (duplicate check + unique ID inside localStorage)
+                    const normName = normalizeName(name);
+                    const existingIdx = registeredGuests.findIndex(g => normalizeName(g.name) === normName);
+
+                    if (existingIdx >= 0) {
+                        const existing = registeredGuests[existingIdx];
+                        if ((existing.status || "Boradi") === "Boradi" && isAttending) {
+                            guestRecord = existing;
+                            isDuplicate = true;
+                        } else {
+                            const updatedId = isAttending
+                                ? (/^AE-2027-\d{4}$/.test(existing.ticketId || "") ? existing.ticketId : generateUniqueLocalVipId())
+                                : (existing.ticketId && existing.ticketId.startsWith("JAVOB-") ? existing.ticketId : "JAVOB-" + Math.floor(1000 + Math.random() * 9000));
+                            guestRecord = {
+                                ticketId: updatedId,
+                                name,
+                                position,
+                                department,
+                                status,
+                                reason: isAttending ? "" : reason,
+                                createdAtMs: Date.now()
+                            };
+                            registeredGuests[existingIdx] = guestRecord;
+                            saveLocalDemoGuests(registeredGuests);
+                        }
+                    } else {
+                        const ticketId = isAttending ? generateUniqueLocalVipId() : "JAVOB-" + Math.floor(1000 + Math.random() * 9000);
+                        guestRecord = {
+                            ticketId,
+                            name,
+                            position,
+                            department,
+                            status,
+                            reason: isAttending ? "" : reason,
+                            createdAtMs: Date.now()
+                        };
+                        registeredGuests.unshift(guestRecord);
+                        saveLocalDemoGuests(registeredGuests);
+                    }
+                }
+
+                currentTicketGuest = guestRecord;
+                saveLocalMyTicket(guestRecord);
+
+                if ((guestRecord.status || status) !== "Boradi") {
+                    ticketResultWrapper.classList.add("hidden");
+                    document.getElementById("declineMessageText").textContent =
+                        `${guestRecord.name}, xabar berganingiz uchun rahmat! «${guestRecord.status}» holatingiz HR Analitika ro‘yxatiga saqlandi.`;
+                    declineConfirmation.classList.remove("hidden");
+                    setTimeout(() => {
+                        declineConfirmation.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }, 100);
+                    showToast("Javobingiz HR bo‘limiga muvaffaqiyatli yuborildi!", "✓");
+                    return;
+                }
+
+                renderVipTicketCard(guestRecord);
+                if (isDuplicate) {
+                    showToast("Siz allaqachon ro‘yxatdan o‘tgansiz! Mavjud VIP chiptangiz ochildi.", "✓");
+                } else {
+                    showToast("Shaxsiy VIP taklifnomangiz muvaffaqiyatli yaratildi!", "✓");
+                }
+            } catch (err) {
+                console.error("Ro‘yxatdan o‘tishda xatolik:", err);
+                showToast("Yuborishda xatolik yuz berdi. Internetni tekshirib qayta urining.", "!");
+            } finally {
+                rsvpSubmitBtn.disabled = false;
+                generateBtnText.textContent = originalLabel;
+            }
+        });
+
+        // ==========================================
+        // 8. DOWNLOAD VIP TICKET AS PNG
+        // ==========================================
+        document.getElementById("downloadPngBtn").addEventListener("click", async () => {
+            const cardEl = document.getElementById("vipTicketCard");
+            if (!cardEl || typeof html2canvas === "undefined") {
+                showToast("PNG eksport kutubxonasi yuklanmadi.", "!");
+                return;
+            }
+
+            const btn = document.getElementById("downloadPngBtn");
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span>Yuklanmoqda...</span>`;
+
+            try {
+                const renderedCanvas = await html2canvas(cardEl, {
+                    scale: 2,
+                    backgroundColor: "#1A0508",
+                    useCORS: true,
+                    logging: false
+                });
+                const link = document.createElement("a");
+                const safeName = (currentTicketGuest?.name || "VIP_Mehmon").replace(/\s+/g, "_");
+                link.download = `ANHOR_VIP_${safeName}.png`;
+                link.href = renderedCanvas.toDataURL("image/png");
+                link.click();
+                showToast("VIP taklifnoma PNG formatda yuklab olindi!", "✓");
+            } catch (err) {
+                console.error("PNG eksport xatoligi:", err);
+                showToast("Telegram ichida ishlamasa, Safari/Chrome’da oching yoki skrinshot oling.", "!");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        });
+
+        // ==========================================
+        // 9. HR ANALYTICS MODAL & CSV EXPORT (PIN-PROTECTED)
+        // ==========================================
+        const hrModal = document.getElementById("hrModal");
+        const guestSearchInput = document.getElementById("guestSearchInput");
+        const hrModeBadge = document.getElementById("hrModeBadge");
+        const hrDemoNotice = document.getElementById("hrDemoNotice");
+
+        function renderGuestList() {
+            const listEl = document.getElementById("hrGuestList");
+            const query = (guestSearchInput.value || "").trim().toLowerCase();
+
+            const filtered = registeredGuests.filter(g =>
+                (g.name || "").toLowerCase().includes(query) ||
+                (g.position || "").toLowerCase().includes(query) ||
+                (g.department || "").toLowerCase().includes(query) ||
+                (g.status || "Boradi").toLowerCase().includes(query) ||
+                (g.ticketId || "").toLowerCase().includes(query)
+            );
+
+            if (!filtered.length) {
+                listEl.innerHTML = `<p class="text-xs text-cream/50 text-center py-6">Mos keluvchi mehmonlar topilmadi.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(g => {
+                const status = g.status || "Boradi";
+                let badgeClass = "bg-emerald-500/15 text-emerald-300 border-emerald-400/30";
+                if (status === "Bora olmaydi") badgeClass = "bg-rose-500/15 text-rose-300 border-rose-400/30";
+                else if (status === "Boshqa ishlarim bor") badgeClass = "bg-amber-500/15 text-amber-200 border-amber-300/30";
+
+                const reasonHtml = g.reason
+                    ? `<p class="text-[11px] text-cream/65 italic mt-1">Izoh: ${escapeHtml(g.reason)}</p>`
+                    : "";
+
+                return `
+                    <div class="rounded-2xl bg-velvet-950/65 border border-gold-400/20 px-4 py-3 flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-sm font-semibold text-cream truncate">${escapeHtml(g.name)}</p>
+                            <p class="text-xs text-gold-200/75 truncate">${escapeHtml(g.position)} • ${escapeHtml(g.department)}</p>
+                            ${reasonHtml}
+                        </div>
+                        <div class="flex flex-col items-end gap-1 shrink-0">
+                            <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full border ${badgeClass}">
+                                ${escapeHtml(status)}
+                            </span>
+                            <span class="font-cinzel text-[10px] font-bold text-gold-300/80">
+                                ${escapeHtml(g.ticketId)}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderHrAnalytics() {
+            if (IS_REMOTE_CONNECTED) {
+                hrModeBadge.textContent = "Google Sheets • Jonli";
+                hrModeBadge.className = "text-[10px] px-2.5 py-0.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 text-emerald-200 font-medium";
+                hrDemoNotice.classList.add("hidden");
+            } else {
+                hrModeBadge.textContent = "Demo rejim";
+                hrModeBadge.className = "text-[10px] px-2.5 py-0.5 rounded-full border border-amber-300/35 bg-amber-400/10 text-amber-200 font-medium";
+                hrDemoNotice.classList.remove("hidden");
+            }
+
+            document.getElementById("hrTotalVisits").textContent = totalVisits;
+            const attending = registeredGuests.filter(g => (g.status || "Boradi") === "Boradi").length;
+            const declined = registeredGuests.filter(g => g.status === "Bora olmaydi").length;
+            const maybe = registeredGuests.filter(g => g.status === "Boshqa ishlarim bor").length;
+
+            document.getElementById("hrAttendingCount").textContent = attending;
+            document.getElementById("hrDeclinedCount").textContent = declined;
+            document.getElementById("hrMaybeCount").textContent = maybe;
+
+            // Count attending guests per department
+            const counts = {};
+            DEPARTMENTS.forEach(d => counts[d] = 0);
+            registeredGuests.forEach(g => {
+                if ((g.status || "Boradi") === "Boradi") {
+                    counts[g.department] = (counts[g.department] || 0) + 1;
+                }
+            });
+
+            const maxCount = Math.max(1, ...Object.values(counts));
+            const breakdownEl = document.getElementById("hrDeptBreakdown");
+            breakdownEl.innerHTML = Object.entries(counts).map(([dept, count]) => {
+                const pct = Math.round((count / maxCount) * 100);
+                return `
+                    <div class="rounded-xl bg-velvet-950/60 border border-gold-400/15 px-3.5 py-2.5">
+                        <div class="flex items-center justify-between text-xs mb-1.5">
+                            <span class="text-cream/90 truncate pr-2">${escapeHtml(dept)}</span>
+                            <span class="font-semibold text-gold-300">${count}</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-velvet-800 overflow-hidden">
+                            <div class="h-full rounded-full bg-gradient-to-r from-gold-500 to-gold-200 transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            renderGuestList();
+        }
+
+        function openHrModal() {
+            requireAdminPin("HR Analitika panelini ochish uchun PIN-kodni kiriting", async (pin) => {
+                renderHrAnalytics();
+                hrModal.classList.remove("hidden");
+                hrModal.classList.add("flex");
+                if (IS_REMOTE_CONNECTED) {
+                    await syncFromSheets(pin, true);
+                }
+            });
+        }
+
+        function closeHrModal() {
+            hrModal.classList.add("hidden");
+            hrModal.classList.remove("flex");
+        }
+
+        document.getElementById("openHrModalBtn").addEventListener("click", openHrModal);
+        document.getElementById("closeHrModalBtn").addEventListener("click", closeHrModal);
+        hrModal.addEventListener("click", (e) => {
+            if (e.target === hrModal) closeHrModal();
+        });
+
+        document.getElementById("hrSyncBtn").addEventListener("click", async () => {
+            if (!IS_REMOTE_CONNECTED) return;
+            requireAdminPin("Ro‘yxatni yangilash uchun PIN-kodni kiriting", async (pin) => {
+                await syncFromSheets(pin, false);
+            });
+        });
+
+        guestSearchInput.addEventListener("input", () => {
+            renderGuestList();
+        });
+
+        document.getElementById("exportCsvBtn").addEventListener("click", () => {
+            if (!registeredGuests.length) {
+                showToast("Eksport qilish uchun ma’lumot yo‘q.", "!");
+                return;
+            }
+            const headers = ["VIP ID", "Ism Familiya", "Lavozim", "Bo'lim", "Holati", "Izoh"];
+            const rows = registeredGuests.map(g => [
+                g.ticketId || "",
+                `"${(g.name || "").replace(/"/g, '""')}"`,
+                `"${(g.position || "").replace(/"/g, '""')}"`,
+                `"${(g.department || "").replace(/"/g, '""')}"`,
+                `"${(g.status || "Boradi").replace(/"/g, '""')}"`,
+                `"${(g.reason || "").replace(/"/g, '""')}"`
+            ].join(","));
+            const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "ANHOR_EVOLUTION_VIP_Mehmonlar_2027.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Mehmonlar ro‘yxati CSV formatda yuklab olindi!", "✓");
+        });
+
+        // ==========================================
+        // 10. FUTURE LEGENDS LOTTO GAME (CASINO REELS)
+        // ==========================================
+        const lottoStageAnchor = document.getElementById("lottoStageAnchor");
+        const lottoStageCard = document.getElementById("lottoStageCard");
+        const lottoDrumWrapper = document.getElementById("lottoDrumWrapper");
+        const lottoStatusBannerEl = document.getElementById("lottoStatusBanner");
+        const lottoCandidateTickerEl = document.getElementById("lottoCandidateTicker");
+        const lottoReelEls = [0, 1, 2, 3].map(i => document.getElementById(`lottoReel${i}`));
+        const lottoStripEls = [0, 1, 2, 3].map(i => document.getElementById(`lottoStrip${i}`));
+        const lottoPoolCountEl = document.getElementById("lottoPoolCount");
+        const lottoRemainingLabelEl = document.getElementById("lottoRemainingLabel");
+        const lottoTicketsStripEl = document.getElementById("lottoTicketsStrip");
+        const lottoMyTicketBadgeEl = document.getElementById("lottoMyTicketBadge");
+        const lottoMyTicketIdEl = document.getElementById("lottoMyTicketId");
+        const lottoWinnerCardEl = document.getElementById("lottoWinnerCard");
+        const lottoHistoryWrapperEl = document.getElementById("lottoHistoryWrapper");
+        const lottoHistoryListEl = document.getElementById("lottoHistoryList");
+        const spinLottoBtn = document.getElementById("spinLottoBtn");
+        const spinLottoBtnText = document.getElementById("spinLottoBtnText");
+        const resetLottoBtn = document.getElementById("resetLottoBtn");
+        const lottoSyncBtn = document.getElementById("lottoSyncBtn");
+        const lottoSoundBtn = document.getElementById("lottoSoundBtn");
+        const lottoSoundIcon = document.getElementById("lottoSoundIcon");
+        const lottoSoundLabel = document.getElementById("lottoSoundLabel");
+        const lottoFullscreenBtn = document.getElementById("lottoFullscreenBtn");
+        const lottoFullscreenLabel = document.getElementById("lottoFullscreenLabel");
+
+        let lottoDrawnWinners = [];
+        let isLottoSpinning = false;
+        let isLottoFullscreen = false;
+        let lottoSoundEnabled = true;
+        let lottoAudioCtx = null;
+        let reelCurrentDigits = [0, 0, 0, 0];
+        let spinTimeouts = [];
+        let tickerInterval = null;
+        let tickTimeout = null;
+
+        // Build top & bottom casino marquee lights
+        function buildMarqueeLights() {
+            const bulbCount = 11;
+            ["marqueeTop", "marqueeBottom"].forEach((id, rowIdx) => {
+                const container = document.getElementById(id);
+                if (!container) return;
+                container.innerHTML = "";
+                for (let i = 0; i < bulbCount; i++) {
+                    const bulb = document.createElement("span");
+                    bulb.className = "marquee-bulb";
+                    const delay = ((i + rowIdx * 2) * 0.08).toFixed(2);
+                    bulb.style.animationDelay = `${delay}s`;
+                    container.appendChild(bulb);
+                }
+            });
+        }
+
+        // Build 12 cycles of 0..9 vertically for smooth downward slot spinning
+        const REEL_CYCLES = 12;
+        function buildCasinoReels() {
+            lottoStripEls.forEach((strip, rIdx) => {
+                const frag = document.createDocumentFragment();
+                for (let c = 0; c < REEL_CYCLES * 10; c++) {
+                    const cell = document.createElement("div");
+                    cell.className = "slot-cell";
+                    cell.textContent = String(c % 10);
+                    frag.appendChild(cell);
+                }
+                strip.innerHTML = "";
+                strip.appendChild(frag);
+                positionReel(rIdx, 10 + reelCurrentDigits[rIdx], false);
+            });
+        }
+
+        // Align a specific cell index dead-center in the 2.2 * --reel-h viewport
+        function positionReel(reelIdx, cellIndex, animate, durationMs = 0) {
+            const strip = lottoStripEls[reelIdx];
+            if (!strip) return;
+            if (!animate) {
+                strip.style.transition = "none";
+            } else {
+                strip.style.transition = `transform ${durationMs}ms cubic-bezier(0.12, 0.86, 0.16, 1.018)`;
+            }
+            strip.style.transform = `translateY(calc((0.6 - ${cellIndex}) * var(--reel-h)))`;
+        }
+
+        // Synthesized Web Audio casino sounds (zero external URLs)
+        function getLottoAudioCtx() {
+            if (!lottoSoundEnabled) return null;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return null;
+                if (!lottoAudioCtx) lottoAudioCtx = new AudioCtx();
+                if (lottoAudioCtx.state === "suspended") lottoAudioCtx.resume();
+                return lottoAudioCtx;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function playReelTick(freq = 640) {
+            const actx = getLottoAudioCtx();
+            if (!actx) return;
+            try {
+                const now = actx.currentTime;
+                const osc = actx.createOscillator();
+                const gain = actx.createGain();
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(freq, now);
+                osc.frequency.exponentialRampToValueAtTime(220, now + 0.032);
+                gain.gain.setValueAtTime(0.055, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.036);
+                osc.connect(gain);
+                gain.connect(actx.destination);
+                osc.start(now);
+                osc.stop(now + 0.04);
+            } catch (err) {}
+        }
+
+        function playReelStopChime(reelIdx) {
+            const actx = getLottoAudioCtx();
+            if (!actx) return;
+            const freqs = [523.25, 587.33, 659.25, 783.99];
+            try {
+                const now = actx.currentTime;
+                const osc = actx.createOscillator();
+                const gain = actx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(freqs[reelIdx] || 659.25, now);
+                gain.gain.setValueAtTime(0.14, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+                osc.connect(gain);
+                gain.connect(actx.destination);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } catch (err) {}
+        }
+
+        function playWinFanfare() {
+            const actx = getLottoAudioCtx();
+            if (!actx) return;
+            const notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
+            notes.forEach((freq, idx) => {
+                try {
+                    const start = actx.currentTime + idx * 0.09;
+                    const osc = actx.createOscillator();
+                    const gain = actx.createGain();
+                    osc.type = idx === notes.length - 1 ? "triangle" : "sine";
+                    osc.frequency.setValueAtTime(freq, start);
+                    gain.gain.setValueAtTime(0.12, start);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.55);
+                    osc.connect(gain);
+                    gain.connect(actx.destination);
+                    osc.start(start);
+                    osc.stop(start + 0.58);
+                } catch (err) {}
+            });
+        }
+
+        function setLottoStatus(text) {
+            lottoStatusBannerEl.innerHTML = `<span>✦</span><span>${escapeHtml(text)}</span><span>✦</span>`;
+        }
+
+        function extractFourDigits(ticketId) {
+            const match = String(ticketId || "").match(/(\d{4})$/);
+            return match ? match[1] : "0000";
+        }
+
+        function getAttendingVipGuests() {
+            return registeredGuests.filter(g => (g.status || "Boradi") === "Boradi" && /^AE-2027-\d{4}$/.test(g.ticketId || ""));
+        }
+
+        function getEligibleLottoGuests() {
+            const wonIds = new Set(lottoDrawnWinners.map(w => w.ticketId));
+            return getAttendingVipGuests().filter(g => !wonIds.has(g.ticketId));
+        }
+
+        function refreshLottoUI() {
+            const allVip = getAttendingVipGuests();
+            const eligible = getEligibleLottoGuests();
+            const wonIds = new Set(lottoDrawnWinners.map(w => w.ticketId));
+
+            lottoPoolCountEl.textContent = allVip.length;
+            lottoRemainingLabelEl.textContent = `${eligible.length} ta qoldi`;
+
+            if (currentTicketGuest && (currentTicketGuest.status || "Boradi") === "Boradi") {
+                lottoMyTicketBadgeEl.classList.remove("hidden");
+                lottoMyTicketIdEl.textContent = currentTicketGuest.ticketId;
+            }
+
+            if (!allVip.length) {
+                lottoTicketsStripEl.innerHTML = IS_REMOTE_CONNECTED && !adminPinVerified
+                    ? `<span class="text-xs text-cream/55">Umumiy ro‘yxat maxfiy — tashkilotchi «Yangilash» tugmasi orqali PIN-kod kiritib yuklaydi.</span>`
+                    : `<span class="text-xs text-cream/50">Hozircha tasdiqlangan VIP chiptalar yo‘q.</span>`;
+            } else {
+                lottoTicketsStripEl.innerHTML = allVip.map(g => {
+                    const isWon = wonIds.has(g.ticketId);
+                    const isMine = currentTicketGuest && currentTicketGuest.ticketId === g.ticketId;
+                    let cls = "bg-velvet-950/70 border-gold-400/25 text-gold-200/85";
+                    if (isWon) cls = "bg-velvet-950/40 border-gold-400/10 text-cream/35 line-through";
+                    else if (isMine) cls = "bg-emerald-500/20 border-emerald-400/50 text-emerald-200 font-bold";
+                    return `<span class="px-2.5 py-1 rounded-lg border font-cinzel text-[11px] tracking-wider ${cls}">${escapeHtml(g.ticketId)}</span>`;
+                }).join("");
+            }
+
+            if (lottoDrawnWinners.length > 0) {
+                lottoHistoryWrapperEl.classList.remove("hidden");
+                lottoHistoryListEl.innerHTML = lottoDrawnWinners.map((w, idx) => `
+                    <div class="rounded-xl bg-velvet-950/65 border border-gold-400/25 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-xs sm:text-sm font-semibold text-cream truncate">
+                                <span class="text-gold-300 mr-1.5">#${lottoDrawnWinners.length - idx}</span>${escapeHtml(w.name)}
+                            </p>
+                            <p class="text-[11px] text-gold-200/70 truncate">${escapeHtml(w.position)} • ${escapeHtml(w.department)}</p>
+                        </div>
+                        <span class="font-cinzel text-[11px] font-bold px-2.5 py-1 rounded-lg bg-gold-400/15 border border-gold-400/40 text-gold-300 shrink-0">
+                            ${escapeHtml(w.ticketId)}
+                        </span>
+                    </div>
+                `).join("");
+            } else {
+                lottoHistoryWrapperEl.classList.add("hidden");
+            }
+        }
+
+        function clearLottoTimers() {
+            spinTimeouts.forEach(t => clearTimeout(t));
+            spinTimeouts = [];
+            if (tickerInterval) {
+                clearInterval(tickerInterval);
+                tickerInterval = null;
+            }
+            if (tickTimeout) {
+                clearTimeout(tickTimeout);
+                tickTimeout = null;
+            }
+        }
+
+        // Sync button inside Lotto (for live event screen!)
+        lottoSyncBtn.addEventListener("click", () => {
+            if (!IS_REMOTE_CONNECTED) return;
+            requireAdminPin("Loto uchun barcha VIP chiptalarni yuklash", async (pin) => {
+                await syncFromSheets(pin, false);
+            });
+        });
+
+        // Sound toggle button
+        lottoSoundBtn.addEventListener("click", () => {
+            lottoSoundEnabled = !lottoSoundEnabled;
+            lottoSoundIcon.textContent = lottoSoundEnabled ? "🔊" : "🔇";
+            lottoSoundLabel.textContent = lottoSoundEnabled ? "Ovoz" : "O‘chiq";
+            if (lottoSoundEnabled) {
+                getLottoAudioCtx();
+                playReelStopChime(1);
+            }
+        });
+
+        // Fullscreen Stage Mode toggle (reparents to document.body to avoid CSS transform clipping)
+        function setLottoFullscreen(enable) {
+            isLottoFullscreen = enable;
+            if (enable) {
+                document.body.appendChild(lottoStageCard);
+                lottoStageCard.classList.add("lotto-stage-fullscreen");
+                document.body.classList.add("overflow-hidden");
+                canvas.style.zIndex = "85";
+                lottoFullscreenLabel.textContent = "Yopish";
+            } else {
+                lottoStageCard.classList.remove("lotto-stage-fullscreen");
+                lottoStageAnchor.appendChild(lottoStageCard);
+                document.body.classList.remove("overflow-hidden");
+                canvas.style.zIndex = "0";
+                lottoFullscreenLabel.textContent = "Katta ekran";
+            }
+        }
+
+        lottoFullscreenBtn.addEventListener("click", () => setLottoFullscreen(!isLottoFullscreen));
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && isLottoFullscreen) setLottoFullscreen(false);
+        });
+
+        // Decelerating mechanical tick schedule while reels spin
+        function startReelTicks(totalDurationMs) {
+            const startTime = performance.now();
+            function nextTick() {
+                if (!isLottoSpinning) return;
+                const elapsed = performance.now() - startTime;
+                if (elapsed >= totalDurationMs - 140) return;
+                const progress = elapsed / totalDurationMs;
+                playReelTick(760 - progress * 220);
+                const delay = 52 + Math.pow(progress, 2.2) * 195;
+                tickTimeout = setTimeout(nextTick, delay);
+            }
+            nextTick();
+        }
+
+        function runLottoSpin() {
+            if (isLottoSpinning) return;
+
+            const eligible = getEligibleLottoGuests();
+            if (!eligible.length) {
+                if (IS_REMOTE_CONNECTED && !adminPinVerified) {
+                    requireAdminPin("Barcha mehmonlarni Loto barabaniga yuklash", async (pin) => {
+                        await syncFromSheets(pin, false);
+                    });
+                    return;
+                }
+                showToast("O‘yinda qolgan chipta yo‘q. «Qayta boshlash» tugmasini bosing.", "!");
+                return;
+            }
+
+            // Initialize Web Audio inside direct user gesture
+            getLottoAudioCtx();
+            clearLottoTimers();
+
+            isLottoSpinning = true;
+            spinLottoBtn.disabled = true;
+            resetLottoBtn.disabled = true;
+            spinLottoBtnText.textContent = "Baraban aylanmoqda...";
+            lottoDrumWrapper.classList.remove("lotto-win-flash");
+            lottoDrumWrapper.classList.add("lotto-spinning");
+            lottoWinnerCardEl.classList.add("hidden");
+            lottoWinnerCardEl.classList.remove("winner-pop");
+            setLottoStatus("Baraban aylanmoqda • Omad!");
+
+            // Pick winner from eligible QR VIP IDs
+            const winner = eligible[Math.floor(Math.random() * eligible.length)];
+            const winnerDigits = extractFourDigits(winner.ticketId).split("").map(Number);
+
+            // Live suspense ticker cycling candidate names/departments underneath the drum
+            tickerInterval = setInterval(() => {
+                const pick = eligible[Math.floor(Math.random() * eligible.length)];
+                lottoCandidateTickerEl.textContent = `Tekshirilmoqda: ${pick.ticketId} • ${pick.department}`;
+            }, 95);
+
+            // Per-reel roll durations (dramatic staggered left-to-right stop)
+            const durations = [2450, 3450, 4450, 5450];
+            const totalDuration = durations[3];
+            startReelTicks(totalDuration);
+
+            // Snap each reel invisibly to a high index (same digit!) then roll DOWNWARD to target
+            lottoReelEls.forEach((reelEl, i) => {
+                reelEl.classList.remove("reel-locked");
+                const startIndex = 60 + i * 10 + reelCurrentDigits[i];
+                positionReel(i, startIndex, false);
+            });
+
+            // Force reflow so browser registers starting transform before transition
+            void lottoStripEls[0].offsetHeight;
+
+            requestAnimationFrame(() => {
+                lottoReelEls.forEach((reelEl, i) => {
+                    const targetIndex = 10 + winnerDigits[i];
+                    reelEl.classList.add("reel-rolling", "reel-blur");
+                    positionReel(i, targetIndex, true, durations[i]);
+
+                    // Remove vertical motion blur right as the reel decelerates so everyone sees digits drop into place
+                    const clearBlurTimer = setTimeout(() => {
+                        reelEl.classList.remove("reel-blur");
+                    }, Math.max(400, durations[i] - 950));
+                    spinTimeouts.push(clearBlurTimer);
+
+                    // Lock-in flash & chime when reel stops
+                    const stopTimer = setTimeout(() => {
+                        reelEl.classList.remove("reel-rolling");
+                        reelEl.classList.add("reel-locked");
+                        reelCurrentDigits[i] = winnerDigits[i];
+                        playReelStopChime(i);
+
+                        if (i === 0) setLottoStatus("1-raqam to‘xtadi! Davom etamiz...");
+                        else if (i === 1) setLottoStatus("2-raqam to‘xtadi! Hayajon kuchaymoqda...");
+                        else if (i === 2) setLottoStatus("3-raqam to‘xtadi! Hal qiluvchi raqam...");
+                    }, durations[i]);
+                    spinTimeouts.push(stopTimer);
+                });
+            });
+
+            // Final Winner Reveal right after Reel 4 locks in
+            const finishTimer = setTimeout(() => {
+                clearLottoTimers();
+                lottoDrumWrapper.classList.remove("lotto-spinning");
+                lottoDrumWrapper.classList.add("lotto-win-flash");
+                setLottoStatus("★ OMADLI RAQAM ANIQLANDI! ★");
+                lottoCandidateTickerEl.textContent = `G‘olib chipta: ${winner.ticketId} • ${winner.name}`;
+
+                document.getElementById("lottoWinnerName").textContent = winner.name;
+                document.getElementById("lottoWinnerMeta").textContent = `${winner.position} • ${winner.department}`;
+                document.getElementById("lottoWinnerIdBadge").textContent = winner.ticketId;
+                lottoWinnerCardEl.classList.remove("hidden");
+                void lottoWinnerCardEl.offsetWidth;
+                lottoWinnerCardEl.classList.add("winner-pop");
+
+                lottoDrawnWinners.unshift(winner);
+                refreshLottoUI();
+                playWinFanfare();
+                launchConfettiBurst();
+                setTimeout(launchConfettiBurst, 320);
+                showToast(`G‘olib aniqlandi: ${winner.name} (${winner.ticketId})!`, "★");
+
+                isLottoSpinning = false;
+                spinLottoBtn.disabled = false;
+                resetLottoBtn.disabled = false;
+                spinLottoBtnText.textContent = "Yana aylantirish";
+            }, totalDuration + 120);
+            spinTimeouts.push(finishTimer);
+        }
+
+        spinLottoBtn.addEventListener("click", () => {
+            if (CONFIG.LOCK_LOTTO_SPIN_WITH_PIN) {
+                requireAdminPin("Loto barabanini aylantirish uchun PIN-kodni kiriting", () => runLottoSpin());
+            } else {
+                runLottoSpin();
+            }
+        });
+
+        resetLottoBtn.addEventListener("click", () => {
+            if (isLottoSpinning) return;
+            requireAdminPin("Loto o‘yinini qayta boshlash uchun PIN-kodni kiriting", () => {
+                clearLottoTimers();
+                lottoDrawnWinners = [];
+                reelCurrentDigits = [0, 0, 0, 0];
+                lottoDrumWrapper.classList.remove("lotto-spinning", "lotto-win-flash");
+                lottoReelEls.forEach((reelEl, i) => {
+                    reelEl.classList.remove("reel-rolling", "reel-blur", "reel-locked");
+                    positionReel(i, 10, true, 500);
+                });
+                lottoWinnerCardEl.classList.add("hidden");
+                lottoWinnerCardEl.classList.remove("winner-pop");
+                setLottoStatus("Tayyor • Barabanni aylantiring");
+                lottoCandidateTickerEl.textContent = "Omadli VIP chipta raqami kutilmoqda";
+                spinLottoBtnText.textContent = "Barabanni aylantirish";
+                refreshLottoUI();
+                showToast("Loto o‘yini qayta tiklandi!", "✦");
+            });
+        });
+
+        // Initial setup of casino marquee lights, vertical reels & ticket list
+        buildMarqueeLights();
+        buildCasinoReels();
+        refreshLottoUI();
+    </script>
+</body>
+</html>
