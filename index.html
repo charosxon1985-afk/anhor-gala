@@ -135,6 +135,18 @@
             filter: drop-shadow(0 12px 32px rgba(212, 175, 55, 0.18));
         }
 
+        /* Official 3D Gold Logo Container (preserves original metallic bevels & shading) */
+        .gold-logo-wrap {
+            position: relative;
+            background-color: transparent;
+            filter: drop-shadow(0 10px 26px rgba(212, 175, 55, 0.24));
+        }
+        .gold-logo-wrap .gold-logo-img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
         /* VIP Ticket Divider Line */
         .ticket-divider {
             height: 1px;
@@ -159,238 +171,6 @@
         .reveal.visible {
             opacity: 1;
             transform: translateY(0);
-        }
-
-        /* Casino Slot-Machine Lotto Drum Styles */
-        .casino-stage-card {
-            --reel-h: 64px;
-            --reel-w: 54px;
-            transition: background 0.35s ease;
-        }
-        @media (min-width: 640px) {
-            .casino-stage-card {
-                --reel-h: 82px;
-                --reel-w: 76px;
-            }
-        }
-
-        /* Fullscreen Live Stage Mode (Everyone in the hall can watch!) */
-        .casino-stage-card.lotto-stage-fullscreen {
-            position: fixed;
-            inset: 0;
-            z-index: 70;
-            border-radius: 0 !important;
-            border: none !important;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 1.5rem 1rem 2rem;
-            background:
-                radial-gradient(circle at 50% 18%, rgba(88, 18, 28, 0.96) 0%, rgba(20, 4, 7, 0.99) 62%, #0a0103 100%) !important;
-            --reel-h: 84px;
-            --reel-w: 64px;
-        }
-        @media (min-width: 640px) {
-            .casino-stage-card.lotto-stage-fullscreen {
-                --reel-h: 126px;
-                --reel-w: 106px;
-            }
-        }
-        @media (min-width: 1024px) {
-            .casino-stage-card.lotto-stage-fullscreen {
-                --reel-h: 152px;
-                --reel-w: 132px;
-            }
-        }
-        .lotto-stage-fullscreen .stage-inner {
-            width: 100%;
-            max-width: 820px;
-        }
-        .lotto-stage-fullscreen .stage-hide-in-fs {
-            display: none;
-        }
-
-        /* Metallic Gold Casino Housing */
-        .casino-housing {
-            background: linear-gradient(180deg, #3c2208 0%, #7d5916 12%, #1d060a 26%, #130306 74%, #6a4a12 88%, #2e1805 100%);
-            border: 2px solid rgba(243, 229, 171, 0.65);
-            box-shadow:
-                0 22px 55px rgba(0, 0, 0, 0.8),
-                0 0 36px rgba(212, 175, 55, 0.2),
-                inset 0 2px 6px rgba(255, 247, 220, 0.35),
-                inset 0 -3px 10px rgba(0, 0, 0, 0.85);
-            position: relative;
-        }
-        .lotto-spinning .casino-housing {
-            box-shadow:
-                0 22px 55px rgba(0, 0, 0, 0.85),
-                0 0 55px rgba(243, 229, 171, 0.45),
-                inset 0 2px 10px rgba(255, 247, 220, 0.5);
-        }
-
-        /* Marquee Casino Lights */
-        .marquee-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 0.75rem;
-        }
-        .marquee-bulb {
-            width: 8px;
-            height: 8px;
-            border-radius: 9999px;
-            background: radial-gradient(circle at 35% 35%, #fffbe6 0%, #d4af37 55%, #6e4f0e 100%);
-            box-shadow: 0 0 6px rgba(243, 229, 171, 0.55);
-            opacity: 0.45;
-            animation: marqueeIdle 2.2s ease-in-out infinite;
-        }
-        @media (min-width: 640px) {
-            .marquee-bulb {
-                width: 10px;
-                height: 10px;
-            }
-        }
-        @keyframes marqueeIdle {
-            0%, 100% { opacity: 0.35; transform: scale(0.9); box-shadow: 0 0 4px rgba(212, 175, 55, 0.3); }
-            50% { opacity: 1; transform: scale(1.12); box-shadow: 0 0 12px rgba(255, 247, 220, 0.95); }
-        }
-        @keyframes marqueeChase {
-            0%, 100% { opacity: 0.2; transform: scale(0.85); box-shadow: none; }
-            35% { opacity: 1; transform: scale(1.28); box-shadow: 0 0 16px #fff7dc, 0 0 24px #d4af37; }
-        }
-        .lotto-spinning .marquee-bulb {
-            animation: marqueeChase 0.48s linear infinite;
-        }
-        .lotto-win-flash .marquee-bulb {
-            animation: marqueeChase 0.32s ease-in-out infinite alternate;
-        }
-
-        /* Individual Vertical Spinning Reel Viewport */
-        .slot-reel {
-            width: var(--reel-w);
-            height: calc(var(--reel-h) * 2.2);
-            border-radius: 1rem;
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(180deg, #0b0204 0%, #26070c 22%, #3a0d14 50%, #26070c 78%, #0b0204 100%);
-            border: 1.5px solid rgba(212, 175, 55, 0.55);
-            box-shadow:
-                inset 0 14px 20px rgba(0, 0, 0, 0.88),
-                inset 0 -14px 20px rgba(0, 0, 0, 0.88),
-                inset 0 0 14px rgba(212, 175, 55, 0.14),
-                0 6px 16px rgba(0, 0, 0, 0.6);
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-        /* Top & bottom curved dark cylinder vignettes */
-        .slot-reel::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                180deg,
-                rgba(10, 2, 4, 0.92) 0%,
-                rgba(10, 2, 4, 0.42) 21%,
-                rgba(255, 247, 220, 0.06) 36%,
-                rgba(255, 247, 220, 0.02) 50%,
-                rgba(255, 247, 220, 0.05) 64%,
-                rgba(10, 2, 4, 0.42) 79%,
-                rgba(10, 2, 4, 0.92) 100%
-            );
-            pointer-events: none;
-            z-index: 3;
-        }
-        /* Glossy vertical glass reflection */
-        .slot-reel::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 10%;
-            width: 24%;
-            height: 100%;
-            background: linear-gradient(180deg, transparent 5%, rgba(255, 255, 255, 0.07) 40%, rgba(255, 255, 255, 0.02) 60%, transparent 95%);
-            pointer-events: none;
-            z-index: 4;
-        }
-        .slot-reel.reel-rolling {
-            border-color: rgba(255, 247, 220, 0.9);
-            box-shadow:
-                inset 0 14px 20px rgba(0, 0, 0, 0.85),
-                inset 0 -14px 20px rgba(0, 0, 0, 0.85),
-                0 0 22px rgba(243, 229, 171, 0.55);
-        }
-        .slot-reel.reel-locked {
-            border-color: #fff7dc;
-            animation: reelLockFlash 0.55s ease-out;
-        }
-        @keyframes reelLockFlash {
-            0% {
-                box-shadow: 0 0 42px rgba(255, 247, 220, 0.95), inset 0 0 28px rgba(243, 229, 171, 0.7);
-                transform: scale(1.04);
-            }
-            100% {
-                box-shadow:
-                    inset 0 14px 20px rgba(0, 0, 0, 0.88),
-                    inset 0 -14px 20px rgba(0, 0, 0, 0.88),
-                    0 0 18px rgba(212, 175, 55, 0.45);
-                transform: scale(1);
-            }
-        }
-
-        /* Vertical Digit Strip */
-        .slot-strip {
-            display: flex;
-            flex-direction: column;
-            will-change: transform;
-            transform: translateY(calc((0.6 - 10) * var(--reel-h)));
-            transition: filter 0.25s ease;
-        }
-        .slot-reel.reel-blur .slot-strip {
-            filter: blur(1.2px);
-        }
-        .slot-cell {
-            height: var(--reel-h);
-            line-height: var(--reel-h);
-            font-size: calc(var(--reel-h) * 0.72);
-            text-align: center;
-            flex-shrink: 0;
-            user-select: none;
-            background: linear-gradient(180deg, #fff9e6 0%, #f3e5ab 35%, #d4af37 68%, #9a7418 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
-        }
-
-        /* Golden Horizontal Payline Overlay Frame */
-        .slot-payline-window {
-            position: absolute;
-            left: -4px;
-            right: -4px;
-            top: 50%;
-            transform: translateY(-50%);
-            height: var(--reel-h);
-            border-top: 2px solid rgba(255, 247, 220, 0.85);
-            border-bottom: 2px solid rgba(255, 247, 220, 0.85);
-            background: linear-gradient(90deg, rgba(212, 175, 55, 0.08), rgba(255, 247, 220, 0.06), rgba(212, 175, 55, 0.08));
-            box-shadow: 0 0 18px rgba(243, 229, 171, 0.28);
-            pointer-events: none;
-            z-index: 5;
-        }
-        .lotto-win-flash .slot-payline-window {
-            border-color: #fff7dc;
-            box-shadow: 0 0 32px rgba(255, 247, 220, 0.85), inset 0 0 22px rgba(243, 229, 171, 0.3);
-        }
-
-        /* Winner Card Entrance */
-        @keyframes winnerReveal {
-            0% { opacity: 0; transform: scale(0.86) translateY(14px); }
-            70% { opacity: 1; transform: scale(1.03) translateY(-2px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .winner-pop {
-            animation: winnerReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
     </style>
 </head>
@@ -417,103 +197,28 @@
                 <span class="text-gold-400">✦</span>
             </div>
 
-            <!-- PURE GOLD STATIC OFFICIAL ANHOR EVOLUTION SVG LOGO -->
-            <div class="logo-container rounded-3xl p-2 sm:p-4 w-full max-w-[340px] sm:max-w-[400px] mb-5">
-                <svg viewBox="0 0 460 292" preserveAspectRatio="xMidYMid meet" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ANHOR EVOLUTION Logotipi">
-                    <defs>
-                        <linearGradient id="goldMain" gradientUnits="userSpaceOnUse" x1="-49" y1="-49" x2="49" y2="49">
-                            <stop offset="0%" stop-color="#FFF7DC"/>
-                            <stop offset="28%" stop-color="#D4AF37"/>
-                            <stop offset="55%" stop-color="#F3E5AB"/>
-                            <stop offset="80%" stop-color="#B88E22"/>
-                            <stop offset="100%" stop-color="#FFEBA8"/>
-                        </linearGradient>
-                        <linearGradient id="goldRow1Hero" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="666" y2="100">
-                            <stop offset="0%" stop-color="#FFF7DC"/>
-                            <stop offset="28%" stop-color="#D4AF37"/>
-                            <stop offset="55%" stop-color="#F3E5AB"/>
-                            <stop offset="80%" stop-color="#B88E22"/>
-                            <stop offset="100%" stop-color="#FFEBA8"/>
-                        </linearGradient>
-                        <linearGradient id="goldRow2Hero" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1058" y2="100">
-                            <stop offset="0%" stop-color="#FFF7DC"/>
-                            <stop offset="28%" stop-color="#D4AF37"/>
-                            <stop offset="55%" stop-color="#F3E5AB"/>
-                            <stop offset="80%" stop-color="#B88E22"/>
-                            <stop offset="100%" stop-color="#FFEBA8"/>
-                        </linearGradient>
-                        <filter id="softGlow" x="-20%" y="-30%" width="140%" height="160%">
-                            <feGaussianBlur stdDeviation="2.6" result="blur"/>
-                            <feMerge>
-                                <feMergeNode in="blur"/>
-                                <feMergeNode in="SourceGraphic"/>
-                            </feMerge>
-                        </filter>
-
-                        <!-- Official ANHOR EVOLUTION Orbital Emblem Cutout Mask (Balanced 1:1 Squircle Symmetry) -->
-                        <mask id="aeHeroMask" maskUnits="userSpaceOnUse" x="-70" y="-70" width="140" height="140">
-                            <rect x="-70" y="-70" width="140" height="140" fill="black"/>
-                            <!-- Two plump overlapping rounded-squircle petals (p=2.8, a=27.5, b=57.5) rotated ±45° -->
-                            <path transform="rotate(-45)" fill="white" d="M 27.5 0 C 27.5 43.13 20.63 57.5 0 57.5 C -20.63 57.5 -27.5 43.13 -27.5 0 C -27.5 -43.13 -20.63 -57.5 0 -57.5 C 20.63 -57.5 27.5 -43.13 27.5 0 Z"/>
-                            <path transform="rotate(45)" fill="white" d="M 27.5 0 C 27.5 43.13 20.63 57.5 0 57.5 C -20.63 57.5 -27.5 43.13 -27.5 0 C -27.5 -43.13 -20.63 -57.5 0 -57.5 C 20.63 -57.5 27.5 -43.13 27.5 0 Z"/>
-                            <!-- Central dark moat separating outer orbitals from center ring -->
-                            <circle cx="0" cy="0" r="20.5" fill="black"/>
-                            <!-- 2 full outer weave cutout channels (separating TL and BR corner fins) -->
-                            <g fill="none" stroke="black" stroke-width="4.6" stroke-linecap="butt">
-                                <path d="M -38.6 -1.4 Q -26.5 -26.5 -1.4 -38.6"/>
-                                <path d="M 38.6 1.4 Q 26.5 26.5 1.4 38.6"/>
-                            </g>
-                            <!-- 2 inner floating weave cutout slots (inside TR and BL lobes) -->
-                            <g fill="none" stroke="black" stroke-width="4.6" stroke-linecap="butt">
-                                <path d="M 34.6 -9.2 Q 25.6 -25.6 9.2 -34.6"/>
-                                <path d="M -34.6 9.2 Q -25.6 25.6 -9.2 34.6"/>
-                            </g>
-                        </mask>
-                    </defs>
-
-                    <!-- Official ANHOR EVOLUTION Woven Orbital Emblem (1:1 Square Proportions, Static) -->
-                    <g transform="translate(230, 82) scale(1.42)" filter="url(#softGlow)">
-                        <rect x="-56" y="-56" width="112" height="112" fill="url(#goldMain)" mask="url(#aeHeroMask)"/>
-                        <!-- Central ring (donut) -->
-                        <circle cx="0" cy="0" r="9.6" fill="none" stroke="url(#goldMain)" stroke-width="7.6"/>
-                    </g>
-
-                    <!-- Official Precision-Filled Geometric "ANHOR" Wordmark -->
-                    <g transform="translate(116.78, 182) scale(0.34)" fill="url(#goldRow1Hero)" fill-rule="evenodd" filter="url(#softGlow)">
-                        <!-- A (signature crossbar-free smooth arch) -->
-                        <path d="M 0 100 L 32 18 Q 39 0 55 0 Q 71 0 78 18 L 110 100 H 85 L 59 33 Q 55 22.8 51 33 L 25 100 Z"/>
-                        <!-- N -->
-                        <path transform="translate(130, 0)" d="M 0 100 V 0 H 27 L 88 65 V 0 H 112 V 100 H 85 L 24 35 V 100 Z"/>
-                        <!-- H -->
-                        <path transform="translate(270, 0)" d="M 0 0 H 24 V 39 H 88 V 0 H 112 V 100 H 88 V 61 H 24 V 100 H 0 Z"/>
-                        <!-- O -->
-                        <path transform="translate(406, 0)" d="M 36 0 H 88 A 36 36 0 0 1 124 36 V 64 A 36 36 0 0 1 88 100 H 36 A 36 36 0 0 1 0 64 V 36 A 36 36 0 0 1 36 0 Z M 38 22 A 14 14 0 0 0 24 36 V 64 A 14 14 0 0 0 38 78 H 86 A 14 14 0 0 0 100 64 V 36 A 14 14 0 0 0 86 22 Z"/>
-                        <!-- R -->
-                        <path transform="translate(554, 0)" d="M 0 100 V 0 H 81 A 31 31 0 0 1 112 31 A 31 31 0 0 1 92.5 59.8 L 112 100 H 86 L 67.5 62 H 24 V 100 Z M 24 21 V 41 H 78 A 10 10 0 0 0 88 31 A 10 10 0 0 0 78 21 Z"/>
-                    </g>
-
-                    <!-- Official Precision-Filled Geometric "EVOLUTION" Wordmark -->
-                    <g transform="translate(50.14, 231) scale(0.34)" fill="url(#goldRow2Hero)" fill-rule="evenodd" filter="url(#softGlow)">
-                        <!-- E (signature rounded left spine with detached middle bar) -->
-                        <path d="M 108 0 V 22 H 38 A 14 14 0 0 0 24 36 V 64 A 14 14 0 0 0 38 78 H 108 V 100 H 36 A 36 36 0 0 1 0 64 V 36 A 36 36 0 0 1 36 0 Z M 40 39 H 108 V 61 H 40 Z"/>
-                        <!-- V -->
-                        <path transform="translate(120, 0)" d="M 0 0 H 25 L 51 67 Q 55 77.2 59 67 L 85 0 H 110 L 78 82 Q 71 100 55 100 Q 39 100 32 82 Z"/>
-                        <!-- O -->
-                        <path transform="translate(246, 0)" d="M 36 0 H 88 A 36 36 0 0 1 124 36 V 64 A 36 36 0 0 1 88 100 H 36 A 36 36 0 0 1 0 64 V 36 A 36 36 0 0 1 36 0 Z M 38 22 A 14 14 0 0 0 24 36 V 64 A 14 14 0 0 0 38 78 H 86 A 14 14 0 0 0 100 64 V 36 A 14 14 0 0 0 86 22 Z"/>
-                        <!-- L -->
-                        <path transform="translate(392, 0)" d="M 0 0 H 24 V 68 A 10 10 0 0 0 34 78 H 92 V 100 H 32 A 32 32 0 0 1 0 68 Z"/>
-                        <!-- U -->
-                        <path transform="translate(500, 0)" d="M 0 0 H 24 V 64 A 14 14 0 0 0 38 78 H 74 A 14 14 0 0 0 88 64 V 0 H 112 V 64 A 36 36 0 0 1 76 100 H 36 A 36 36 0 0 1 0 64 Z"/>
-                        <!-- T -->
-                        <path transform="translate(626, 0)" d="M 0 0 H 112 V 22 H 68 V 100 H 44 V 22 H 0 Z"/>
-                        <!-- I -->
-                        <path transform="translate(752, 0)" d="M 0 0 H 24 V 100 H 0 Z"/>
-                        <!-- O -->
-                        <path transform="translate(798, 0)" d="M 36 0 H 88 A 36 36 0 0 1 124 36 V 64 A 36 36 0 0 1 88 100 H 36 A 36 36 0 0 1 0 64 V 36 A 36 36 0 0 1 36 0 Z M 38 22 A 14 14 0 0 0 24 36 V 64 A 14 14 0 0 0 38 78 H 86 A 14 14 0 0 0 100 64 V 36 A 14 14 0 0 0 86 22 Z"/>
-                        <!-- N -->
-                        <path transform="translate(946, 0)" d="M 0 100 V 0 H 27 L 88 65 V 0 H 112 V 100 H 85 L 24 35 V 100 Z"/>
-                    </g>
-                </svg>
+            <!-- Official ANHOR EVOLUTION Logo (Original PNG, Gold & Transparent) -->
+            <!-- Official ANHOR EVOLUTION 3D Gold Logo -->
+            <div class="relative flex flex-col items-center justify-center mb-5 w-full max-w-[240px] sm:max-w-[290px]">
+                <div class="relative w-full">
+                    <div class="absolute inset-0 rounded-full blur-2xl opacity-35 pointer-events-none"
+                         style="background: radial-gradient(circle, rgba(212,175,55,0.45) 0%, rgba(212,175,55,0) 70%);"></div>
+                    <div class="gold-logo-wrap relative w-full">
+                        <img id="heroLogoImg"
+                             src="./Gemini_Generated_Image_eaee58c42acf4101.png"
+                             data-fb="./Gemini_Generated_Image_eaee58c42acf4101_2.png|./logo.png|./Gemini_Generated_Image_eaee58c42acf4101.PNG|./Gemini_Generated_Image_eaee58c42acf4101_2.PNG"
+                             onerror="var f=(this.dataset.fb||'').split('|').filter(Boolean);if(f.length){this.src=f.shift();this.dataset.fb=f.join('|');}else{this.onerror=null;this.src='https://placehold.co/560x560/2A080D/F3E5AB?text=ANHOR+EVOLUTION';}"
+                             alt="ANHOR EVOLUTION"
+                             class="gold-logo-img">
+                    </div>
+                </div>
+                <!-- Temporary Local Logo Preview Picker (hidden automatically on GitHub Pages / when real file loads) -->
+                <button type="button" id="localLogoPreviewBtn"
+                        class="hidden mt-3 items-center justify-center gap-2 max-w-full px-3.5 py-2 rounded-full bg-velvet-900/90 hover:bg-velvet-800 border border-gold-400/60 text-gold-200 text-[11px] sm:text-xs font-medium text-center shadow-lg backdrop-blur-md transition-all">
+                    <span>✦</span>
+                    <span>Logotipni hozir ko‘rish (tanlash)</span>
+                </button>
+                <input type="file" id="previewLogoInput" accept="image/*" class="hidden">
             </div>
             <!-- Event Main Title (ONLY "FUTURE LEGENDS" 2027) -->
             <p class="font-playfair italic text-gold-200/90 text-base sm:text-lg mb-2">Sizni hashamatli oqshomga taklif etamiz</p>
@@ -614,7 +319,7 @@
                         </div>
                         <div class="flex-1">
                             <span class="font-cinzel text-gold-300 font-bold text-sm sm:text-base tracking-wider">19:30</span>
-                            <h3 class="text-cream font-semibold text-base sm:text-lg mt-0.5">"Future Legends" va "Ustoz-shogird" taqdirlash marosimi</h3>
+                            <h3 class="text-cream font-semibold text-base sm:text-lg mt-0.5">Yilning eng yaxshi xodimlarini taqdirlash marosimi</h3>
                             <p class="text-xs sm:text-sm text-cream/65 mt-0.5">Yilning eng munosib xodimlari va ustozlarni tantanali e’tirof etish</p>
                         </div>
                     </div>
@@ -672,54 +377,117 @@
             </div>
 
             <div class="glass-card rounded-3xl overflow-hidden">
-                <!-- Interactive Photo Carousel -->
-                <div class="relative w-full aspect-[16/10] bg-velvet-950 overflow-hidden group" id="venueCarousel">
+                <!-- Interactive Photo Carousel (5 Real Photos of Yakkasaroy Saroyi) -->
+                <div class="relative w-full aspect-[4/5] sm:aspect-[4/3] bg-velvet-950 overflow-hidden group" id="venueCarousel">
                     <div id="carouselTrack" class="flex h-full transition-transform duration-500 ease-out">
-                        <!-- Slide 1 -->
-                        <div class="w-full h-full shrink-0 relative">
-                            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/1200x750/2A080D/F3E5AB?text=Yakkasaroy+Saroyi+%E2%80%A2+Asosiy+Zal';"
+                        <!-- Slide 1: Main Banquet Hall -->
+                        <div class="w-full h-full shrink-0 relative overflow-hidden">
+                            <img src="./photo_5307618295915683716_w.jpg"
+                                 data-fb="./photo_5307618295915683716_w.jpeg|./photo_5307618295915683716_w.JPG|./photo_5307618295915683716_w.JPEG"
+                                 aria-hidden="true"
+                                 onerror="var f=(this.dataset.fb||'').split('|').filter(Boolean);if(f.length){this.src=f.shift();this.dataset.fb=f.join('|');}else{this.onerror=null;this.style.display='none';}"
+                                 alt=""
+                                 class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45 pointer-events-none">
+                            <img src="./photo_5307618295915683716_w.jpg"
+                                 data-fb="./photo_5307618295915683716_w.jpeg|./photo_5307618295915683716_w.JPG|./photo_5307618295915683716_w.JPEG"
+                                 onerror="var f=(this.dataset.fb||'').split('|').filter(Boolean);if(f.length){this.src=f.shift();this.dataset.fb=f.join('|');}else{this.onerror=null;this.src='https://placehold.co/900x1200/2A080D/F3E5AB?text=Yakkasaroy+Saroyi+%E2%80%A2+Asosiy+Zal';}"
                                  alt="Yakkasaroy Saroyi — Asosiy tantana zali"
-                                 class="w-full h-full object-cover">
-                            <div class="absolute inset-0 bg-gradient-to-t from-velvet-950/90 via-transparent to-transparent"></div>
-                            <span class="absolute bottom-4 left-5 text-xs sm:text-sm font-medium text-gold-200 tracking-wide">Asosiy tantana zali</span>
+                                 class="relative z-10 w-full h-full object-contain">
+                            <div class="absolute inset-0 z-20 bg-gradient-to-t from-velvet-950/90 via-transparent to-transparent pointer-events-none"></div>
+                            <span class="absolute bottom-4 left-5 z-30 text-xs sm:text-sm font-medium text-gold-100 drop-shadow tracking-wide">Asosiy tantana zali</span>
                         </div>
-                        <!-- Slide 2 -->
-                        <div class="w-full h-full shrink-0 relative">
-                            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/1200x750/2A080D/F3E5AB?text=Yakkasaroy+Saroyi+%E2%80%A2+Bayramona+Bezash';"
-                                 alt="Yakkasaroy Saroyi — Bayramona bezash"
-                                 class="w-full h-full object-cover">
-                            <div class="absolute inset-0 bg-gradient-to-t from-velvet-950/90 via-transparent to-transparent"></div>
-                            <span class="absolute bottom-4 left-5 text-xs sm:text-sm font-medium text-gold-200 tracking-wide">Hashamatli interyer va yoritish</span>
+                        <!-- Slide 2: Stage & Guest Seating Area -->
+                        <div class="w-full h-full shrink-0 relative overflow-hidden">
+                            <img src="./photo_5307618295915683715_w.jpg"
+                                 data-fb="./photo_5307618295915683715_w.jpeg|./photo_5307618295915683715_w.JPG|./photo_5307618295915683715_w.JPEG"
+                                 aria-hidden="true"
+                                 onerror="var f=(this.dataset.fb||'').split('|').filter(Boolean);if(f.length){this.src=f.shift();this.dataset.fb=f.join('|');}else{this.onerror=null;this.style.display='none';}"
+                                 alt=""
+                                 class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45 pointer-events-none">
+                            <img src="./photo_5307618295915683715_w.jpg"
+                                 data-fb="./photo_5307618295915683715_w.jpeg|./photo_5307618295915683715_w.JPG|./photo_5307618295915683715_w.JPEG"
+                                 onerror="var f=(this.dataset.fb||'').split('|').filter(Boolean);if(f.length){this.src=f.shift();this.dataset.fb=f.join('|');}else{this.onerror=null;this.src='https://placehold.co/900x1200/2A080D/F3E5AB?text=Yakkasaroy+Saroyi+%E2%80%A2+Sahna';}"
+                                 alt="Yakkasaroy Saroyi — Sahna va mehmonlar zali"
+                                 class="relative z-10 w-full h-full object-contain">
+                            <div class="absolute inset-0 z-20 bg-gradient-to-t from-velvet-950/90 via-transparent to-transparent pointer-events-none"></div>
+                            <span class="absolute bottom-4 left-5 z-30 text-xs sm:text-sm font-medium text-gold-100 drop-shadow tracking-wide">Sahna va mehmonlar zali</span>
                         </div>
-                        <!-- Slide 3 -->
-                        <div class="w-full h-full shrink-0 relative">
-                            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/1200x750/2A080D/F3E5AB?text=Yakkasaroy+Saroyi+%E2%80%A2+Oqshom+Muhiti';"
-                                 alt="Yakkasaroy Saroyi — Oqshom muhiti"
-                                 class="w-full h-full object-cover">
-                            <div class="absolute inset-0 bg-gradient-to-t from-velvet-950/90 via-transparent to-transparent"></div>
-                            <span class="absolute bottom-4 left-5 text-xs sm:text-sm font-medium text-gold-200 tracking-wide">Oqshom muhiti va sahna</span>
+                        <!-- Slide 3: Banquet Table Decor & Candelabra -->
+                        <div class="w-full h-full shrink-0 relative overflow-hidden">
+                            <img src="./photo_5307618295915683714_w.jpg"
+                                 data-fb="./photo_5307618295915683714_w.jpeg|./photo_5307618295915683714_w.JPG|./photo_5307618295915683714_w.JPEG"
+                                 aria-hidden="true"
+                                 onerror="var f=(this.dataset.fb||'').split('|').filter(Boolean);if(f.length){this.src=f.shift();this.dataset.fb=f.join('|');}else{this.onerror=null;this.style.display='none';}"
+                                 alt=""
+                                 class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45 pointer-events-none">
+                            <img src="./photo_5307618295915683714_w.jpg"
+                                 data-fb="./photo_5307618295915683714_w.jpeg|./photo_5307618295915683714_w.JPG|./photo_5307618295915683714_w.JPEG"
+                                 onerror="var f=(this.dataset.fb||'').split('|').filter(Boolean);if(f.length){this.src=f.shift();this.dataset.fb=f.join('|');}else{this.onerror=null;this.src='https://placehold.co/900x1200/2A080D/F3E5AB?text=Yakkasaroy+Saroyi+%E2%80%A2+Ziyofat+Zali';}"
+                                 alt="Yakkasaroy Saroyi — Bayramona dasturxon va bezak"
+                                 class="relative z-10 w-full h-full object-contain">
+                            <div class="absolute inset-0 z-20 bg-gradient-to-t from-velvet-950/90 via-transparent to-transparent pointer-events-none"></div>
+                            <span class="absolute bottom-4 left-5 z-30 text-xs sm:text-sm font-medium text-gold-100 drop-shadow tracking-wide">Bayramona dasturxon va bezak</span>
+                        </div>
+                        <!-- Slide 4: Symmetrical Gold-Ornate Central Staircase -->
+                        <div class="w-full h-full shrink-0 relative overflow-hidden">
+                            <img src="./IMG_7961.JPG"
+                                 data-fb="./IMG_7961.jpg|./IMG_7961.jpeg|./IMG_7961.JPEG"
+                                 aria-hidden="true"
+                                 onerror="var f=(this.dataset.fb||'').split('|').filter(Boolean);if(f.length){this.src=f.shift();this.dataset.fb=f.join('|');}else{this.onerror=null;this.style.display='none';}"
+                                 alt=""
+                                 class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45 pointer-events-none">
+                            <img src="./IMG_7961.JPG"
+                                 data-fb="./IMG_7961.jpg|./IMG_7961.jpeg|./IMG_7961.JPEG"
+                                 onerror="var f=(this.dataset.fb||'').split('|').filter(Boolean);if(f.length){this.src=f.shift();this.dataset.fb=f.join('|');}else{this.onerror=null;this.src='https://placehold.co/900x1200/2A080D/F3E5AB?text=Yakkasaroy+Saroyi+%E2%80%A2+Markaziy+Zina';}"
+                                 alt="Yakkasaroy Saroyi — Oltin bezakli markaziy zina"
+                                 class="relative z-10 w-full h-full object-contain">
+                            <div class="absolute inset-0 z-20 bg-gradient-to-t from-velvet-950/90 via-transparent to-transparent pointer-events-none"></div>
+                            <span class="absolute bottom-4 left-5 z-30 text-xs sm:text-sm font-medium text-gold-100 drop-shadow tracking-wide">Oltin bezakli markaziy zina</span>
+                        </div>
+                        <!-- Slide 5: Palace Foyer & Curved Staircase Photo Zone -->
+                        <div class="w-full h-full shrink-0 relative overflow-hidden">
+                            <img src="./photo_5307618295915683717_w.jpg"
+                                 data-fb="./photo_5307618295915683717_w.jpeg|./photo_5307618295915683717_w.JPG|./photo_5307618295915683717_w.JPEG"
+                                 aria-hidden="true"
+                                 onerror="var f=(this.dataset.fb||'').split('|').filter(Boolean);if(f.length){this.src=f.shift();this.dataset.fb=f.join('|');}else{this.onerror=null;this.style.display='none';}"
+                                 alt=""
+                                 class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45 pointer-events-none">
+                            <img src="./photo_5307618295915683717_w.jpg"
+                                 data-fb="./photo_5307618295915683717_w.jpeg|./photo_5307618295915683717_w.JPG|./photo_5307618295915683717_w.JPEG"
+                                 onerror="var f=(this.dataset.fb||'').split('|').filter(Boolean);if(f.length){this.src=f.shift();this.dataset.fb=f.join('|');}else{this.onerror=null;this.src='https://placehold.co/900x1200/2A080D/F3E5AB?text=Yakkasaroy+Saroyi+%E2%80%A2+Interyer';}"
+                                 alt="Yakkasaroy Saroyi — Saroy foyesi va suratga tushish hududi"
+                                 class="relative z-10 w-full h-full object-contain">
+                            <div class="absolute inset-0 z-20 bg-gradient-to-t from-velvet-950/90 via-transparent to-transparent pointer-events-none"></div>
+                            <span class="absolute bottom-4 left-5 z-30 text-xs sm:text-sm font-medium text-gold-100 drop-shadow tracking-wide">Saroy foyesi va suratga tushish hududi</span>
                         </div>
                     </div>
 
                     <!-- Prev / Next Buttons -->
                     <button type="button" id="carouselPrev" aria-label="Oldingi rasm"
-                            class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-velvet-900/75 hover:bg-velvet-800 border border-gold-400/40 text-gold-200 flex items-center justify-center transition-all backdrop-blur-sm">
+                            class="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-velvet-900/75 hover:bg-velvet-800 border border-gold-400/40 text-gold-200 flex items-center justify-center transition-all backdrop-blur-sm">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                     </button>
                     <button type="button" id="carouselNext" aria-label="Keyingi rasm"
-                            class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-velvet-900/75 hover:bg-velvet-800 border border-gold-400/40 text-gold-200 flex items-center justify-center transition-all backdrop-blur-sm">
+                            class="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-velvet-900/75 hover:bg-velvet-800 border border-gold-400/40 text-gold-200 flex items-center justify-center transition-all backdrop-blur-sm">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                     </button>
 
                     <!-- Dots Indicator -->
-                    <div class="absolute bottom-4 right-5 flex items-center gap-2" id="carouselDots">
+                    <div class="absolute bottom-4 right-5 z-30 flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-velvet-950/45 backdrop-blur-sm" id="carouselDots">
                         <button type="button" class="w-2.5 h-2.5 rounded-full bg-gold-300 transition-all" data-slide="0" aria-label="1-slayd"></button>
                         <button type="button" class="w-2 h-2 rounded-full bg-gold-200/40 transition-all" data-slide="1" aria-label="2-slayd"></button>
                         <button type="button" class="w-2 h-2 rounded-full bg-gold-200/40 transition-all" data-slide="2" aria-label="3-slayd"></button>
+                        <button type="button" class="w-2 h-2 rounded-full bg-gold-200/40 transition-all" data-slide="3" aria-label="4-slayd"></button>
+                        <button type="button" class="w-2 h-2 rounded-full bg-gold-200/40 transition-all" data-slide="4" aria-label="5-slayd"></button>
                     </div>
+
+                    <!-- Temporary Local Preview Picker (hidden automatically on GitHub Pages / when real files load) -->
+                    <button type="button" id="localPreviewBtn"
+                            class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-30 items-center gap-2 px-4 py-2 rounded-full bg-velvet-900/85 hover:bg-velvet-800 border border-gold-400/60 text-gold-200 text-xs font-medium shadow-lg backdrop-blur-md transition-all whitespace-nowrap">
+                        <span>📷</span>
+                        <span>Rasmlarni hozir ko‘rish (tanlash)</span>
+                    </button>
+                    <input type="file" id="previewPhotoInput" accept="image/*" multiple class="hidden">
                 </div>
 
                 <!-- Venue Info & Map Links -->
@@ -847,72 +615,25 @@
                     <div id="vipTicketCard" class="w-full max-w-sm rounded-3xl p-6 sm:p-7 relative overflow-hidden border-2 border-gold-400/55 shadow-[0_25px_65px_rgba(0,0,0,0.75)]"
                          style="background: radial-gradient(circle at 50% 0%, #3E0D15 0%, #180407 58%, #100204 100%);">
                         <!-- Subtle Gold Corner Accents -->
-                        <div class="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-gold-400/60 rounded-tl-lg pointer-events-none"></div>
-                        <div class="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-gold-400/60 rounded-tr-lg pointer-events-none"></div>
-                        <div class="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-gold-400/60 rounded-bl-lg pointer-events-none"></div>
-                        <div class="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-gold-400/60 rounded-br-lg pointer-events-none"></div>
+                        <div class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-gold-400/60 rounded-tl-md pointer-events-none"></div>
+                        <div class="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-gold-400/60 rounded-tr-md pointer-events-none"></div>
+                        <div class="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-gold-400/60 rounded-bl-md pointer-events-none"></div>
+                        <div class="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-gold-400/60 rounded-br-md pointer-events-none"></div>
 
-                        <!-- Top Compact Pure Gold Official ANHOR EVOLUTION Logo -->
+                        <!-- Top Official ANHOR EVOLUTION Logo (Original PNG, Gold & Transparent) -->
+                        <!-- Top Official ANHOR EVOLUTION 3D Gold Logo -->
                         <div class="flex flex-col items-center text-center mb-4">
-                            <svg viewBox="0 0 360 174" preserveAspectRatio="xMidYMid meet" class="w-56 h-auto block mb-1.5" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ANHOR EVOLUTION Logotipi">
-                                <defs>
-                                    <linearGradient id="tGold" gradientUnits="userSpaceOnUse" x1="-49" y1="-49" x2="49" y2="49">
-                                        <stop offset="0%" stop-color="#FFF7DC"/>
-                                        <stop offset="50%" stop-color="#D4AF37"/>
-                                        <stop offset="100%" stop-color="#F3E5AB"/>
-                                    </linearGradient>
-                                    <linearGradient id="tGoldRow1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="666" y2="100">
-                                        <stop offset="0%" stop-color="#FFF7DC"/>
-                                        <stop offset="50%" stop-color="#D4AF37"/>
-                                        <stop offset="100%" stop-color="#F3E5AB"/>
-                                    </linearGradient>
-                                    <linearGradient id="tGoldRow2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1058" y2="100">
-                                        <stop offset="0%" stop-color="#FFF7DC"/>
-                                        <stop offset="50%" stop-color="#D4AF37"/>
-                                        <stop offset="100%" stop-color="#F3E5AB"/>
-                                    </linearGradient>
-                                    <!-- Official Balanced 1:1 Squircle Mask -->
-                                    <mask id="aeTicketMask" maskUnits="userSpaceOnUse" x="-70" y="-70" width="140" height="140">
-                                        <rect x="-70" y="-70" width="140" height="140" fill="black"/>
-                                        <path transform="rotate(-45)" fill="white" d="M 27.5 0 C 27.5 43.13 20.63 57.5 0 57.5 C -20.63 57.5 -27.5 43.13 -27.5 0 C -27.5 -43.13 -20.63 -57.5 0 -57.5 C 20.63 -57.5 27.5 -43.13 27.5 0 Z"/>
-                                        <path transform="rotate(45)" fill="white" d="M 27.5 0 C 27.5 43.13 20.63 57.5 0 57.5 C -20.63 57.5 -27.5 43.13 -27.5 0 C -27.5 -43.13 -20.63 -57.5 0 -57.5 C 20.63 -57.5 27.5 -43.13 27.5 0 Z"/>
-                                        <circle cx="0" cy="0" r="20.5" fill="black"/>
-                                        <g fill="none" stroke="black" stroke-width="4.6" stroke-linecap="butt">
-                                            <path d="M -38.6 -1.4 Q -26.5 -26.5 -1.4 -38.6"/>
-                                            <path d="M 38.6 1.4 Q 26.5 26.5 1.4 38.6"/>
-                                        </g>
-                                        <g fill="none" stroke="black" stroke-width="4.6" stroke-linecap="butt">
-                                            <path d="M 34.6 -9.2 Q 25.6 -25.6 9.2 -34.6"/>
-                                            <path d="M -34.6 9.2 Q -25.6 25.6 -9.2 34.6"/>
-                                        </g>
-                                    </mask>
-                                </defs>
-                                <!-- Official ANHOR EVOLUTION Orbital Emblem (1:1 Square Proportions, Static) -->
-                                <g transform="translate(180, 48) scale(0.92)">
-                                    <rect x="-56" y="-56" width="112" height="112" fill="url(#tGold)" mask="url(#aeTicketMask)"/>
-                                    <circle cx="0" cy="0" r="9.6" fill="none" stroke="url(#tGold)" stroke-width="7.6"/>
-                                </g>
-                                <!-- Official Precision-Filled "ANHOR" Wordmark -->
-                                <g transform="translate(106.74, 112) scale(0.22)" fill="url(#tGoldRow1)" fill-rule="evenodd">
-                                    <path d="M 0 100 L 32 18 Q 39 0 55 0 Q 71 0 78 18 L 110 100 H 85 L 59 33 Q 55 22.8 51 33 L 25 100 Z"/>
-                                    <path transform="translate(130, 0)" d="M 0 100 V 0 H 27 L 88 65 V 0 H 112 V 100 H 85 L 24 35 V 100 Z"/>
-                                    <path transform="translate(270, 0)" d="M 0 0 H 24 V 39 H 88 V 0 H 112 V 100 H 88 V 61 H 24 V 100 H 0 Z"/>
-                                    <path transform="translate(406, 0)" d="M 36 0 H 88 A 36 36 0 0 1 124 36 V 64 A 36 36 0 0 1 88 100 H 36 A 36 36 0 0 1 0 64 V 36 A 36 36 0 0 1 36 0 Z M 38 22 A 14 14 0 0 0 24 36 V 64 A 14 14 0 0 0 38 78 H 86 A 14 14 0 0 0 100 64 V 36 A 14 14 0 0 0 86 22 Z"/>
-                                    <path transform="translate(554, 0)" d="M 0 100 V 0 H 81 A 31 31 0 0 1 112 31 A 31 31 0 0 1 92.5 59.8 L 112 100 H 86 L 67.5 62 H 24 V 100 Z M 24 21 V 41 H 78 A 10 10 0 0 0 88 31 A 10 10 0 0 0 78 21 Z"/>
-                                </g>
-                                <!-- Official Precision-Filled "EVOLUTION" Wordmark -->
-                                <g transform="translate(63.62, 143) scale(0.22)" fill="url(#tGoldRow2)" fill-rule="evenodd">
-                                    <path d="M 108 0 V 22 H 38 A 14 14 0 0 0 24 36 V 64 A 14 14 0 0 0 38 78 H 108 V 100 H 36 A 36 36 0 0 1 0 64 V 36 A 36 36 0 0 1 36 0 Z M 40 39 H 108 V 61 H 40 Z"/>
-                                    <path transform="translate(120, 0)" d="M 0 0 H 25 L 51 67 Q 55 77.2 59 67 L 85 0 H 110 L 78 82 Q 71 100 55 100 Q 39 100 32 82 Z"/>
-                                    <path transform="translate(246, 0)" d="M 36 0 H 88 A 36 36 0 0 1 124 36 V 64 A 36 36 0 0 1 88 100 H 36 A 36 36 0 0 1 0 64 V 36 A 36 36 0 0 1 36 0 Z M 38 22 A 14 14 0 0 0 24 36 V 64 A 14 14 0 0 0 38 78 H 86 A 14 14 0 0 0 100 64 V 36 A 14 14 0 0 0 86 22 Z"/>
-                                    <path transform="translate(392, 0)" d="M 0 0 H 24 V 68 A 10 10 0 0 0 34 78 H 92 V 100 H 32 A 32 32 0 0 1 0 68 Z"/>
-                                    <path transform="translate(500, 0)" d="M 0 0 H 24 V 64 A 14 14 0 0 0 38 78 H 74 A 14 14 0 0 0 88 64 V 0 H 112 V 64 A 36 36 0 0 1 76 100 H 36 A 36 36 0 0 1 0 64 Z"/>
-                                    <path transform="translate(626, 0)" d="M 0 0 H 112 V 22 H 68 V 100 H 44 V 22 H 0 Z"/>
-                                    <path transform="translate(752, 0)" d="M 0 0 H 24 V 100 H 0 Z"/>
-                                    <path transform="translate(798, 0)" d="M 36 0 H 88 A 36 36 0 0 1 124 36 V 64 A 36 36 0 0 1 88 100 H 36 A 36 36 0 0 1 0 64 V 36 A 36 36 0 0 1 36 0 Z M 38 22 A 14 14 0 0 0 24 36 V 64 A 14 14 0 0 0 38 78 H 86 A 14 14 0 0 0 100 64 V 36 A 14 14 0 0 0 86 22 Z"/>
-                                    <path transform="translate(946, 0)" d="M 0 100 V 0 H 27 L 88 65 V 0 H 112 V 100 H 85 L 24 35 V 100 Z"/>
-                                </g>
-                            </svg>
+                            <div class="relative flex justify-center w-40 mb-2.5">
+                                <div class="absolute inset-0 rounded-full blur-xl opacity-30 pointer-events-none"
+                                     style="background: radial-gradient(circle, rgba(212,175,55,0.42) 0%, rgba(212,175,55,0) 72%);"></div>
+                                <div class="gold-logo-wrap relative w-full">
+                                    <img src="./Gemini_Generated_Image_eaee58c42acf4101.png"
+                                         data-fb="./Gemini_Generated_Image_eaee58c42acf4101_2.png|./logo.png|./Gemini_Generated_Image_eaee58c42acf4101.PNG|./Gemini_Generated_Image_eaee58c42acf4101_2.PNG"
+                                         onerror="var f=(this.dataset.fb||'').split('|').filter(Boolean);if(f.length){this.src=f.shift();this.dataset.fb=f.join('|');}else{this.onerror=null;this.src='https://placehold.co/400x400/2A080D/F3E5AB?text=ANHOR+EVOLUTION';}"
+                                         alt="ANHOR EVOLUTION"
+                                         class="gold-logo-img">
+                                </div>
+                            </div>
                             <span class="text-[9.5px] uppercase tracking-[0.22em] text-gold-300 font-semibold">YIL YAKUNIGA BAG‘ISHLANGAN GALA-KECHA</span>
                             <span class="font-cinzel text-xs sm:text-sm font-bold text-gold-gradient tracking-[0.18em] mt-1">FUTURE LEGENDS 2027</span>
                         </div>
@@ -961,152 +682,10 @@
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                             <span>PNG yuklab olish</span>
                         </button>
-                        <a href="#lotto-game" class="px-6 py-3.5 rounded-2xl bg-velvet-800/90 hover:bg-velvet-700 border border-gold-400/40 text-gold-100 text-sm sm:text-base font-medium transition-all flex items-center gap-2">
-                            <span>🎲 Loto o‘yiniga o‘tish</span>
-                        </a>
                     </div>
                     <p class="text-[11px] text-cream/55 text-center max-w-sm">
                         Telegram ichida yuklab olish ishlamasa, sahifani Safari / Chrome’da oching yoki skrinshot oling.
                     </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Ornamental Section Divider -->
-        <div class="flex items-center justify-center gap-4 my-6 opacity-60">
-            <div class="h-px w-20 bg-gradient-to-r from-transparent to-gold-400"></div>
-            <span class="text-gold-400 text-xs">✦</span>
-            <div class="h-px w-20 bg-gradient-to-l from-transparent to-gold-400"></div>
-        </div>
-
-        <!-- ==================== LOTTO / RAFFLE GAME SECTION ==================== -->
-        <section class="py-10 reveal" id="lotto-game">
-            <div class="text-center mb-7">
-                <span class="text-[11px] uppercase tracking-[0.28em] text-gold-300/80">Oqshom Sovrinli O‘yini</span>
-                <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient mt-1.5">FUTURE LEGENDS LOTO</h2>
-                <p class="text-xs sm:text-sm text-cream/70 mt-2 max-w-md mx-auto">
-                    QR-kod ostidagi VIP ID raqamlari kazino barabanida jonli aylanib tushadi — katta ekranda hamma kuzatishi mumkin!
-                </p>
-            </div>
-
-            <!-- Anchor used to restore card when exiting fullscreen stage mode -->
-            <div id="lottoStageAnchor">
-                <div id="lottoStageCard" class="casino-stage-card glass-card rounded-3xl p-5 sm:p-8 text-center relative overflow-hidden">
-                    <div class="stage-inner mx-auto">
-                        <!-- Top Controls Bar -->
-                        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <div class="px-3 py-1.5 rounded-full bg-velvet-950/75 border border-gold-400/35 text-xs text-gold-200">
-                                    O‘yindagi chiptalar: <span id="lottoPoolCount" class="font-bold text-gold-300">0</span> ta
-                                </div>
-                                <div id="lottoMyTicketBadge" class="hidden px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-xs text-emerald-200">
-                                    Sizniki: <span id="lottoMyTicketId" class="font-cinzel font-bold text-emerald-300">AE-2027-0000</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2 ml-auto">
-                                <button type="button" id="lottoSyncBtn" class="hidden px-3 py-1.5 rounded-full bg-velvet-950/80 hover:bg-velvet-800 border border-gold-400/35 text-gold-200 text-xs font-medium transition-colors flex items-center gap-1.5" title="Google Sheets bazasidan yangilash">
-                                    <span id="lottoSyncIcon">↻</span>
-                                    <span class="hidden sm:inline">Yangilash</span>
-                                </button>
-                                <button type="button" id="lottoSoundBtn" class="px-3 py-1.5 rounded-full bg-velvet-950/80 hover:bg-velvet-800 border border-gold-400/35 text-gold-200 text-xs font-medium transition-colors flex items-center gap-1.5">
-                                    <span id="lottoSoundIcon">🔊</span>
-                                    <span id="lottoSoundLabel" class="hidden sm:inline">Ovoz</span>
-                                </button>
-                                <button type="button" id="lottoFullscreenBtn" class="px-3.5 py-1.5 rounded-full bg-gold-400/15 hover:bg-gold-400/25 border border-gold-400/45 text-gold-200 text-xs font-semibold transition-colors flex items-center gap-1.5">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
-                                    <span id="lottoFullscreenLabel">Katta ekran</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Live Status Banner -->
-                        <div class="mb-4">
-                            <p id="lottoStatusBanner" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-velvet-950/70 border border-gold-400/30 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-200 font-semibold">
-                                <span>✦</span>
-                                <span>Tayyor • Barabanni aylantiring</span>
-                                <span>✦</span>
-                            </p>
-                        </div>
-
-                        <!-- CASINO VERTICAL SLOT MACHINE DRUM -->
-                        <div id="lottoDrumWrapper" class="mb-6">
-                            <div id="casinoHousing" class="casino-housing rounded-3xl p-3 sm:p-4 max-w-full inline-block w-full">
-                                <!-- Top Marquee Bulbs -->
-                                <div class="marquee-row mb-3" id="marqueeTop"></div>
-
-                                <!-- Brass Prefix Nameplate -->
-                                <div class="inline-flex items-center justify-center gap-2 px-5 py-1 rounded-full bg-gradient-to-r from-velvet-950 via-velvet-800 to-velvet-950 border border-gold-400/55 shadow-inner mb-3">
-                                    <span class="text-gold-400 text-[10px]">◆</span>
-                                    <span class="font-cinzel text-sm sm:text-lg font-bold text-gold-gradient tracking-[0.22em]">AE — 2027</span>
-                                    <span class="text-gold-400 text-[10px]">◆</span>
-                                </div>
-
-                                <!-- Reels Viewport with Golden Payline & Side Arrows -->
-                                <div class="relative flex items-center justify-center gap-1.5 sm:gap-3 px-2 sm:px-4 py-1">
-                                    <!-- Left Arrow Marker -->
-                                    <span class="text-gold-300 text-sm sm:text-xl font-bold drop-shadow-[0_0_8px_rgba(243,229,171,0.85)] select-none">▶</span>
-
-                                    <!-- Reels Group Container -->
-                                    <div class="relative flex items-center justify-center gap-1.5 sm:gap-2.5 md:gap-3.5">
-                                        <div class="slot-payline-window rounded-lg"></div>
-                                        <div id="lottoReel0" class="slot-reel"><div id="lottoStrip0" class="slot-strip font-cinzel font-bold"></div></div>
-                                        <div id="lottoReel1" class="slot-reel"><div id="lottoStrip1" class="slot-strip font-cinzel font-bold"></div></div>
-                                        <div id="lottoReel2" class="slot-reel"><div id="lottoStrip2" class="slot-strip font-cinzel font-bold"></div></div>
-                                        <div id="lottoReel3" class="slot-reel"><div id="lottoStrip3" class="slot-strip font-cinzel font-bold"></div></div>
-                                    </div>
-
-                                    <!-- Right Arrow Marker -->
-                                    <span class="text-gold-300 text-sm sm:text-xl font-bold drop-shadow-[0_0_8px_rgba(243,229,171,0.85)] select-none">◀</span>
-                                </div>
-
-                                <!-- Live Rolling Candidate Preview Ticker -->
-                                <div class="mt-3 h-5 flex items-center justify-center">
-                                    <span id="lottoCandidateTicker" class="text-[11px] sm:text-xs text-gold-200/75 tracking-wider font-medium">
-                                        Omadli VIP chipta raqami kutilmoqda
-                                    </span>
-                                </div>
-
-                                <!-- Bottom Marquee Bulbs -->
-                                <div class="marquee-row mt-2.5" id="marqueeBottom"></div>
-                            </div>
-                        </div>
-
-                        <!-- Winner Spotlight Card -->
-                        <div id="lottoWinnerCard" class="hidden rounded-2xl bg-gradient-to-b from-gold-400/25 via-velvet-900/90 to-velvet-950/95 border-2 border-gold-400/75 p-5 sm:p-6 mb-6 max-w-md mx-auto shadow-[0_0_45px_rgba(212,175,55,0.32)]">
-                            <div class="text-xs uppercase tracking-[0.26em] text-gold-300 font-bold mb-1">★ TABRIKLAYMIZ! G‘OLIB ★</div>
-                            <h3 id="lottoWinnerName" class="font-playfair text-2xl sm:text-3xl font-bold text-cream mt-1">Ism Familiya</h3>
-                            <p id="lottoWinnerMeta" class="text-xs sm:text-sm text-gold-200/90 mt-1">Lavozim • Bo‘lim</p>
-                            <div id="lottoWinnerIdBadge" class="inline-block mt-3 px-5 py-1.5 rounded-full bg-velvet-950/90 border border-gold-400/60 font-cinzel text-sm font-bold text-gold-gradient tracking-[0.2em]">
-                                AE-2027-0000
-                            </div>
-                        </div>
-
-                        <!-- Action Buttons -->
-                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                            <button type="button" id="spinLottoBtn" class="w-full sm:w-auto btn-gold rounded-2xl px-9 py-4 font-bold text-sm sm:text-base tracking-wide flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed">
-                                <span id="spinLottoBtnText">Barabanni aylantirish</span>
-                                <span class="text-lg">✦</span>
-                            </button>
-                            <button type="button" id="resetLottoBtn" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-velvet-950/75 hover:bg-velvet-800 border border-gold-400/35 text-gold-200/90 text-xs sm:text-sm font-medium transition-colors disabled:opacity-50">
-                                Qayta boshlash
-                            </button>
-                        </div>
-
-                        <!-- Active VIP Tickets Strip (hidden in fullscreen so stage stays uncluttered) -->
-                        <div class="stage-hide-in-fs mt-7 pt-5 border-t border-gold-400/15 text-left">
-                            <div class="flex items-center justify-between mb-2.5">
-                                <span class="text-[11px] uppercase tracking-[0.2em] text-gold-300/80">O‘yinda qatnashayotgan raqamlar</span>
-                                <span id="lottoRemainingLabel" class="text-[11px] text-cream/55">0 ta qoldi</span>
-                            </div>
-                            <div id="lottoTicketsStrip" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pr-1"></div>
-                        </div>
-
-                        <!-- Drawn Winners History -->
-                        <div id="lottoHistoryWrapper" class="stage-hide-in-fs hidden mt-6 pt-5 border-t border-gold-400/15 text-left">
-                            <h4 class="text-[11px] uppercase tracking-[0.2em] text-gold-300/80 mb-3">Aniqlangan g‘oliblar tarixi</h4>
-                            <div id="lottoHistoryList" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
@@ -1153,15 +732,18 @@
             <!-- Modal Header -->
             <div class="flex flex-wrap items-center justify-between gap-2 px-6 py-4 border-b border-gold-400/20">
                 <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h3 class="font-cinzel text-lg sm:text-xl font-bold text-gold-gradient">HR ANALITIKA PANELI</h3>
-                        <span id="hrModeBadge" class="text-[10px] px-2.5 py-0.5 rounded-full border border-amber-300/35 bg-amber-400/10 text-amber-200 font-medium">Demo rejim</span>
+                    <h3 class="font-cinzel text-lg sm:text-xl font-bold text-gold-gradient">HR ANALITIKA</h3>
+                    <div class="flex flex-wrap items-center gap-2 mt-1">
+                        <p class="text-xs text-cream/60">Tashriflar va mehmonlar ro‘yxati</p>
+                        <span id="hrModeBadge" class="text-[10px] px-2.5 py-0.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 text-emerald-200 font-medium">Google Sheets • Jonli</span>
                     </div>
-                    <p class="text-xs text-cream/60 mt-0.5">Tashriflar va tasdiqlangan VIP mehmonlar statistikasi</p>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <button type="button" id="hrSyncBtn" class="hidden px-3 py-2 rounded-xl bg-velvet-800 hover:bg-velvet-700 border border-gold-400/35 text-gold-200 text-xs font-medium transition-colors">
                         ↻ Yangilash
+                    </button>
+                    <button type="button" id="hrClearAllBtn" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-rose-200 text-xs font-medium transition-colors">
+                        🗑 Tozalash
                     </button>
                     <button type="button" id="exportCsvBtn" class="px-3.5 py-2 rounded-xl bg-gold-400/15 hover:bg-gold-400/25 border border-gold-400/40 text-gold-200 text-xs font-medium transition-colors">
                         CSV yuklab olish
@@ -1218,6 +800,25 @@
         </div>
     </div>
 
+    <!-- Custom Clear All Guests Confirmation Modal (No browser confirm()) -->
+    <div id="confirmClearDbModal" class="fixed inset-0 z-[105] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-card rounded-3xl w-full max-w-sm border-rose-400/45 p-6 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/35 flex items-center justify-center mx-auto mb-3 text-rose-300 text-xl">🗑</div>
+            <h3 class="font-cinzel text-lg font-bold text-gold-gradient mb-2">Barcha ro‘yxatni tozalaysizmi?</h3>
+            <p class="text-xs sm:text-sm text-cream/75 mb-5">
+                Barcha test mehmonlar ro‘yxati, tashriflar hisoblagichi va ushbu qurilmadagi eski VIP chipta butunlay o‘chiriladi (0 dan boshlanadi). Bu amalni ortga qaytarib bo‘lmaydi.
+            </p>
+            <div class="flex items-center gap-3">
+                <button type="button" id="cancelClearDbBtn" class="flex-1 px-4 py-3 rounded-2xl bg-velvet-950/80 hover:bg-velvet-800 border border-gold-400/30 text-cream text-xs sm:text-sm font-medium transition-colors">
+                    Bekor qilish
+                </button>
+                <button type="button" id="confirmClearDbBtn" class="flex-1 px-4 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm transition-colors disabled:opacity-60">
+                    Ha, tozalash
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== APPLICATION LOGIC ==================== -->
     <script>
         // ============================================================
@@ -1227,14 +828,11 @@
             // 1) Ваша живая ссылка Google Apps Script Web App (общая база Google Таблиц):
             GOOGLE_SHEETS_URL: "https://script.google.com/macros/s/AKfycbxFxbQReSVmhzmaqSkEibItqqnz057I8xUh6VPT2dNRF0jXujS33y2h173p8PUDVxSy/exec",
 
-            // 2) PIN-код организатора для HR Analitika и сброса Лото.
+            // 2) PIN-код организатора для HR Analitika.
             //    Должен совпадать с ADMIN_PIN в Google Apps Script.
             HR_PIN_CODE: "2027",
 
-            // 3) Если true — даже запуск барабана Лото будет запрашивать PIN-код.
-            LOCK_LOTTO_SPIN_WITH_PIN: false,
-
-            // 4) Показывать 3 тестовых гостей, ТОЛЬКО пока GOOGLE_SHEETS_URL пустой.
+            // 3) Показывать 3 тестовых гостей, ТОЛЬКО пока GOOGLE_SHEETS_URL пустой.
             SHOW_DEMO_GUESTS_WITHOUT_BACKEND: true
         };
 
@@ -1426,7 +1024,7 @@
 
         function goToSlide(index) {
             currentSlide = (index + totalSlides) % totalSlides;
-            carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+            if (carouselTrack) carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
             carouselDots.forEach((dot, i) => {
                 if (i === currentSlide) {
                     dot.className = "w-2.5 h-2.5 rounded-full bg-gold-300 transition-all";
@@ -1436,8 +1034,8 @@
             });
         }
 
-        document.getElementById("carouselPrev").addEventListener("click", () => goToSlide(currentSlide - 1));
-        document.getElementById("carouselNext").addEventListener("click", () => goToSlide(currentSlide + 1));
+        document.getElementById("carouselPrev")?.addEventListener("click", () => goToSlide(currentSlide - 1));
+        document.getElementById("carouselNext")?.addEventListener("click", () => goToSlide(currentSlide + 1));
         carouselDots.forEach(dot => {
             dot.addEventListener("click", () => goToSlide(Number(dot.dataset.slide)));
         });
@@ -1445,15 +1043,135 @@
         // Touch swipe support for carousel
         let touchStartX = 0;
         const venueCarousel = document.getElementById("venueCarousel");
-        venueCarousel.addEventListener("touchstart", (e) => {
+        venueCarousel?.addEventListener("touchstart", (e) => {
             touchStartX = e.changedTouches[0].screenX;
         }, { passive: true });
-        venueCarousel.addEventListener("touchend", (e) => {
+        venueCarousel?.addEventListener("touchend", (e) => {
             const diffX = e.changedTouches[0].screenX - touchStartX;
             if (Math.abs(diffX) > 40) {
                 goToSlide(diffX < 0 ? currentSlide + 1 : currentSlide - 1);
             }
         }, { passive: true });
+
+        // Temporary local photo previewer (only shown when images fail outside hosted domains)
+        const localPreviewBtn = document.getElementById("localPreviewBtn");
+        const previewPhotoInput = document.getElementById("previewPhotoInput");
+        // Keys match the 5 uploaded venue photos in carousel order
+        const EXPECTED_SLIDE_KEYS = [
+            "5307618295915683716",
+            "5307618295915683715",
+            "5307618295915683714",
+            "7961",
+            "5307618295915683717"
+        ];
+        const slideObjectUrls = [null, null, null, null, null];
+        const isHostedDomain = /(?:github\.io|netlify\.app|vercel\.app|tiiny\.host)$/i.test(window.location.hostname || "");
+
+        function revealPreviewPickerIfNeeded() {
+            if (isHostedDomain || !localPreviewBtn) return;
+            const fgImgs = Array.from(carouselTrack.children)
+                .map(slide => slide.querySelectorAll("img")[1])
+                .filter(Boolean);
+            const hasFallback = fgImgs.some(img =>
+                (img.getAttribute("src") || "").includes("placehold.co") ||
+                (img.complete && img.naturalWidth === 0)
+            );
+            if (hasFallback) {
+                localPreviewBtn.classList.remove("hidden");
+                localPreviewBtn.classList.add("inline-flex");
+            }
+        }
+
+        Array.from(carouselTrack.children).forEach(slide => {
+            const fgImg = slide.querySelectorAll("img")[1];
+            if (fgImg) {
+                fgImg.addEventListener("error", () => {
+                    setTimeout(revealPreviewPickerIfNeeded, 50);
+                });
+            }
+        });
+        setTimeout(revealPreviewPickerIfNeeded, 400);
+        setTimeout(revealPreviewPickerIfNeeded, 1500);
+
+        if (localPreviewBtn && previewPhotoInput) {
+            localPreviewBtn.addEventListener("click", () => {
+                previewPhotoInput.value = "";
+                previewPhotoInput.click();
+            });
+
+            previewPhotoInput.addEventListener("change", (e) => {
+                const files = Array.from(e.target.files || []).filter(f => f.type.startsWith("image/"));
+                if (!files.length) return;
+
+                try {
+                    const slides = Array.from(carouselTrack.children);
+                    const applyFileToSlide = (file, slideIdx) => {
+                        const slide = slides[slideIdx];
+                        if (!slide) return;
+                        const imgs = slide.querySelectorAll("img");
+                        if (imgs.length < 2) return;
+                        if (slideObjectUrls[slideIdx]) {
+                            URL.revokeObjectURL(slideObjectUrls[slideIdx]);
+                        }
+                        const objUrl = URL.createObjectURL(file);
+                        slideObjectUrls[slideIdx] = objUrl;
+
+                        // Restore blurred background image & update foreground image
+                        imgs[0].onerror = null;
+                        imgs[0].src = objUrl;
+                        imgs[0].style.display = "";
+                        imgs[1].onerror = null;
+                        imgs[1].src = objUrl;
+                    };
+
+                    // Match photos by original filename numbers matching EXPECTED_SLIDE_KEYS
+                    const unmatched = [];
+                    const usedSlots = new Set();
+                    let appliedCount = 0;
+
+                    files.forEach(file => {
+                        const matchedIdx = EXPECTED_SLIDE_KEYS.findIndex(
+                            (key, idx) => !usedSlots.has(idx) && file.name.includes(key)
+                        );
+                        if (matchedIdx >= 0) {
+                            applyFileToSlide(file, matchedIdx);
+                            usedSlots.add(matchedIdx);
+                            appliedCount++;
+                        } else {
+                            unmatched.push(file);
+                        }
+                    });
+
+                    // Fill remaining slots (or active slide if selecting a single custom photo)
+                    if (unmatched.length === 1 && appliedCount === 0) {
+                        applyFileToSlide(unmatched[0], currentSlide);
+                        appliedCount = 1;
+                    } else {
+                        let nextSlot = 0;
+                        unmatched.forEach(file => {
+                            while (usedSlots.has(nextSlot) && nextSlot < slides.length) nextSlot++;
+                            if (nextSlot < slides.length) {
+                                applyFileToSlide(file, nextSlot);
+                                usedSlots.add(nextSlot);
+                                appliedCount++;
+                            }
+                        });
+                    }
+
+                    if (appliedCount >= slides.length) {
+                        localPreviewBtn.classList.add("hidden");
+                        localPreviewBtn.classList.remove("inline-flex");
+                    }
+                    if (appliedCount > 0) {
+                        if (files.length > 1) goToSlide(0);
+                        showToast(`${appliedCount} ta rasm ko‘rish uchun yuklandi!`, "✓");
+                    }
+                } catch (err) {
+                    console.error("Rasmni ko‘rishda xatolik:", err);
+                    showToast("Rasmlarni yuklashda xatolik yuz berdi.", "!");
+                }
+            });
+        }
 
         // ==========================================
         // 6. STORAGE, GOOGLE SHEETS SYNC & ADMIN PIN
@@ -1577,7 +1295,6 @@
                 }
                 registeredGuests = Array.isArray(data.guests) ? data.guests : [];
                 if (typeof data.visits === "number") totalVisits = data.visits;
-                refreshLottoUI();
                 if (!hrModal.classList.contains("hidden")) renderHrAnalytics();
                 if (!silent) showToast(`Bazadan ${registeredGuests.length} ta javob yangilandi!`, "✓");
                 return { ok: true };
@@ -1600,8 +1317,7 @@
             registeredGuests = [];
             totalVisits = 0;
             trackRemoteVisit();
-            // Auto-show sync button inside Lotto
-            document.getElementById("lottoSyncBtn").classList.remove("hidden");
+            // Auto-show sync button inside HR Analitika
             document.getElementById("hrSyncBtn").classList.remove("hidden");
             if (adminPinVerified) {
                 syncFromSheets(adminPinVerified, true);
@@ -1730,7 +1446,6 @@
             declineConfirmation.classList.add("hidden");
             ticketResultWrapper.classList.remove("hidden");
             showSavedTicketHintIfAvailable();
-            if (typeof refreshLottoUI === "function") refreshLottoUI();
             setTimeout(() => {
                 ticketResultWrapper.scrollIntoView({ behavior: "smooth", block: "center" });
             }, 100);
@@ -2055,6 +1770,85 @@
             });
         });
 
+        // Clear all test guests & reset visit counter (PIN-protected, custom modal)
+        const confirmClearDbModal = document.getElementById("confirmClearDbModal");
+        const cancelClearDbBtn = document.getElementById("cancelClearDbBtn");
+        const confirmClearDbBtn = document.getElementById("confirmClearDbBtn");
+        let pendingClearPin = null;
+
+        function closeClearDbModal() {
+            confirmClearDbModal.classList.add("hidden");
+            confirmClearDbModal.classList.remove("flex");
+            pendingClearPin = null;
+        }
+
+        document.getElementById("hrClearAllBtn").addEventListener("click", () => {
+            requireAdminPin("Barcha ro‘yxatni tozalash uchun PIN-kodni kiriting", (pin) => {
+                pendingClearPin = pin;
+                confirmClearDbModal.classList.remove("hidden");
+                confirmClearDbModal.classList.add("flex");
+            });
+        });
+
+        cancelClearDbBtn.addEventListener("click", closeClearDbModal);
+        confirmClearDbModal.addEventListener("click", (e) => {
+            if (e.target === confirmClearDbModal) closeClearDbModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !confirmClearDbModal.classList.contains("hidden")) {
+                closeClearDbModal();
+            }
+        });
+
+        confirmClearDbBtn.addEventListener("click", async () => {
+            const pinToUse = pendingClearPin || adminPinVerified;
+            const origText = confirmClearDbBtn.textContent;
+            confirmClearDbBtn.disabled = true;
+            confirmClearDbBtn.textContent = "Tozalanmoqda...";
+
+            try {
+                if (IS_REMOTE_CONNECTED) {
+                    const res = await postToSheets({ action: "clear", pin: pinToUse });
+                    if (!res || !res.ok) {
+                        if (res && res.error === "Noto‘g‘ri PIN-kod!") {
+                            adminPinVerified = null;
+                            try { sessionStorage.removeItem(SESSION_PIN_KEY); } catch (err) {}
+                            showToast("Noto‘g‘ri PIN-kod! Qaytadan kiriting.", "!");
+                        } else if (res && res.error === "Noma’lum amal") {
+                            showToast("Avval Google Apps Script kodini (Kod.gs) yangilab, yangi versiya sifatida Deploy qiling!", "!");
+                        } else {
+                            showToast((res && res.error) || "Tozalashda xatolik yuz berdi.", "!");
+                        }
+                        return;
+                    }
+                } else {
+                    saveLocalDemoGuests([]);
+                    try { localStorage.setItem(STORAGE_VISITS_KEY, "0"); } catch (err) {}
+                }
+
+                // Clear local state & saved ticket on this device
+                registeredGuests = [];
+                totalVisits = 0;
+                currentTicketGuest = null;
+                try {
+                    localStorage.removeItem(STORAGE_MY_TICKET_KEY);
+                    sessionStorage.removeItem(SESSION_VISITED_KEY);
+                } catch (err) {}
+                savedTicketHint.classList.add("hidden");
+                ticketResultWrapper.classList.add("hidden");
+                declineConfirmation.classList.add("hidden");
+                renderHrAnalytics();
+                closeClearDbModal();
+                showToast("Barcha test mehmonlar va tashriflar tozalandi (0)!", "✓");
+            } catch (err) {
+                console.error("Bazani tozalash xatoligi:", err);
+                showToast("Internet bilan bog‘lanishda xatolik. Qayta urining.", "!");
+            } finally {
+                confirmClearDbBtn.disabled = false;
+                confirmClearDbBtn.textContent = origText;
+            }
+        });
+
         guestSearchInput.addEventListener("input", () => {
             renderGuestList();
         });
@@ -2085,442 +1879,252 @@
         });
 
         // ==========================================
-        // 10. FUTURE LEGENDS LOTTO GAME (CASINO REELS)
+        // 10. METALLIC GOLD TRANSPARENT LOGO UPGRADE
+        // Converts evo-logo-1 (5).png into a real transparent gold PNG on hosted origins
+        // so both display and html2canvas VIP ticket export stay crisp with zero background.
         // ==========================================
-        const lottoStageAnchor = document.getElementById("lottoStageAnchor");
-        const lottoStageCard = document.getElementById("lottoStageCard");
-        const lottoDrumWrapper = document.getElementById("lottoDrumWrapper");
-        const lottoStatusBannerEl = document.getElementById("lottoStatusBanner");
-        const lottoCandidateTickerEl = document.getElementById("lottoCandidateTicker");
-        const lottoReelEls = [0, 1, 2, 3].map(i => document.getElementById(`lottoReel${i}`));
-        const lottoStripEls = [0, 1, 2, 3].map(i => document.getElementById(`lottoStrip${i}`));
-        const lottoPoolCountEl = document.getElementById("lottoPoolCount");
-        const lottoRemainingLabelEl = document.getElementById("lottoRemainingLabel");
-        const lottoTicketsStripEl = document.getElementById("lottoTicketsStrip");
-        const lottoMyTicketBadgeEl = document.getElementById("lottoMyTicketBadge");
-        const lottoMyTicketIdEl = document.getElementById("lottoMyTicketId");
-        const lottoWinnerCardEl = document.getElementById("lottoWinnerCard");
-        const lottoHistoryWrapperEl = document.getElementById("lottoHistoryWrapper");
-        const lottoHistoryListEl = document.getElementById("lottoHistoryList");
-        const spinLottoBtn = document.getElementById("spinLottoBtn");
-        const spinLottoBtnText = document.getElementById("spinLottoBtnText");
-        const resetLottoBtn = document.getElementById("resetLottoBtn");
-        const lottoSyncBtn = document.getElementById("lottoSyncBtn");
-        const lottoSoundBtn = document.getElementById("lottoSoundBtn");
-        const lottoSoundIcon = document.getElementById("lottoSoundIcon");
-        const lottoSoundLabel = document.getElementById("lottoSoundLabel");
-        const lottoFullscreenBtn = document.getElementById("lottoFullscreenBtn");
-        const lottoFullscreenLabel = document.getElementById("lottoFullscreenLabel");
+        // 10. TRANSPARENT 3D GOLD LOGO PROCESSING
+        // Removes solid white background (including inner emblem/letter cutouts)
+        // while keeping the original 3D metallic gold shading and edges completely intact.
+        // Also keeps html2canvas VIP ticket export crisp with zero white box,
+        // and provides a temporary local file picker when the PNG is unavailable in Preview.
+        // ==========================================
+        function applyTransparentGoldLogo(logoSrc, options = {}) {
+            const { fallbackImmediate = false, onApplied = null, onError = null } = options;
 
-        let lottoDrawnWinners = [];
-        let isLottoSpinning = false;
-        let isLottoFullscreen = false;
-        let lottoSoundEnabled = true;
-        let lottoAudioCtx = null;
-        let reelCurrentDigits = [0, 0, 0, 0];
-        let spinTimeouts = [];
-        let tickerInterval = null;
-        let tickTimeout = null;
-
-        // Build top & bottom casino marquee lights
-        function buildMarqueeLights() {
-            const bulbCount = 11;
-            ["marqueeTop", "marqueeBottom"].forEach((id, rowIdx) => {
-                const container = document.getElementById(id);
-                if (!container) return;
-                container.innerHTML = "";
-                for (let i = 0; i < bulbCount; i++) {
-                    const bulb = document.createElement("span");
-                    bulb.className = "marquee-bulb";
-                    const delay = ((i + rowIdx * 2) * 0.08).toFixed(2);
-                    bulb.style.animationDelay = `${delay}s`;
-                    container.appendChild(bulb);
-                }
-            });
-        }
-
-        // Build 12 cycles of 0..9 vertically for smooth downward slot spinning
-        const REEL_CYCLES = 12;
-        function buildCasinoReels() {
-            lottoStripEls.forEach((strip, rIdx) => {
-                const frag = document.createDocumentFragment();
-                for (let c = 0; c < REEL_CYCLES * 10; c++) {
-                    const cell = document.createElement("div");
-                    cell.className = "slot-cell";
-                    cell.textContent = String(c % 10);
-                    frag.appendChild(cell);
-                }
-                strip.innerHTML = "";
-                strip.appendChild(frag);
-                positionReel(rIdx, 10 + reelCurrentDigits[rIdx], false);
-            });
-        }
-
-        // Align a specific cell index dead-center in the 2.2 * --reel-h viewport
-        function positionReel(reelIdx, cellIndex, animate, durationMs = 0) {
-            const strip = lottoStripEls[reelIdx];
-            if (!strip) return;
-            if (!animate) {
-                strip.style.transition = "none";
-            } else {
-                strip.style.transition = `transform ${durationMs}ms cubic-bezier(0.12, 0.86, 0.16, 1.018)`;
+            // Show selected image immediately when user picks a local file
+            if (fallbackImmediate) {
+                document.querySelectorAll(".gold-logo-wrap .gold-logo-img").forEach(img => {
+                    img.onerror = null;
+                    img.src = logoSrc;
+                });
             }
-            strip.style.transform = `translateY(calc((0.6 - ${cellIndex}) * var(--reel-h)))`;
-        }
 
-        // Synthesized Web Audio casino sounds (zero external URLs)
-        function getLottoAudioCtx() {
-            if (!lottoSoundEnabled) return null;
             try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return null;
-                if (!lottoAudioCtx) lottoAudioCtx = new AudioCtx();
-                if (lottoAudioCtx.state === "suspended") lottoAudioCtx.resume();
-                return lottoAudioCtx;
+                const loader = new Image();
+                loader.onload = function () {
+                    try {
+                        const w = loader.naturalWidth;
+                        const h = loader.naturalHeight;
+                        if (!w || !h) {
+                            if (typeof onApplied === "function") onApplied();
+                            return;
+                        }
+
+                        const scale = Math.min(1, 1024 / Math.max(w, h));
+                        const tw = Math.max(1, Math.round(w * scale));
+                        const th = Math.max(1, Math.round(h * scale));
+                        const total = tw * th;
+
+                        const off = document.createElement("canvas");
+                        off.width = tw;
+                        off.height = th;
+                        const octx = off.getContext("2d");
+                        octx.drawImage(loader, 0, 0, tw, th);
+
+                        const imgData = octx.getImageData(0, 0, tw, th);
+                        const d = imgData.data;
+
+                        // If PNG is already transparent on all corners, keep original untouched
+                        const corners = [
+                            0,
+                            (tw - 1) * 4,
+                            (th - 1) * tw * 4,
+                            ((th - 1) * tw + (tw - 1)) * 4
+                        ];
+                        if (corners.every(ci => d[ci + 3] < 200)) {
+                            if (typeof onApplied === "function") onApplied();
+                            return;
+                        }
+
+                        // Mark neutral white/off-white pixels as background candidates
+                        const isNearWhite = new Uint8Array(total);
+                        for (let p = 0; p < total; p++) {
+                            const i = p * 4;
+                            const r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
+                            if (a < 25) {
+                                isNearWhite[p] = 1;
+                                continue;
+                            }
+                            const minC = Math.min(r, g, b);
+                            const maxC = Math.max(r, g, b);
+                            const sat = maxC - minC;
+                            if (minC >= 238 && sat <= 16) {
+                                isNearWhite[p] = 1;
+                            }
+                        }
+
+                        // Flood-fill connected components to clear outer background + large inner cutouts
+                        // (emblem slots, ring, O/R counters) while preserving tiny bright gold glints
+                        const visited = new Uint8Array(total);
+                        const bgMask = new Uint8Array(total);
+                        const minHolePixels = Math.max(60, Math.round(total * 0.00018));
+                        const queue = new Int32Array(total);
+
+                        for (let start = 0; start < total; start++) {
+                            if (!isNearWhite[start] || visited[start]) continue;
+
+                            let head = 0;
+                            let tail = 0;
+                            let touchesBorder = false;
+                            queue[tail++] = start;
+                            visited[start] = 1;
+
+                            while (head < tail) {
+                                const curr = queue[head++];
+                                const x = curr % tw;
+                                const y = (curr - x) / tw;
+                                if (x === 0 || y === 0 || x === tw - 1 || y === th - 1) {
+                                    touchesBorder = true;
+                                }
+
+                                if (x > 0) {
+                                    const n = curr - 1;
+                                    if (isNearWhite[n] && !visited[n]) { visited[n] = 1; queue[tail++] = n; }
+                                }
+                                if (x < tw - 1) {
+                                    const n = curr + 1;
+                                    if (isNearWhite[n] && !visited[n]) { visited[n] = 1; queue[tail++] = n; }
+                                }
+                                if (y > 0) {
+                                    const n = curr - tw;
+                                    if (isNearWhite[n] && !visited[n]) { visited[n] = 1; queue[tail++] = n; }
+                                }
+                                if (y < th - 1) {
+                                    const n = curr + tw;
+                                    if (isNearWhite[n] && !visited[n]) { visited[n] = 1; queue[tail++] = n; }
+                                }
+                            }
+
+                            if (touchesBorder || tail >= minHolePixels) {
+                                for (let k = 0; k < tail; k++) {
+                                    bgMask[queue[k]] = 1;
+                                }
+                            }
+                        }
+
+                        // Apply transparency & softly unmix 1px anti-aliased white border halo
+                        for (let y = 0; y < th; y++) {
+                            for (let x = 0; x < tw; x++) {
+                                const p = y * tw + x;
+                                const i = p * 4;
+                                if (bgMask[p]) {
+                                    d[i + 3] = 0;
+                                    continue;
+                                }
+                                const touchesBg =
+                                    (x > 0 && bgMask[p - 1]) ||
+                                    (x < tw - 1 && bgMask[p + 1]) ||
+                                    (y > 0 && bgMask[p - tw]) ||
+                                    (y < th - 1 && bgMask[p + tw]);
+
+                                if (touchesBg) {
+                                    const r = d[i], g = d[i + 1], b = d[i + 2];
+                                    const minC = Math.min(r, g, b);
+                                    const sat = Math.max(r, g, b) - minC;
+                                    if (minC > 175 && sat < 85) {
+                                        const alpha = Math.min(1, Math.max(0, (255 - minC) / 115));
+                                        const div = Math.max(alpha, 0.25);
+                                        d[i] = Math.min(255, Math.max(0, Math.round((r - (1 - alpha) * 255) / div)));
+                                        d[i + 1] = Math.min(255, Math.max(0, Math.round((g - (1 - alpha) * 255) / div)));
+                                        d[i + 2] = Math.min(255, Math.max(0, Math.round((b - (1 - alpha) * 255) / div)));
+                                        d[i + 3] = Math.round((d[i + 3] / 255) * alpha * 255);
+                                    }
+                                }
+                            }
+                        }
+
+                        octx.putImageData(imgData, 0, 0);
+                        const cleanDataUrl = off.toDataURL("image/png");
+
+                        document.querySelectorAll(".gold-logo-wrap .gold-logo-img").forEach(img => {
+                            img.onerror = null;
+                            img.src = cleanDataUrl;
+                        });
+                    } catch (err) {
+                        // Keep original image safely if canvas pixel reading is restricted
+                    }
+                    if (typeof onApplied === "function") onApplied();
+                };
+                loader.onerror = function () {
+                    if (typeof onError === "function") onError();
+                };
+                loader.src = logoSrc;
             } catch (err) {
-                return null;
+                if (typeof onApplied === "function") onApplied();
             }
         }
 
-        function playReelTick(freq = 640) {
-            const actx = getLottoAudioCtx();
-            if (!actx) return;
-            try {
-                const now = actx.currentTime;
-                const osc = actx.createOscillator();
-                const gain = actx.createGain();
-                osc.type = "triangle";
-                osc.frequency.setValueAtTime(freq, now);
-                osc.frequency.exponentialRampToValueAtTime(220, now + 0.032);
-                gain.gain.setValueAtTime(0.055, now);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.036);
-                osc.connect(gain);
-                gain.connect(actx.destination);
-                osc.start(now);
-                osc.stop(now + 0.04);
-            } catch (err) {}
-        }
-
-        function playReelStopChime(reelIdx) {
-            const actx = getLottoAudioCtx();
-            if (!actx) return;
-            const freqs = [523.25, 587.33, 659.25, 783.99];
-            try {
-                const now = actx.currentTime;
-                const osc = actx.createOscillator();
-                const gain = actx.createGain();
-                osc.type = "sine";
-                osc.frequency.setValueAtTime(freqs[reelIdx] || 659.25, now);
-                gain.gain.setValueAtTime(0.14, now);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
-                osc.connect(gain);
-                gain.connect(actx.destination);
-                osc.start(now);
-                osc.stop(now + 0.3);
-            } catch (err) {}
-        }
-
-        function playWinFanfare() {
-            const actx = getLottoAudioCtx();
-            if (!actx) return;
-            const notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
-            notes.forEach((freq, idx) => {
-                try {
-                    const start = actx.currentTime + idx * 0.09;
-                    const osc = actx.createOscillator();
-                    const gain = actx.createGain();
-                    osc.type = idx === notes.length - 1 ? "triangle" : "sine";
-                    osc.frequency.setValueAtTime(freq, start);
-                    gain.gain.setValueAtTime(0.12, start);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.55);
-                    osc.connect(gain);
-                    gain.connect(actx.destination);
-                    osc.start(start);
-                    osc.stop(start + 0.58);
-                } catch (err) {}
-            });
-        }
-
-        function setLottoStatus(text) {
-            lottoStatusBannerEl.innerHTML = `<span>✦</span><span>${escapeHtml(text)}</span><span>✦</span>`;
-        }
-
-        function extractFourDigits(ticketId) {
-            const match = String(ticketId || "").match(/(\d{4})$/);
-            return match ? match[1] : "0000";
-        }
-
-        function getAttendingVipGuests() {
-            return registeredGuests.filter(g => (g.status || "Boradi") === "Boradi" && /^AE-2027-\d{4}$/.test(g.ticketId || ""));
-        }
-
-        function getEligibleLottoGuests() {
-            const wonIds = new Set(lottoDrawnWinners.map(w => w.ticketId));
-            return getAttendingVipGuests().filter(g => !wonIds.has(g.ticketId));
-        }
-
-        function refreshLottoUI() {
-            const allVip = getAttendingVipGuests();
-            const eligible = getEligibleLottoGuests();
-            const wonIds = new Set(lottoDrawnWinners.map(w => w.ticketId));
-
-            lottoPoolCountEl.textContent = allVip.length;
-            lottoRemainingLabelEl.textContent = `${eligible.length} ta qoldi`;
-
-            if (currentTicketGuest && (currentTicketGuest.status || "Boradi") === "Boradi") {
-                lottoMyTicketBadgeEl.classList.remove("hidden");
-                lottoMyTicketIdEl.textContent = currentTicketGuest.ticketId;
-            }
-
-            if (!allVip.length) {
-                lottoTicketsStripEl.innerHTML = IS_REMOTE_CONNECTED && !adminPinVerified
-                    ? `<span class="text-xs text-cream/55">Umumiy ro‘yxat maxfiy — tashkilotchi «Yangilash» tugmasi orqali PIN-kod kiritib yuklaydi.</span>`
-                    : `<span class="text-xs text-cream/50">Hozircha tasdiqlangan VIP chiptalar yo‘q.</span>`;
-            } else {
-                lottoTicketsStripEl.innerHTML = allVip.map(g => {
-                    const isWon = wonIds.has(g.ticketId);
-                    const isMine = currentTicketGuest && currentTicketGuest.ticketId === g.ticketId;
-                    let cls = "bg-velvet-950/70 border-gold-400/25 text-gold-200/85";
-                    if (isWon) cls = "bg-velvet-950/40 border-gold-400/10 text-cream/35 line-through";
-                    else if (isMine) cls = "bg-emerald-500/20 border-emerald-400/50 text-emerald-200 font-bold";
-                    return `<span class="px-2.5 py-1 rounded-lg border font-cinzel text-[11px] tracking-wider ${cls}">${escapeHtml(g.ticketId)}</span>`;
-                }).join("");
-            }
-
-            if (lottoDrawnWinners.length > 0) {
-                lottoHistoryWrapperEl.classList.remove("hidden");
-                lottoHistoryListEl.innerHTML = lottoDrawnWinners.map((w, idx) => `
-                    <div class="rounded-xl bg-velvet-950/65 border border-gold-400/25 px-3.5 py-2.5 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <p class="text-xs sm:text-sm font-semibold text-cream truncate">
-                                <span class="text-gold-300 mr-1.5">#${lottoDrawnWinners.length - idx}</span>${escapeHtml(w.name)}
-                            </p>
-                            <p class="text-[11px] text-gold-200/70 truncate">${escapeHtml(w.position)} • ${escapeHtml(w.department)}</p>
-                        </div>
-                        <span class="font-cinzel text-[11px] font-bold px-2.5 py-1 rounded-lg bg-gold-400/15 border border-gold-400/40 text-gold-300 shrink-0">
-                            ${escapeHtml(w.ticketId)}
-                        </span>
-                    </div>
-                `).join("");
-            } else {
-                lottoHistoryWrapperEl.classList.add("hidden");
-            }
-        }
-
-        function clearLottoTimers() {
-            spinTimeouts.forEach(t => clearTimeout(t));
-            spinTimeouts = [];
-            if (tickerInterval) {
-                clearInterval(tickerInterval);
-                tickerInterval = null;
-            }
-            if (tickTimeout) {
-                clearTimeout(tickTimeout);
-                tickTimeout = null;
-            }
-        }
-
-        // Sync button inside Lotto (for live event screen!)
-        lottoSyncBtn.addEventListener("click", () => {
-            if (!IS_REMOTE_CONNECTED) return;
-            requireAdminPin("Loto uchun barcha VIP chiptalarni yuklash", async (pin) => {
-                await syncFromSheets(pin, false);
-            });
-        });
-
-        // Sound toggle button
-        lottoSoundBtn.addEventListener("click", () => {
-            lottoSoundEnabled = !lottoSoundEnabled;
-            lottoSoundIcon.textContent = lottoSoundEnabled ? "🔊" : "🔇";
-            lottoSoundLabel.textContent = lottoSoundEnabled ? "Ovoz" : "O‘chiq";
-            if (lottoSoundEnabled) {
-                getLottoAudioCtx();
-                playReelStopChime(1);
-            }
-        });
-
-        // Fullscreen Stage Mode toggle (reparents to document.body to avoid CSS transform clipping)
-        function setLottoFullscreen(enable) {
-            isLottoFullscreen = enable;
-            if (enable) {
-                document.body.appendChild(lottoStageCard);
-                lottoStageCard.classList.add("lotto-stage-fullscreen");
-                document.body.classList.add("overflow-hidden");
-                canvas.style.zIndex = "85";
-                lottoFullscreenLabel.textContent = "Yopish";
-            } else {
-                lottoStageCard.classList.remove("lotto-stage-fullscreen");
-                lottoStageAnchor.appendChild(lottoStageCard);
-                document.body.classList.remove("overflow-hidden");
-                canvas.style.zIndex = "0";
-                lottoFullscreenLabel.textContent = "Katta ekran";
-            }
-        }
-
-        lottoFullscreenBtn.addEventListener("click", () => setLottoFullscreen(!isLottoFullscreen));
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && isLottoFullscreen) setLottoFullscreen(false);
-        });
-
-        // Decelerating mechanical tick schedule while reels spin
-        function startReelTicks(totalDurationMs) {
-            const startTime = performance.now();
-            function nextTick() {
-                if (!isLottoSpinning) return;
-                const elapsed = performance.now() - startTime;
-                if (elapsed >= totalDurationMs - 140) return;
-                const progress = elapsed / totalDurationMs;
-                playReelTick(760 - progress * 220);
-                const delay = 52 + Math.pow(progress, 2.2) * 195;
-                tickTimeout = setTimeout(nextTick, delay);
-            }
-            nextTick();
-        }
-
-        function runLottoSpin() {
-            if (isLottoSpinning) return;
-
-            const eligible = getEligibleLottoGuests();
-            if (!eligible.length) {
-                if (IS_REMOTE_CONNECTED && !adminPinVerified) {
-                    requireAdminPin("Barcha mehmonlarni Loto barabaniga yuklash", async (pin) => {
-                        await syncFromSheets(pin, false);
+        (function initGoldLogoAndPreviewPicker() {
+            // Single IIFE prioritizing uploaded logo filename with _2.png & logo.png fallbacks
+            const LOGO_CANDIDATES = [
+                "./Gemini_Generated_Image_eaee58c42acf4101.png",
+                "./Gemini_Generated_Image_eaee58c42acf4101_2.png",
+                "./logo.png",
+                "./Gemini_Generated_Image_eaee58c42acf4101.PNG",
+                "./Gemini_Generated_Image_eaee58c42acf4101_2.PNG"
+            ];
+            if (/^https?:$/i.test(window.location.protocol)) {
+                const tryLogoAt = (idx) => {
+                    if (idx >= LOGO_CANDIDATES.length) return;
+                    applyTransparentGoldLogo(LOGO_CANDIDATES[idx], {
+                        fallbackImmediate: false,
+                        onError: () => tryLogoAt(idx + 1)
                     });
-                    return;
+                };
+                tryLogoAt(0);
+            }
+
+            const heroLogoImg = document.getElementById("heroLogoImg");
+            const localLogoPreviewBtn = document.getElementById("localLogoPreviewBtn");
+            const previewLogoInput = document.getElementById("previewLogoInput");
+            if (!heroLogoImg || !localLogoPreviewBtn || !previewLogoInput) return;
+
+            function revealLogoPickerIfNeeded() {
+                if (isHostedDomain) return;
+                const src = heroLogoImg.getAttribute("src") || "";
+                if (src.includes("placehold.co") || (heroLogoImg.complete && heroLogoImg.naturalWidth === 0)) {
+                    localLogoPreviewBtn.classList.remove("hidden");
+                    localLogoPreviewBtn.classList.add("inline-flex");
                 }
-                showToast("O‘yinda qolgan chipta yo‘q. «Qayta boshlash» tugmasini bosing.", "!");
-                return;
             }
 
-            // Initialize Web Audio inside direct user gesture
-            getLottoAudioCtx();
-            clearLottoTimers();
+            heroLogoImg.addEventListener("error", () => setTimeout(revealLogoPickerIfNeeded, 50));
+            setTimeout(revealLogoPickerIfNeeded, 400);
+            setTimeout(revealLogoPickerIfNeeded, 1500);
 
-            isLottoSpinning = true;
-            spinLottoBtn.disabled = true;
-            resetLottoBtn.disabled = true;
-            spinLottoBtnText.textContent = "Baraban aylanmoqda...";
-            lottoDrumWrapper.classList.remove("lotto-win-flash");
-            lottoDrumWrapper.classList.add("lotto-spinning");
-            lottoWinnerCardEl.classList.add("hidden");
-            lottoWinnerCardEl.classList.remove("winner-pop");
-            setLottoStatus("Baraban aylanmoqda • Omad!");
-
-            // Pick winner from eligible QR VIP IDs
-            const winner = eligible[Math.floor(Math.random() * eligible.length)];
-            const winnerDigits = extractFourDigits(winner.ticketId).split("").map(Number);
-
-            // Live suspense ticker cycling candidate names/departments underneath the drum
-            tickerInterval = setInterval(() => {
-                const pick = eligible[Math.floor(Math.random() * eligible.length)];
-                lottoCandidateTickerEl.textContent = `Tekshirilmoqda: ${pick.ticketId} • ${pick.department}`;
-            }, 95);
-
-            // Per-reel roll durations (dramatic staggered left-to-right stop)
-            const durations = [2450, 3450, 4450, 5450];
-            const totalDuration = durations[3];
-            startReelTicks(totalDuration);
-
-            // Snap each reel invisibly to a high index (same digit!) then roll DOWNWARD to target
-            lottoReelEls.forEach((reelEl, i) => {
-                reelEl.classList.remove("reel-locked");
-                const startIndex = 60 + i * 10 + reelCurrentDigits[i];
-                positionReel(i, startIndex, false);
+            localLogoPreviewBtn.addEventListener("click", () => {
+                previewLogoInput.value = "";
+                previewLogoInput.click();
             });
 
-            // Force reflow so browser registers starting transform before transition
-            void lottoStripEls[0].offsetHeight;
+            previewLogoInput.addEventListener("change", (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file || !file.type.startsWith("image/")) return;
 
-            requestAnimationFrame(() => {
-                lottoReelEls.forEach((reelEl, i) => {
-                    const targetIndex = 10 + winnerDigits[i];
-                    reelEl.classList.add("reel-rolling", "reel-blur");
-                    positionReel(i, targetIndex, true, durations[i]);
-
-                    // Remove vertical motion blur right as the reel decelerates so everyone sees digits drop into place
-                    const clearBlurTimer = setTimeout(() => {
-                        reelEl.classList.remove("reel-blur");
-                    }, Math.max(400, durations[i] - 950));
-                    spinTimeouts.push(clearBlurTimer);
-
-                    // Lock-in flash & chime when reel stops
-                    const stopTimer = setTimeout(() => {
-                        reelEl.classList.remove("reel-rolling");
-                        reelEl.classList.add("reel-locked");
-                        reelCurrentDigits[i] = winnerDigits[i];
-                        playReelStopChime(i);
-
-                        if (i === 0) setLottoStatus("1-raqam to‘xtadi! Davom etamiz...");
-                        else if (i === 1) setLottoStatus("2-raqam to‘xtadi! Hayajon kuchaymoqda...");
-                        else if (i === 2) setLottoStatus("3-raqam to‘xtadi! Hal qiluvchi raqam...");
-                    }, durations[i]);
-                    spinTimeouts.push(stopTimer);
-                });
+                try {
+                    const reader = new FileReader();
+                    reader.onload = (evt) => {
+                        const dataUrl = evt.target && evt.target.result;
+                        if (!dataUrl) return;
+                        applyTransparentGoldLogo(dataUrl, {
+                            fallbackImmediate: true,
+                            onApplied: () => {
+                                localLogoPreviewBtn.classList.add("hidden");
+                                localLogoPreviewBtn.classList.remove("inline-flex");
+                                showToast("Logotip ko‘rish uchun yuklandi (orqa fon olib tashlandi)!", "✓");
+                            }
+                        });
+                    };
+                    reader.onerror = () => {
+                        showToast("Logotip faylini o‘qib bo‘lmadi.", "!");
+                    };
+                    reader.readAsDataURL(file);
+                } catch (err) {
+                    showToast("Logotipni yuklashda xatolik yuz berdi.", "!");
+                }
             });
-
-            // Final Winner Reveal right after Reel 4 locks in
-            const finishTimer = setTimeout(() => {
-                clearLottoTimers();
-                lottoDrumWrapper.classList.remove("lotto-spinning");
-                lottoDrumWrapper.classList.add("lotto-win-flash");
-                setLottoStatus("★ OMADLI RAQAM ANIQLANDI! ★");
-                lottoCandidateTickerEl.textContent = `G‘olib chipta: ${winner.ticketId} • ${winner.name}`;
-
-                document.getElementById("lottoWinnerName").textContent = winner.name;
-                document.getElementById("lottoWinnerMeta").textContent = `${winner.position} • ${winner.department}`;
-                document.getElementById("lottoWinnerIdBadge").textContent = winner.ticketId;
-                lottoWinnerCardEl.classList.remove("hidden");
-                void lottoWinnerCardEl.offsetWidth;
-                lottoWinnerCardEl.classList.add("winner-pop");
-
-                lottoDrawnWinners.unshift(winner);
-                refreshLottoUI();
-                playWinFanfare();
-                launchConfettiBurst();
-                setTimeout(launchConfettiBurst, 320);
-                showToast(`G‘olib aniqlandi: ${winner.name} (${winner.ticketId})!`, "★");
-
-                isLottoSpinning = false;
-                spinLottoBtn.disabled = false;
-                resetLottoBtn.disabled = false;
-                spinLottoBtnText.textContent = "Yana aylantirish";
-            }, totalDuration + 120);
-            spinTimeouts.push(finishTimer);
-        }
-
-        spinLottoBtn.addEventListener("click", () => {
-            if (CONFIG.LOCK_LOTTO_SPIN_WITH_PIN) {
-                requireAdminPin("Loto barabanini aylantirish uchun PIN-kodni kiriting", () => runLottoSpin());
-            } else {
-                runLottoSpin();
-            }
-        });
-
-        resetLottoBtn.addEventListener("click", () => {
-            if (isLottoSpinning) return;
-            requireAdminPin("Loto o‘yinini qayta boshlash uchun PIN-kodni kiriting", () => {
-                clearLottoTimers();
-                lottoDrawnWinners = [];
-                reelCurrentDigits = [0, 0, 0, 0];
-                lottoDrumWrapper.classList.remove("lotto-spinning", "lotto-win-flash");
-                lottoReelEls.forEach((reelEl, i) => {
-                    reelEl.classList.remove("reel-rolling", "reel-blur", "reel-locked");
-                    positionReel(i, 10, true, 500);
-                });
-                lottoWinnerCardEl.classList.add("hidden");
-                lottoWinnerCardEl.classList.remove("winner-pop");
-                setLottoStatus("Tayyor • Barabanni aylantiring");
-                lottoCandidateTickerEl.textContent = "Omadli VIP chipta raqami kutilmoqda";
-                spinLottoBtnText.textContent = "Barabanni aylantirish";
-                refreshLottoUI();
-                showToast("Loto o‘yini qayta tiklandi!", "✦");
-            });
-        });
-
-        // Initial setup of casino marquee lights, vertical reels & ticket list
-        buildMarqueeLights();
-        buildCasinoReels();
-        refreshLottoUI();
+        })();
     </script>
 </body>
 </html>
