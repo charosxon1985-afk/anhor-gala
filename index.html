@@ -611,7 +611,7 @@
         const CONFIG = {
             EVENT_DATE_ISO: "2027-01-08T18:00:00+05:00",
             ADMIN_PIN: "2027",
-            GOOGLE_SHEETS_URL: "https://script.google.com/macros/s/AKfycbw_ed5lo1do6SIZ34GftwfHnoNZS9fssgHU06zoHyy0kd_i1aBc9KdvDnUAiib5TQUH/exec"
+            GOOGLE_SHEETS_URL: "https://script.google.com/macros/s/AKfycbxFxbQReSVmhzmaqSkEibItqqnz057I8xUh6VPT2dNRF0jXujS33y2h173p8PUDVxSy/exec"
         };
 
         let toastTimer = null;
@@ -1026,7 +1026,7 @@
             }
             try {
                 const url = `${CONFIG.GOOGLE_SHEETS_URL}?action=list&pin=${encodeURIComponent(pin)}`;
-                const resp = await fetch(url);
+                const resp = await fetch(url, { redirect: "follow" });
                 const data = await resp.json();
                 if (!data || !data.ok) return false;
                 hrGuests = Array.isArray(data.guests) ? data.guests : [];
