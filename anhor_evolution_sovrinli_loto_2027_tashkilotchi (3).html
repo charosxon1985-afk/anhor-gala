@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANHOR EVOLUTION — Sovrinli Loto 2027 (Tashkilotchi)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            100: '#FFF7DC',
+                            200: '#F3E5AB',
+                            300: '#E6C875',
+                            400: '#D4AF37',
+                            500: '#B88E22',
+                            600: '#8F6B14',
+                        },
+                        velvet: {
+                            700: '#5A1622',
+                            800: '#3E0D15',
+                            900: '#24070C',
+                            950: '#140306',
+                        },
+                        cream: '#FAF3E3',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html, body {
+            background: radial-gradient(circle at 50% 0%, #4A101B 0%, #24070C 38%, #130306 72%, #0B0103 100%);
+            background-attachment: fixed;
+            color: #FAF3E3;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: linear-gradient(160deg, rgba(62, 13, 21, 0.78) 0%, rgba(24, 4, 8, 0.90) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.30);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 247, 220, 0.08);
+        }
+        .text-gold-gradient {
+            background: linear-gradient(180deg, #FFF7DC 0%, #F3E5AB 32%, #D4AF37 68%, #B88E22 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #FFF0BE 0%, #D4AF37 50%, #B88E22 100%);
+            color: #1A0508;
+            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+        .btn-gold:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(243, 229, 171, 0.45);
+            filter: brightness(1.06);
+        }
+        .btn-gold:active:not(:disabled) { transform: translateY(0); }
+
+        /* Reel Drum */
+        .reel-window {
+            position: relative;
+            width: 72px;
+            height: 98px;
+            overflow: hidden;
+            border-radius: 18px;
+            background: linear-gradient(180deg, #0E0204 0%, #2C080E 45%, #2C080E 55%, #0E0204 100%);
+            border: 2px solid rgba(212, 175, 55, 0.55);
+            box-shadow: inset 0 10px 18px rgba(0,0,0,0.85), inset 0 -10px 18px rgba(0,0,0,0.85), 0 8px 25px rgba(0,0,0,0.5);
+        }
+        /* Casino Cabinet & Lights */
+        .casino-cabinet {
+            position: relative;
+            background: linear-gradient(180deg, #3A0A12 0%, #1C0408 50%, #2A060D 100%);
+            border: 3px solid #D4AF37;
+            box-shadow:
+                0 0 0 2px rgba(255, 240, 190, 0.25),
+                0 25px 60px rgba(0, 0, 0, 0.75),
+                inset 0 2px 18px rgba(212, 175, 55, 0.18);
+        }
+        .casino-bulbs {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10px;
+        }
+        .casino-bulb {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: #FFF3C4;
+            box-shadow: 0 0 8px #F3E5AB, 0 0 16px rgba(212, 175, 55, 0.85);
+            animation: bulbIdle 1.8s ease-in-out infinite;
+        }
+        .casino-bulb:nth-child(even) {
+            animation-delay: 0.9s;
+            background: #FFD875;
+        }
+        .casino-spinning .casino-bulb {
+            animation: bulbFast 0.22s linear infinite !important;
+        }
+        @keyframes bulbIdle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.82); }
+        }
+        @keyframes bulbFast {
+            0% { opacity: 1; background: #FFFDF0; box-shadow: 0 0 14px #FFF0BE, 0 0 24px #D4AF37; }
+            50% { opacity: 0.2; background: #B88E22; box-shadow: none; }
+            100% { opacity: 1; background: #FFFDF0; box-shadow: 0 0 14px #FFF0BE, 0 0 24px #D4AF37; }
+        }
+        .reel-glass-glare {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            background: linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(255,255,255,0.08) 28%, rgba(255,255,255,0.0) 50%, rgba(0,0,0,0.65) 100%);
+        }
+        .win-payline {
+            position: absolute;
+            left: -6px;
+            right: -6px;
+            top: 50%;
+            height: 2px;
+            transform: translateY(-50%);
+            background: linear-gradient(90deg, transparent, rgba(243, 229, 171, 0.9), transparent);
+            box-shadow: 0 0 10px rgba(243, 229, 171, 0.8);
+            pointer-events: none;
+            z-index: 6;
+        }
+        @media (min-width: 640px) {
+            .reel-digit {
+                height: 124px;
+                line-height: 124px;
+                font-size: 4rem;
+            }
+        }
+        .reel-locked {
+            border-color: #FFF0BE !important;
+            box-shadow: 0 0 24px rgba(243, 229, 171, 0.55), inset 0 0 14px rgba(212, 175, 55, 0.28) !important;
+        }
+        .reel-blur .reel-strip { filter: blur(1.5px); }
+    </style>
+</head>
+<body class="font-sans antialiased relative selection:bg-gold-400/30">
+    <!-- Ambient Gold Particles & Confetti -->
+    <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[150] opacity-0 pointer-events-none transition-all duration-300 max-w-[92vw]">
+        <div class="glass-card rounded-full px-5 py-2.5 flex items-center gap-2 border-gold-400/50">
+            <span id="toastIcon" class="text-gold-300 font-bold">✦</span>
+            <span id="toastMsg" class="text-xs sm:text-sm text-cream font-medium"></span>
+        </div>
+    </div>
+
+    <!-- PIN Gate -->
+    <div id="pinGate" class="relative z-10 min-h-screen flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl p-8 sm:p-10 w-full max-w-md text-center">
+            <img id="gateLogoImg" src="./Gemini_Generated_Image_eaee58c42acf4101.png" alt="ANHOR EVOLUTION" class="w-40 mx-auto mb-5" onerror="this.style.display='none'">
+            <span class="text-[11px] uppercase tracking-[0.28em] text-gold-300/80">Tashkilotchi Paneli</span>
+            <h1 class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient mt-1 mb-2">SOVRINLI LOTO 2027</h1>
+            <p class="text-xs sm:text-sm text-cream/70 mb-6">Barabanni ochish uchun maxfiy PIN-kodni kiriting</p>
+            <form id="gatePinForm" class="space-y-4">
+                <input type="password" id="gatePinInput" placeholder="PIN-kod (2027)" autocomplete="off"
+                       class="w-full px-5 py-3.5 rounded-2xl bg-velvet-950/85 border border-gold-400/40 focus:border-gold-300 focus:outline-none text-center text-lg tracking-[0.3em] text-cream">
+                <button type="submit" class="w-full btn-gold rounded-2xl py-3.5 font-bold text-sm sm:text-base">Kirish</button>
+            </form>
+            <p id="gatePinError" class="text-xs text-rose-400 mt-3 hidden">Noto‘g‘ri PIN-kod!</p>
+        </div>
+    </div>
+
+    <!-- Main Loto App -->
+    <div id="lottoApp" class="hidden relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <!-- Header Bar -->
+        <header class="glass-card rounded-3xl px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <img src="./Gemini_Generated_Image_eaee58c42acf4101.png" alt="ANHOR" class="w-12 h-12 object-contain" onerror="this.style.display='none'">
+                <div>
+                    <h1 class="font-cinzel text-lg sm:text-xl font-bold text-gold-gradient leading-tight">SOVRINLI LOTO 2027</h1>
+                    <p class="text-[11px] text-gold-200/75" id="lastSyncText">Google Sheets • Jonli sinxronizatsiya</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="soundToggleBtn" class="px-3.5 py-2 rounded-full bg-velvet-900/80 hover:bg-velvet-800 border border-gold-400/35 text-xs text-cream flex items-center gap-1.5">
+                    <span id="soundIcon">🔊</span><span id="soundLabel">Ovoz</span>
+                </button>
+                <label class="px-3.5 py-2 rounded-full bg-velvet-900/80 border border-gold-400/35 text-xs text-cream flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="autoSyncToggle" checked class="accent-amber-400">
+                    <span>Avto (20s)</span>
+                </label>
+                <button type="button" id="syncNowBtn" class="px-3.5 py-2 rounded-full bg-velvet-900/80 hover:bg-velvet-800 border border-gold-400/35 text-xs text-gold-200">↻ Yangilash</button>
+                <button type="button" id="lockAppBtn" class="px-3.5 py-2 rounded-full bg-rose-950/70 hover:bg-rose-900/70 border border-rose-400/35 text-xs text-rose-200">🔒 Chiqish</button>
+            </div>
+        </header>
+
+        <!-- Stats & Filter -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="glass-card rounded-2xl p-4 text-center">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-gold-200/70">Jami qatnashchi</p>
+                <p id="statTotalEligible" class="font-cinzel text-2xl sm:text-3xl font-bold text-cream mt-1">0</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4 text-center">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-emerald-300/80">O‘yinda qolgan</p>
+                <p id="statRemaining" class="font-cinzel text-2xl sm:text-3xl font-bold text-emerald-300 mt-1">0</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4 text-center">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-gold-300/80">G‘oliblar</p>
+                <p id="statWinners" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-300 mt-1">0</p>
+            </div>
+            <div class="glass-card rounded-2xl p-3 flex flex-col justify-center">
+                <label class="text-[10px] uppercase tracking-[0.18em] text-gold-200/70 mb-1 text-center">Bo‘lim filtri</label>
+                <select id="deptFilter" class="w-full px-3 py-1.5 rounded-xl bg-velvet-950/90 border border-gold-400/35 text-xs text-cream focus:outline-none">
+                    <option value="ALL">Barcha bo‘limlar</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Drum Stage -->
+        <section id="casinoCabinet" class="casino-cabinet rounded-3xl p-5 sm:p-8 text-center relative overflow-hidden">
+            <!-- Top Casino Lights -->
+            <div class="casino-bulbs mb-5">
+                <span class="casino-bulb"></span><span class="casino-bulb"></span><span class="casino-bulb"></span>
+                <span class="casino-bulb"></span><span class="casino-bulb"></span><span class="casino-bulb"></span>
+                <span class="casino-bulb"></span><span class="casino-bulb"></span><span class="casino-bulb"></span>
+                <span class="casino-bulb"></span><span class="casino-bulb"></span><span class="casino-bulb"></span>
+            </div>
+
+            <div id="lottoStatusBanner" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-velvet-950/80 border border-gold-400/45 text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold-200 mb-6">
+                <span>✦</span><span>Tayyor • Barabanni aylantiring</span><span>✦</span>
+            </div>
+
+            <div class="relative inline-flex items-center justify-center gap-2 sm:gap-4 px-4 sm:px-7 py-5 rounded-3xl bg-velvet-950/90 border border-gold-400/35 shadow-[inset_0_0_30px_rgba(0,0,0,0.85)] mb-6">
+                <div class="win-payline"></div>
+                <span class="font-cinzel text-lg sm:text-3xl font-bold text-gold-300/90 tracking-widest mr-1 sm:mr-2 relative z-10">AE-2027-</span>
+                <div id="lottoReel0" class="reel-window"><div class="reel-glass-glare"></div><div class="reel-strip" id="strip0"></div></div>
+                <div id="lottoReel1" class="reel-window"><div class="reel-glass-glare"></div><div class="reel-strip" id="strip1"></div></div>
+                <div id="lottoReel2" class="reel-window"><div class="reel-glass-glare"></div><div class="reel-strip" id="strip2"></div></div>
+                <div id="lottoReel3" class="reel-window"><div class="reel-glass-glare"></div><div class="reel-strip" id="strip3"></div></div>
+            </div>
+
+            <p id="lottoCandidateTicker" class="text-sm sm:text-base text-gold-200/85 mb-6 min-h-[24px]">Omadli VIP chipta raqami kutilmoqda</p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-5">
+                <button type="button" id="spinLottoBtn" class="btn-gold rounded-full px-10 py-4 font-bold text-base sm:text-lg tracking-wide flex items-center gap-2.5 disabled:opacity-55">
+                    <span>🎰</span>
+                    <span id="spinLottoBtnText">Barabanni aylantirish</span>
+                    <span>✦</span>
+                </button>
+            </div>
+
+            <!-- Winner Card -->
+            <div id="lottoWinnerCard" class="hidden mt-6 mb-5 mx-auto max-w-md rounded-3xl p-6 border-2 border-gold-300/70 bg-gradient-to-b from-velvet-800/95 to-velvet-950/95 shadow-[0_20px_60px_rgba(212,175,55,0.28)]">
+                <p class="text-[11px] uppercase tracking-[0.28em] text-gold-300 mb-1">🎉 G‘olib 🎉</p>
+                <p id="winnerTicketId" class="font-cinzel text-lg font-bold text-gold-200 tracking-widest">AE-2027-0000</p>
+                <h2 id="winnerName" class="font-playfair text-2xl sm:text-3xl font-bold text-cream mt-2">—</h2>
+                <p id="winnerMeta" class="text-xs sm:text-sm text-gold-200/85 mt-1">—</p>
+            </div>
+
+            <!-- Bottom Casino Lights -->
+            <div class="casino-bulbs mt-2">
+                <span class="casino-bulb"></span><span class="casino-bulb"></span><span class="casino-bulb"></span>
+                <span class="casino-bulb"></span><span class="casino-bulb"></span><span class="casino-bulb"></span>
+                <span class="casino-bulb"></span><span class="casino-bulb"></span><span class="casino-bulb"></span>
+                <span class="casino-bulb"></span><span class="casino-bulb"></span><span class="casino-bulb"></span>
+            </div>
+        </section>
+
+        <!-- Winners History -->
+        <section class="glass-card rounded-3xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h3 class="font-cinzel text-base sm:text-lg font-bold text-gold-gradient">G‘OLIBLAR TARIXI</h3>
+                <button type="button" id="resetWinnersBtn" class="px-3.5 py-1.5 rounded-full bg-rose-950/75 hover:bg-rose-900/80 border border-rose-400/35 text-xs text-rose-200">Tarixni tozalash</button>
+            </div>
+            <div id="winnersList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            <p id="winnersEmpty" class="text-center text-xs text-cream/55 py-4">Hozircha g‘oliblar aniqlanmagan.</p>
+        </section>
+    </div>
+
+    <script>
+        const CONFIG = {
+            ADMIN_PIN: "2027",
+            GOOGLE_SHEETS_URL: "https://script.google.com/macros/s/AKfycbw_ed5lo1do6SIZ34GftwfHnoNZS9fssgHU06zoHyy0kd_i1aBc9KdvDnUAiib5TQUH/exec"
+        };
+
+        const WINNERS_KEY = "AE_2027_LOTO_WINNERS";
+        const REEL_COUNT = 4;
+        let activePin = "";
+        let allResponses = [];
+        let drawnWinners = [];
+        let isSpinning = false;
+        let soundEnabled = true;
+        let syncTimer = null;
+        let audioCtx = null;
+
+        // Toast helper
+        let toastTimer = null;
+        function showToast(msg, icon = "✦") {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMsg").textContent = msg;
+            document.getElementById("toastIcon").textContent = icon;
+            toast.classList.remove("opacity-0", "pointer-events-none");
+            toast.classList.add("opacity-100");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("opacity-0", "pointer-events-none");
+                toast.classList.remove("opacity-100");
+            }, 3000);
+        }
+
+        // Particles & Confetti
+        const canvas = document.getElementById("particleCanvas");
+        const ctx = canvas.getContext("2d");
+        let w, h, particles = [], confetti = [];
+        function resizeCanvas() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+        for (let i = 0; i < 36; i++) {
+            particles.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.8 + 0.5, vy: -(Math.random() * 0.35 + 0.1), a: Math.random() * 0.45 + 0.15 });
+        }
+        function launchConfetti() {
+            const colors = ["#FFF7DC", "#F3E5AB", "#D4AF37", "#E6C875", "#FF6B6B", "#51CF66"];
+            for (let i = 0; i < 110; i++) {
+                confetti.push({
+                    x: w / 2 + (Math.random() - 0.5) * 200,
+                    y: h * 0.38,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: -(Math.random() * 10 + 4),
+                    size: Math.random() * 7 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * Math.PI,
+                    vrot: (Math.random() - 0.5) * 0.25,
+                    alpha: 1
+                });
+            }
+        }
+        function animateCanvas() {
+            ctx.clearRect(0, 0, w, h);
+            particles.forEach(p => {
+                p.y += p.vy;
+                if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(243,229,171,${p.a})`;
+                ctx.fill();
+            });
+            for (let i = confetti.length - 1; i >= 0; i--) {
+                const c = confetti[i];
+                c.x += c.vx; c.y += c.vy; c.vy += 0.28; c.rot += c.vrot; c.alpha -= 0.008;
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, c.alpha);
+                ctx.translate(c.x, c.y);
+                ctx.rotate(c.rot);
+                ctx.fillStyle = c.color;
+                ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+                ctx.restore();
+                if (c.alpha <= 0 || c.y > h + 40) confetti.splice(i, 1);
+            }
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+
+        // Sound Effects (Web Audio)
+        function ensureAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+        }
+        function playTone(freq, dur = 0.08, type = "sine", vol = 0.08) {
+            if (!soundEnabled) return;
+            try {
+                ensureAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + dur);
+            } catch (e) {}
+        }
+        function playWinFanfare() {
+            [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => playTone(f, 0.35, "triangle", 0.12), i * 110));
+        }
+
+        // Build Reel Strips
+        function digitHeight() { return window.innerWidth >= 640 ? 124 : 98; }
+        function buildReels() {
+            for (let r = 0; r < REEL_COUNT; r++) {
+                const strip = document.getElementById(`strip${r}`);
+                let html = "";
+                for (let k = 0; k < 3; k++) {
+                    for (let d = 0; d <= 9; d++) html += `<div class="reel-digit">${d}</div>`;
+                }
+                strip.innerHTML = html;
+                strip.style.transform = `translateY(-${10 * digitHeight()}px)`;
+            }
+        }
+        buildReels();
+
+        // Winners Storage
+        function loadWinners() {
+            try { drawnWinners = JSON.parse(localStorage.getItem(WINNERS_KEY) || "[]"); } catch (e) { drawnWinners = []; }
+        }
+        function saveWinners() {
+            try { localStorage.setItem(WINNERS_KEY, JSON.stringify(drawnWinners)); } catch (e) {}
+        }
+        loadWinners();
+
+        // Guests Fetch
+        async function fetchGuests(silent = false) {
+            if (!CONFIG.GOOGLE_SHEETS_URL) {
+                // Demo fallback if no Sheets URL configured
+                if (!allResponses.length) {
+                    allResponses = [
+                        { ticketId: "AE-2027-1024", name: "Azizbek Karimov", position: "Bosh mutaxassis", department: "HR", status: "Boradi" },
+                        { ticketId: "AE-2027-2048", name: "Madina Aliyeva", position: "Menejer", department: "Marketing", status: "Boradi" },
+                        { ticketId: "AE-2027-3091", name: "Javohir Tursunov", position: "Hisobchi", department: "Buhgalteriya", status: "Boradi" }
+                    ];
+                }
+                populateDepartments();
+                renderAll();
+                if (!silent) showToast("Demo rejim (GOOGLE_SHEETS_URL bo‘sh).", "•");
+                return true;
+            }
+            try {
+                const resp = await fetch(`${CONFIG.GOOGLE_SHEETS_URL}?action=list&pin=${encodeURIComponent(activePin)}`);
+                const data = await resp.json();
+                if (!data || !data.ok) return false;
+                allResponses = (data.guests || []).filter(g => g.status === "Boradi" && /^AE-2027-\d{4}$/.test(g.ticketId));
+                document.getElementById("lastSyncText").textContent = `Yangilandi: ${new Date().toLocaleTimeString()}`;
+                populateDepartments();
+                renderAll();
+                return true;
+            } catch (e) {
+                if (!silent) showToast("Google Jadval bilan bog‘lanishda xatolik!", "!");
+                return false;
+            }
+        }
+
+        function getEligible() {
+            const dept = document.getElementById("deptFilter").value;
+            const wonIds = new Set(drawnWinners.map(w => w.ticketId));
+            return allResponses.filter(g => (dept === "ALL" || g.department === dept) && !wonIds.has(g.ticketId));
+        }
+
+        function populateDepartments() {
+            const sel = document.getElementById("deptFilter");
+            const cur = sel.value;
+            const depts = [...new Set(allResponses.map(g => g.department).filter(Boolean))].sort();
+            sel.innerHTML = `<option value="ALL">Barcha bo‘limlar</option>` + depts.map(d => `<option value="${d}">${d}</option>`).join("");
+            if (depts.includes(cur)) sel.value = cur;
+        }
+
+        function renderAll() {
+            const eligible = getEligible();
+            document.getElementById("statTotalEligible").textContent = allResponses.length;
+            document.getElementById("statRemaining").textContent = eligible.length;
+            document.getElementById("statWinners").textContent = drawnWinners.length;
+
+            const list = document.getElementById("winnersList");
+            const empty = document.getElementById("winnersEmpty");
+            if (!drawnWinners.length) {
+                list.innerHTML = "";
+                empty.classList.remove("hidden");
+                return;
+            }
+            empty.classList.add("hidden");
+            list.innerHTML = drawnWinners.map((w, idx) => `
+                <div class="bg-velvet-950/65 rounded-2xl p-3.5 border border-gold-400/25 flex items-center justify-between gap-3">
+                    <div>
+                        <p class="font-semibold text-sm text-cream">${drawnWinners.length - idx}. ${w.name}</p>
+                        <p class="text-[11px] text-gold-200/75">${w.position} • ${w.department}</p>
+                    </div>
+                    <span class="font-cinzel text-xs font-bold text-gold-300 shrink-0">${w.ticketId}</span>
+                </div>
+            `).join("");
+        }
+
+        // Spin Drum Logic
+        function animateReelTo(reelIdx, targetDigit, durationMs) {
+            return new Promise(resolve => {
+                const reel = document.getElementById(`lottoReel${reelIdx}`);
+                const strip = document.getElementById(`strip${reelIdx}`);
+                const h = digitHeight();
+                reel.classList.remove("reel-locked");
+                reel.classList.add("reel-blur");
+                const startPos = 10 * h;
+                const endPos = (20 + targetDigit) * h;
+                const startTime = performance.now();
+
+                function frame(now) {
+                    const t = Math.min(1, (now - startTime) / durationMs);
+                    const ease = 1 - Math.pow(1 - t, 3);
+                    strip.style.transform = `translateY(-${startPos + (endPos - startPos) * ease}px)`;
+                    if (t < 1) {
+                        if (Math.random() < 0.25) playTone(260 + reelIdx * 40, 0.03, "square", 0.02);
+                        requestAnimationFrame(frame);
+                    } else {
+                        reel.classList.remove("reel-blur");
+                        reel.classList.add("reel-locked");
+                        playTone(520 + reelIdx * 90, 0.14, "triangle", 0.1);
+                        resolve();
+                    }
+                }
+                requestAnimationFrame(frame);
+            });
+        }
+
+        async function spinDrum() {
+            if (isSpinning) return;
+            const eligible = getEligible();
+            if (!eligible.length) {
+                showToast("O‘yinda qolgan qatnashchilar yo‘q!", "!");
+                return;
+            }
+            isSpinning = true;
+            const btn = document.getElementById("spinLottoBtn");
+            const cabinet = document.getElementById("casinoCabinet");
+            btn.disabled = true;
+            cabinet?.classList.add("casino-spinning");
+            document.getElementById("lottoWinnerCard").classList.add("hidden");
+            document.getElementById("lottoStatusBanner").innerHTML = `<span>✦</span><span>Baraban aylanmoqda...</span><span>✦</span>`;
+
+            const winner = eligible[Math.floor(Math.random() * eligible.length)];
+            const digits = winner.ticketId.slice(-4).split("").map(Number);
+
+            const tickerTimer = setInterval(() => {
+                const rand = eligible[Math.floor(Math.random() * eligible.length)];
+                document.getElementById("lottoCandidateTicker").textContent = `${rand.name} • ${rand.department}`;
+            }, 90);
+
+            await Promise.all([
+                animateReelTo(0, digits[0], 1700),
+                animateReelTo(1, digits[1], 2400),
+                animateReelTo(2, digits[2], 3100),
+                animateReelTo(3, digits[3], 3800)
+            ]);
+
+            clearInterval(tickerTimer);
+            drawnWinners.unshift(winner);
+            saveWinners();
+            renderAll();
+
+            document.getElementById("winnerTicketId").textContent = winner.ticketId;
+            document.getElementById("winnerName").textContent = winner.name;
+            document.getElementById("winnerMeta").textContent = `${winner.position} • ${winner.department}`;
+            document.getElementById("lottoWinnerCard").classList.remove("hidden");
+            document.getElementById("lottoCandidateTicker").textContent = `Tabriklaymiz, ${winner.name}!`;
+            document.getElementById("lottoStatusBanner").innerHTML = `<span>🎉</span><span>G‘olib aniqlandi!</span><span>🎉</span>`;
+            launchConfetti();
+            playWinFanfare();
+
+            cabinet?.classList.remove("casino-spinning");
+            btn.disabled = false;
+            isSpinning = false;
+        }
+
+        // Event Listeners
+        document.getElementById("gatePinForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const pin = document.getElementById("gatePinInput").value.trim();
+            if (pin !== CONFIG.ADMIN_PIN && !CONFIG.GOOGLE_SHEETS_URL) {
+                document.getElementById("gatePinError").classList.remove("hidden");
+                return;
+            }
+            activePin = pin;
+            const ok = await fetchGuests(false);
+            if (!ok) {
+                document.getElementById("gatePinError").classList.remove("hidden");
+                return;
+            }
+            document.getElementById("pinGate").classList.add("hidden");
+            document.getElementById("lottoApp").classList.remove("hidden");
+            syncTimer = setInterval(() => fetchGuests(true), 20000);
+        });
+
+        document.getElementById("spinLottoBtn").addEventListener("click", spinDrum);
+        document.getElementById("syncNowBtn").addEventListener("click", () => fetchGuests(false));
+        document.getElementById("deptFilter").addEventListener("change", renderAll);
+        document.getElementById("soundToggleBtn").addEventListener("click", () => {
+            soundEnabled = !soundEnabled;
+            document.getElementById("soundIcon").textContent = soundEnabled ? "🔊" : "🔇";
+            document.getElementById("soundLabel").textContent = soundEnabled ? "Ovoz" : "O‘chiq";
+        });
+        document.getElementById("autoSyncToggle").addEventListener("change", (e) => {
+            if (e.target.checked) syncTimer = setInterval(() => fetchGuests(true), 20000);
+            else clearInterval(syncTimer);
+        });
+        document.getElementById("lockAppBtn").addEventListener("click", () => {
+            clearInterval(syncTimer);
+            document.getElementById("lottoApp").classList.add("hidden");
+            document.getElementById("pinGate").classList.remove("hidden");
+            document.getElementById("gatePinInput").value = "";
+        });
+        document.getElementById("resetWinnersBtn").addEventListener("click", () => {
+            drawnWinners = [];
+            saveWinners();
+            renderAll();
+            document.getElementById("lottoWinnerCard").classList.add("hidden");
+            showToast("G‘oliblar tarixi tozalandi.", "✓");
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.code === "Space" && !document.getElementById("lottoApp").classList.contains("hidden") && !isSpinning) {
+                e.preventDefault();
+                spinDrum();
+            }
+        });
+    </script>
+</body>
+</html>
